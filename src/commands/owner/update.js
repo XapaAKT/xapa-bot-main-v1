@@ -7,8 +7,44 @@ const execFile = promisify(execFileCallback);
 const BOT_DIR = process.cwd();
 const GIT_TIMEOUT = 60000;
 
+function runGit(args, timeout = GIT_TIMEOUT) {
+  return execFile("git", args, {
+    cwd: BOT_DIR,
+    timeout,
+    maxBuffer: 1024 * 1024,
+  });
+}
+
 function getErrorMessage(error) {
   return error.stderr || error.message || error.toString();
+}
+
+async function getRemoteDefaultBranch() {
+  const { stdout } = await runGit([
+    "symbolic-ref",
+    "--quiet",
+    "--short",
+    "refs/remotes/origin/HEAD",
+  ]);
+  const remoteHead = stdout.trim();
+
+  if (!remoteHead.startsWith("origin/") || remoteHead.length === "origin/".length) {
+    throw new Error("Não foi possível identificar a branch padrão de origin/HEAD.");
+  }
+
+  return remoteHead.slice("origin/".length);
+}
+
+function getPushArgs(targetBranch) {
+  return targetBranch
+    ? ["push", "origin", `HEAD:refs/heads/${targetBranch}`]
+    : ["push"];
+}
+
+function getPullArgs(targetBranch) {
+  return targetBranch
+    ? ["pull", "--rebase", "origin", targetBranch]
+    : ["pull", "--rebase"];
 }
 
 function restartBot() {
@@ -34,67 +70,49 @@ export default {
     await sendReply(`📤 Enviando alterações para o GitHub...\n\n📝 *Motivo:* ${motivo}`);
 
     try {
+      const { stdout: currentBranchOutput } = await runGit([
+        "branch",
+        "--show-current",
+      ]);
+      const targetBranch = currentBranchOutput.trim()
+        ? null
+        : await getRemoteDefaultBranch();
+
       // Stage all changes
-      await execFile("git", ["add", "."], {
-        cwd: BOT_DIR,
-        timeout: 30000,
-      });
+      await runGit(["add", "."], 30000);
 
       // Commit with the provided message
-      await execFile("git", ["commit", "-m", motivo], {
-        cwd: BOT_DIR,
-        timeout: 30000,
-      });
+      await runGit(["commit", "-m", motivo], 30000);
 
       // Push to GitHub
       try {
-        await execFile("git", ["push"], {
-          cwd: BOT_DIR,
-          timeout: GIT_TIMEOUT,
-          maxBuffer: 1024 * 1024,
-        });
+        await runGit(getPushArgs(targetBranch));
       } catch (pushError) {
-        const pushErrorMessage = getErrorMessage(pushError);
-
-        if (!/fetch first|non-fast-forward/i.test(pushErrorMessage)) {
+        if (!/fetch first|non-fast-forward/i.test(getErrorMessage(pushError))) {
           throw pushError;
         }
 
         try {
-          await execFile("git", ["pull", "--rebase"], {
-            cwd: BOT_DIR,
-            timeout: GIT_TIMEOUT,
-            maxBuffer: 1024 * 1024,
-          });
+          await runGit(getPullArgs(targetBranch));
         } catch (rebaseError) {
-          const rebaseErrorMessage = getErrorMessage(rebaseError);
-          const rebaseOutput = rebaseError.stderr || "";
-
-          if (/conflict|could not apply/i.test(rebaseOutput)) {
+          if (/conflict|could not apply/i.test(rebaseError.stderr || "")) {
             try {
-              await execFile("git", ["rebase", "--abort"], {
-                cwd: BOT_DIR,
-                timeout: 30000,
-              });
+              await runGit(["rebase", "--abort"], 30000);
             } catch (abortError) {
               throw new Error(
-                `${rebaseErrorMessage}\nFalha ao cancelar o rebase: ${getErrorMessage(abortError)}`
+                `${getErrorMessage(rebaseError)}\nFalha ao cancelar o rebase: ${getErrorMessage(abortError)}`
               );
             }
 
             throw new Error(
-              `O GitHub possui alterações conflitantes. O rebase foi cancelado para preservar o commit local.\n${rebaseErrorMessage}`
+              `O GitHub possui alterações conflitantes. O rebase foi cancelado para preservar o commit local.\n${getErrorMessage(rebaseError)}`
             );
           }
 
           throw rebaseError;
         }
 
-        await execFile("git", ["push"], {
-          cwd: BOT_DIR,
-          timeout: GIT_TIMEOUT,
-          maxBuffer: 1024 * 1024,
-        });
+        await runGit(getPushArgs(targetBranch));
       }
 
       await sendReply(`✅ Alterações enviadas para o GitHub com sucesso!\n\n📝 *Commit:* ${motivo}\n\n🔗 Verifique seu repositório para confirmar.`);
