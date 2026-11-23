@@ -18,7 +18,7 @@ Use este procedimento quando precisar apagar a sessão atual do WhatsApp e parea
 5. Inicie o bot novamente:
 
    ```powershell
-   npm start
+   node ./src/index.js
    ```
 
 6. Quando solicitado, informe o número do WhatsApp do bot e use o código de pareamento exibido para vincular o dispositivo novamente.

@@ -165,18 +165,3 @@ export function getSelo() {
   if (getSeloType() === 2) return SeloMeta;
   return MeuSelo;
 }
-
-export function getSeloById(id) {
-  return Object.values(SELOS).flat().find((s) => s.key.id === id) || null;
-}
-
-export function getSeloAleatorio() {
-  const todos = Object.values(SELOS).flat();
-  return todos[Math.floor(Math.random() * todos.length)];
-}
-
-// mantém o comportamento antigo (2 = Meta, resto = seu selo)
-export function getSelo() {
-  if (getSeloType() === 2) return SeloMeta;
-  return MeuSelo;
-}

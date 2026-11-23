@@ -11,7 +11,7 @@ const SELOS_PADRAO = [
 export default {
   name: "testar-selos",
   description: "Testa todos os selos enviando mensagens citadas.",
-  commands: ["testar-selos", "testeselos"],
+  commands: ["testar-selos", "testeselos", "selos"],
   usage: `${PREFIX}testar-selos`,
 
   handle: async ({ socket, remoteJid, sendReply }) => {
@@ -21,6 +21,7 @@ export default {
         lista.map((selo) => ({ categoria, selo })),
       ),
     ];
+
     const falhas = [];
     let enviados = 0;
 
@@ -46,7 +47,7 @@ export default {
         falhas.push(`${id} (${nome})`);
       }
 
-      if (index < selos.length - 1) await delay(750);
+      if (index < selos.length - 1) await delay(100);
     }
 
     const resumo =
