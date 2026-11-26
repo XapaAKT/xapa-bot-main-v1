@@ -13,7 +13,7 @@
       "members": {
         "227886971789349@lid": {
           "joinedAt": 1795371390660,
-          "lastMessage": 1795371404016,
+          "lastMessage": 1795659512010,
           "registered": false
         }
       }
@@ -22,7 +22,7 @@
       "members": {
         "227886971789349@lid": {
           "joinedAt": 1795383398245,
-          "lastMessage": 1795471628845,
+          "lastMessage": 1795649852681,
           "registered": false
         }
       }
@@ -31,7 +31,12 @@
       "members": {
         "227886971789349@lid": {
           "joinedAt": 1795400395435,
-          "lastMessage": 1795470842365,
+          "lastMessage": 1795648367887,
+          "registered": false
+        },
+        "13916449022202@lid": {
+          "joinedAt": 1795646075882,
+          "lastMessage": 1795646196030,
           "registered": false
         }
       }
@@ -40,7 +45,7 @@
       "members": {
         "227886971789349@lid": {
           "joinedAt": 1795468625288,
-          "lastMessage": 1795471605728,
+          "lastMessage": 1795651867170,
           "registered": false
         },
         "50642429161684@lid": {
@@ -59,7 +64,72 @@
       "members": {
         "227886971789349@lid": {
           "joinedAt": 1795470564967,
-          "lastMessage": 1795472176201,
+          "lastMessage": 1795659745115,
+          "registered": false
+        }
+      }
+    },
+    "120363412215385055@g.us": {
+      "members": {
+        "227886971789349@lid": {
+          "joinedAt": 1795643948923,
+          "lastMessage": 1795650121856,
+          "registered": false
+        },
+        "197238169022533@lid": {
+          "joinedAt": 1795648879064,
+          "lastMessage": 1795650187761,
+          "registered": false
+        }
+      }
+    },
+    "120363414890373759@g.us": {
+      "members": {
+        "227886971789349@lid": {
+          "joinedAt": 1795644084088,
+          "lastMessage": 1795659719406,
+          "registered": false
+        },
+        "142111945048210@lid": {
+          "joinedAt": 1795655817154,
+          "lastMessage": 1795659180033,
+          "registered": false
+        },
+        "142348403081448@lid": {
+          "joinedAt": 1795655891154,
+          "lastMessage": 1795658511570,
+          "registered": false
+        },
+        "867051314767696@bot": {
+          "joinedAt": 1795656094391,
+          "lastMessage": 1795656095475,
+          "registered": false
+        }
+      }
+    },
+    "120363413849178501@g.us": {
+      "members": {
+        "227886971789349@lid": {
+          "joinedAt": 1795644155932,
+          "lastMessage": 1795648344421,
+          "registered": false
+        }
+      }
+    },
+    "120363406534165120@g.us": {
+      "members": {
+        "227886971789349@lid": {
+          "joinedAt": 1795648593769,
+          "lastMessage": 1795657240722,
+          "registered": false
+        }
+      }
+    },
+    "120363431703825188@g.us": {
+      "members": {
+        "227886971789349@lid": {
+          "joinedAt": 1795648667165,
+          "lastMessage": 1795657000976,
           "registered": false
         }
       }
