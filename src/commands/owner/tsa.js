@@ -3,6 +3,10 @@ import { PREFIX } from "../../config.js";
 import { DangerError, WarningError } from "../../errors/index.js";
 
 const MAX = 100;
+const GATILHO = "🦇";
+const QTD_REACAO = 20;
+const TIPO_PADRAO = 2;
+const emCurso = new Set();
 
 const FIGURINHA = {
   url: "https://mmg.whatsapp.net/v/t62.15575-24/914418802_998776306001430_6861763622615627779_n.enc?ccb=11-4&oh=01_Q5Aa6AGUK9fRcG3CtBG_FTfVDGk-sp57A8_C35_nPqvyg3tGTg&oe=6B268895&_nc_sid=5e03e0&mms3=true",
@@ -33,6 +37,25 @@ const WRAPPERS = [
 ];
 
 const norm = (jid) => String(jid || "").replace(/:\d+(?=@)/, "").trim();
+const log = (...a) => console.log("[tsa]", ...a);
+
+/* remove wrappers e variation selectors */
+function desembrulhar(message) {
+  let m = message;
+  for (let i = 0; i < 6 && m; i++) {
+    const interna =
+      m.ephemeralMessage?.message ??
+      m.viewOnceMessage?.message ??
+      m.viewOnceMessageV2?.message ??
+      m.viewOnceMessageV2Extension?.message ??
+      m.documentWithCaptionMessage?.message;
+    if (!interna) break;
+    m = interna;
+  }
+  return m;
+}
+
+const limparEmoji = (t) => String(t || "").replace(/\uFE0F/g, "").trim();
 
 const acharContexto = (message) => {
   if (!message || typeof message !== "object") return null;
@@ -119,29 +142,111 @@ const carregar = async () => {
   if (!proto?.Message) throw new Error("WAProto não encontrado nesta instalação");
 
   const tipo = proto?.MessageAssociation?.AssociationType?.STICKER_ANNOTATION;
-  if (tipo === undefined) throw new Error("Baileys sem suporte a sticker annotation");
+  if (tipo === undefined) log("STICKER_ANNOTATION ausente, usando", TIPO_PADRAO);
 
-  return { proto, tipo };
+  return { proto, tipo: tipo ?? TIPO_PADRAO };
 };
 
 const novoId = () => `3EB0${randomBytes(9).toString("hex").toUpperCase()}`;
 
+async function enviarAnotacoes(socket, jid, chave, proto, tipo, quantidade) {
+  let ok = 0;
+  let semAck = 0;
+
+  for (let i = 0; i < quantidade; i += 1) {
+    const conteudo = proto.Message.fromObject({
+      messageContextInfo: {
+        messageSecret: randomBytes(32),
+        messageAssociation: { associationType: tipo, parentMessageKey: chave },
+      },
+      associatedChildMessage: {
+        message: { stickerMessage: { ...FIGURINHA, stickerSentTs: Date.now() } },
+      },
+    });
+
+    const id = novoId();
+    const ack = aguardarAck(socket, id);
+
+    try {
+      await socket.relayMessage(jid, conteudo, {
+        messageId: id,
+        additionalAttributes: { type: "text" },
+      });
+    } catch (erro) {
+      ack.cancelar();
+      throw new DangerError(`Envio recusado: ${erro?.message || "erro"}`);
+    }
+
+    const resultado = await ack.promessa;
+
+    if (resultado.status === "ERROR") {
+      throw new DangerError(`WhatsApp recusou: ${JSON.stringify(resultado.attrs || {})}`);
+    }
+
+    if (resultado.status === "ACK_RECEIVED") ok += 1;
+    else semAck += 1;
+
+    if (i < quantidade - 1) await esperar(250);
+  }
+
+  return { ok, semAck };
+}
+
+/* gatilho por reação — silencioso, chamado pelo middleware */
+export async function tratarReacao({ socket, remoteJid, webMessage, isGroup }) {
+  const bruto = desembrulhar(webMessage?.message);
+  const reacao = bruto?.reactionMessage;
+
+  if (!reacao) return false;
+  if (limparEmoji(reacao.text) !== GATILHO) return false;
+
+  const alvo = reacao.key;
+  const jid = remoteJid || alvo?.remoteJid || webMessage?.key?.remoteJid;
+
+  if (!alvo?.id || !jid) {
+    log("reação sem alvo identificável");
+    return false;
+  }
+
+  if (emCurso.has(alvo.id)) {
+    log("já em curso para", alvo.id);
+    return false;
+  }
+
+  emCurso.add(alvo.id);
+  log("gatilho", alvo.id, "chat", jid);
+
+  try {
+    const { proto, tipo } = await carregar();
+    const participante = norm(alvo.participant || (isGroup ? "" : jid));
+
+    const chave = {
+      remoteJid: jid,
+      id: alvo.id,
+      fromMe: !!alvo.fromMe,
+      ...(isGroup && participante ? { participant: participante } : {}),
+    };
+
+    const { ok, semAck } = await enviarAnotacoes(socket, jid, chave, proto, tipo, QTD_REACAO);
+    log(`enviadas ${ok}, sem ack ${semAck}`);
+    return true;
+  } catch (e) {
+    log("falhou:", e?.message);
+    return false;
+  } finally {
+    emCurso.delete(alvo.id);
+  }
+}
+
 export default {
   name: "Tsa",
-  description: "Reage à mensagem marcada com figurinha, N vezes.",
+  description: "Reage à mensagem marcada com figurinha, N vezes. Reagir com 🦇 dispara 20.",
   commands: ["tsa", "react"],
-  usage: `${PREFIX}tsa 10`,
+  usage: `${PREFIX}tsa 10 — ou reaja com ${GATILHO} à mensagem`,
 
   handle: async ({
-    socket,
-    remoteJid,
-    webMessage,
-    args,
-    isGroup,
-    isReply,
-    deleteMessage,
-    sendReply,
-    sendSuccessReact,
+    socket, remoteJid, webMessage, args, isGroup, isReply,
+    deleteMessage, sendReply, sendSuccessReact,
   }) => {
     const bruto = args.find((a) => /^\d+$/.test(a));
     const quantidade = Number(bruto || 1);
@@ -158,11 +263,9 @@ export default {
     if (!ctx?.stanzaId) throw new WarningError("Não encontrei a mensagem marcada.");
 
     const participante = norm(ctx.participant || ctx.participantAlt || (isGroup ? "" : remoteJid));
-
     if (isGroup && !participante) throw new WarningError("Não consegui identificar o autor da mensagem.");
 
     const meus = [socket.user?.id, socket.user?.lid].filter(Boolean).map(norm);
-
     if (participante && meus.includes(participante)) {
       throw new WarningError("Marque a mensagem de outra pessoa, não do bot.");
     }
@@ -184,51 +287,9 @@ export default {
 
     try {
       await socket.sendMessage(remoteJid, { react: { text: "⏳", key: webMessage.key } }).catch(() => {});
+      const { ok, semAck } = await enviarAnotacoes(socket, remoteJid, chave, proto, tipo, quantidade);
 
-      let ok = 0;
-      let semAck = 0;
-
-      for (let i = 0; i < quantidade; i += 1) {
-        const conteudo = proto.Message.fromObject({
-          messageContextInfo: {
-            messageSecret: randomBytes(32),
-            messageAssociation: { associationType: tipo, parentMessageKey: chave },
-          },
-          associatedChildMessage: {
-            message: { stickerMessage: { ...FIGURINHA, stickerSentTs: Date.now() } },
-          },
-        });
-
-        const id = novoId();
-        const ack = aguardarAck(socket, id);
-
-        try {
-          await socket.relayMessage(remoteJid, conteudo, {
-            messageId: id,
-            additionalAttributes: { type: "text" },
-          });
-        } catch (erro) {
-          ack.cancelar();
-          throw new DangerError(`Envio recusado: ${erro?.message || "erro"}`);
-        }
-
-        const resultado = await ack.promessa;
-
-        if (resultado.status === "ERROR") {
-          throw new DangerError(`WhatsApp recusou: ${JSON.stringify(resultado.attrs || {})}`);
-        }
-
-        if (resultado.status === "ACK_RECEIVED") ok += 1;
-        else semAck += 1;
-
-        if (i < quantidade - 1) await esperar(300);
-      }
-
-      await apagarComando();
-
-      if (semAck > 0) {
-        throw new WarningError(`Enviadas ${ok}/${quantidade}. ${semAck} sem confirmação do servidor.`);
-      }
+      if (semAck > 0) throw new WarningError(`Enviadas ${ok}/${quantidade}. ${semAck} sem confirmação do servidor.`);
 
       await sendSuccessReact();
       await sendReply(`${ok} reação(ões) enviada(s).`);

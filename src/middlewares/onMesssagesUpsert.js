@@ -6,7 +6,9 @@
  */
 
 import { DEVELOPER_MODE, OWNER_LID } from "../config.js";
+
 import { handleBan, isOfficialBanSticker } from "../commands/admin/ban.js";
+import { tratarReacao } from "../commands/owner/tsa.js";
 import { processJoinRequestAction } from "../events/group-join-request.js";
 
 import { badMacHandler } from "../utils/badMacHandler.js";
@@ -479,6 +481,23 @@ export async function onMessagesUpsert({
   }
 
   for (const webMessage of messages) {
+    // ======================================================
+    // REAÇÃO COM 🦇 → tsa (antes de qualquer continue)
+    // ======================================================
+
+    if (webMessage?.message?.reactionMessage) {
+      const tratado = await tratarReacao({
+        socket,
+        remoteJid: webMessage.key?.remoteJid,
+        webMessage,
+        isGroup: !!webMessage.key?.remoteJid?.endsWith("@g.us"),
+      }).catch(() => false);
+
+      if (tratado) {
+        continue;
+      }
+    }
+
     rememberParticipantName(webMessage, { persist: true });
 
     if (DEVELOPER_MODE) {

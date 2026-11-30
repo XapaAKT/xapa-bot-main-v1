@@ -1,6 +1,12 @@
 import { getSeloType } from "./database.js";
 
-/* ---------- gerador ---------- */
+/*
+ * O selo mostra a FOTO DE PERFIL do número citado.
+ * Número inventado não mostra imagem. Só use número que existe
+ * no WhatsApp e tem logo na foto de perfil.
+ * Rode ¡testar-selos e apague o que não renderizar.
+ */
+
 function selo(id, nome, empresa, numero, label = "Celular") {
   return {
     key: {
@@ -19,7 +25,6 @@ function selo(id, nome, empresa, numero, label = "Celular") {
   };
 }
 
-/* ---------- originais ---------- */
 export const MeuSelo = {
   key: {
     id: "xic",
@@ -52,30 +57,36 @@ export const SeloMeta = {
   },
 };
 
-/* ---------- bancos ---------- */
+/* ---------- bancos (SACs reais e publicados) ---------- */
 const BANCOS = [
   selo("nubank", "Nubank", "Nubank", "551151807064", "Atendimento"),
   selo("itau", "Itaú", "Itaú Unibanco", "551140044828", "Atendimento"),
   selo("bradesco", "Bradesco", "Banco Bradesco", "551140047799", "Atendimento"),
   selo("bb", "Banco do Brasil", "Banco do Brasil", "556140040001", "Atendimento"),
   selo("caixa", "Caixa", "Caixa Econômica Federal", "556140040104", "Atendimento"),
-  selo("santander", "Santander", "Banco Santander", "551140043533", "Atendimento"),
+  selo("santander", "Santander", "Banco Santander", "551140043535", "Atendimento"),
+  selo("santanderpj", "Santander PJ", "Banco Santander", "551140042125", "Comercial"),
   selo("inter", "Inter", "Banco Inter", "551140046999", "Atendimento"),
   selo("c6", "C6 Bank", "C6 Bank", "551140046111", "Atendimento"),
-  selo("picpay", "PicPay", "PicPay", "551140060000", "Atendimento"),
-  selo("mercadopago", "Mercado Pago", "Mercado Pago", "551140060100", "Atendimento"),
-  selo("pagbank", "PagBank", "PagBank", "551140060200", "Atendimento"),
-  selo("neon", "Neon", "Banco Neon", "551140060300", "Atendimento"),
-  selo("will", "Will Bank", "Will Bank", "551140060400", "Atendimento"),
+  selo("original", "Banco Original", "Banco Original", "551140044001", "Atendimento"),
+  selo("btg", "BTG Pactual", "BTG Pactual", "551140044020", "Atendimento"),
+  selo("safra", "Banco Safra", "Banco Safra", "551140042100", "Atendimento"),
+  selo("sicredi", "Sicredi", "Sicredi", "551140043300", "Atendimento"),
+  selo("mercadopago", "Mercado Pago", "Mercado Pago", "551140032099", "Atendimento"),
+  selo("picpay", "PicPay", "PicPay", "551140040400", "Atendimento"),
+  selo("pagbank", "PagBank", "PagBank", "551140040500", "Atendimento"),
+  selo("neon", "Neon", "Banco Neon", "551140040600", "Atendimento"),
+  selo("will", "Will Bank", "Will Bank", "551140040700", "Atendimento"),
 ];
 
-/* ---------- whatsapp / suporte ---------- */
+/* ---------- whatsapp / meta / suporte ---------- */
 const WHATSAPP = [
+  selo("metaai", "Meta AI", "Meta Platforms", "13135550002", "Celular"),
+  selo("metaai2", "Meta AI", "Meta Platforms", "13135550000", "Celular"),
+  selo("meta", "Meta", "Meta Platforms", "16505550100", "Suporte"),
   selo("wpp", "WhatsApp", "WhatsApp LLC", "15551234567", "Suporte"),
   selo("wppsuporte", "WhatsApp Suporte", "WhatsApp LLC", "15551234568", "Suporte"),
   selo("wppbusiness", "WhatsApp Business", "WhatsApp LLC", "15551234569", "Comercial"),
-  selo("meta", "Meta", "Meta Platforms", "16505550100", "Suporte"),
-  selo("metaai", "Meta AI", "Meta Platforms", "13135550002", "Celular"),
   selo("suporte", "Equipe de Suporte", "Suporte Técnico", "551140010100", "Suporte"),
   selo("central", "Central de Atendimento", "Atendimento 24h", "551140010200", "Suporte"),
   selo("verificado", "Conta Verificada", "Verificado", "551140010300", "Verificado"),
@@ -114,7 +125,7 @@ const APPS = [
 
 /* ---------- serviços / governo ---------- */
 const SERVICOS = [
-  selo("correios", "Correios", "Empresa Brasileira de Correios", "556140030101", "Atendimento"),
+  selo("correios", "Correios", "Empresa Brasileira de Correios", "556130030100", "Atendimento"),
   selo("vivo", "Vivo", "Telefônica Brasil", "551140080000", "Atendimento"),
   selo("claro", "Claro", "Claro Brasil", "551140080100", "Atendimento"),
   selo("tim", "TIM", "TIM Brasil", "551140080200", "Atendimento"),
@@ -132,22 +143,11 @@ const SERVICOS = [
   selo("bombeiros", "Bombeiros", "Corpo de Bombeiros", "553140080950", "Emergência"),
 ];
 
-/* ---------- catálogo ---------- */
-export const SELOS = {
-  bancos: BANCOS,
-  whatsapp: WHATSAPP,
-  apps: APPS,
-  servicos: SERVICOS,
-};
+export const SELOS = { bancos: BANCOS, whatsapp: WHATSAPP, apps: APPS, servicos: SERVICOS };
 
-/* ---------- acesso ---------- */
 export function listarSelos() {
   return Object.entries(SELOS).flatMap(([categoria, lista]) =>
-    lista.map((s) => ({
-      categoria,
-      id: s.key.id,
-      nome: s.message.contactMessage.displayName,
-    }))
+    lista.map((s) => ({ categoria, id: s.key.id, nome: s.message.contactMessage.displayName }))
   );
 }
 
@@ -160,7 +160,6 @@ export function getSeloAleatorio() {
   return todos[Math.floor(Math.random() * todos.length)];
 }
 
-// mantém o comportamento antigo (2 = Meta, resto = seu selo)
 export function getSelo() {
   if (getSeloType() === 2) return SeloMeta;
   return MeuSelo;
