@@ -4,10 +4,16 @@
  * @author Xapa
  */
 import { exec } from "child_process";
+import { execFile } from "node:child_process";
+import { mkdtemp, readFile, readdir, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import path from "node:path";
+import { promisify } from "node:util";
 import { TEMP_DIR } from "../config.js";
 import { getRandomNumber, removeFileIfExists } from "../utils/index.js";
 import { errorLog } from "../utils/logger.js";
+
+const executeFile = promisify(execFile);
 
 class Ffmpeg {
   constructor() {
@@ -113,6 +119,50 @@ class Ffmpeg {
     }
 
     return duration;
+  }
+
+  async extractVideoFrames(
+    inputPath,
+    { durationSeconds = 30, framesPerSecond = 1, maxFrames = 30 } = {},
+  ) {
+    const outputDirectory = await mkdtemp(
+      path.join(tmpdir(), "xapa-theme-frames-"),
+    );
+
+    try {
+      const outputPattern = path.join(outputDirectory, "frame-%03d.jpg");
+      await executeFile(
+        "ffmpeg",
+        [
+          "-hide_banner",
+          "-loglevel",
+          "error",
+          "-i",
+          inputPath,
+          "-t",
+          String(durationSeconds),
+          "-vf",
+          `fps=${framesPerSecond},scale=1280:1280:force_original_aspect_ratio=decrease`,
+          "-frames:v",
+          String(maxFrames),
+          "-q:v",
+          "3",
+          outputPattern,
+        ],
+        { windowsHide: true, maxBuffer: 1024 * 1024 },
+      );
+
+      const frameFiles = (await readdir(outputDirectory))
+        .filter((fileName) => /^frame-\d+\.jpg$/i.test(fileName))
+        .sort();
+      return await Promise.all(
+        frameFiles.map((fileName) =>
+          readFile(path.join(outputDirectory, fileName)),
+        ),
+      );
+    } finally {
+      await rm(outputDirectory, { recursive: true, force: true });
+    }
   }
 
   async cleanup(filePath) {

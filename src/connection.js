@@ -43,7 +43,7 @@ const __dirname = path.dirname(__filename);
 
 // Versão fixa do WhatsApp Web.
 // Substitui o uso de fetchLatestBaileysVersion().
-const WA_VERSION = [2, 3000, 1044006379];
+const WA_VERSION = [2, 3000, 1051456098];
 
 // Contador global de reconexões.
 let reconnectAttempts = 0;

@@ -83,6 +83,7 @@ ${readMore()}
 ◈ link-grupo
 ◈ only-admin
 ◈ set-name
+◈ test-tema all (10 esquemas, pausa de 10 s; foto por resposta)
 ◈ welcome
 ◈ audio-evento
 ◈ auto-responder

@@ -50,6 +50,7 @@ ${readMore()}
 ◈ SMC (1=ativar|0=desativar)
 ◈ set-spider-api-token
 ◈ termux-tutorial
+◈ tema <ID|list|limpar|foto|frame>
 
 ✦━━━━━━━━━━━━━━━━━━━━✦
 
