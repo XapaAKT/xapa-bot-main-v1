@@ -6,19 +6,19 @@ const mod = {
   nome: "mudo",
   async run(sock, jid, opts = {}) {
     await disparar(sock, jid, {
-      corpo: "\u2800".repeat(Math.min(numero(opts, "linhas", 200), 400)),
-      rodape: "\u2800",
-      n: Math.min(numero(opts, "n", 120), 250),
-      chars: Math.min(numero(opts, "chars", 2000), 20000),
-      rep: Math.min(numero(opts, "rep", 2), 10),
-      emoji: "\u2800",
+      corpo: "Teste de cartão compacto",
+      rodape: "renderização",
+      n: 3,
+      chars: 40,
+      rep: 1,
+      emoji: "T",
     });
   },
 };
 
 export default {
   name: "mudo",
-  description: "Cartão invisível com botões: você vê o caos, não o texto.",
+  description: "Teste compacto de renderização de cartão.",
   commands: ["mudo", "trava-mudo"],
   usage: `${PREFIX}trava mudo --n 120 --linhas 200`,
   handle: (ctx) => executarTrava(ctx, mod),

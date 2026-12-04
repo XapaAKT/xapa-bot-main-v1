@@ -127,13 +127,22 @@
     // State
     let gameState = 'start'; // start | playing | gameover
     let score = 0;
-    let highScore = parseInt(localStorage.getItem('hellRunnerHigh') || '0');
+    let highScore = 0;
     let speed = BASE_SPEED;
     let frame = 0;
     let particles = [];
     let obstacles = [];
     let nextObstacle = 90;
     let groundOffset = 0;
+
+    try {
+      const storedHighScore = Number(localStorage.getItem('hellRunnerHigh'));
+      highScore = Number.isFinite(storedHighScore) && storedHighScore > 0
+        ? storedHighScore
+        : 0;
+    } catch (error) {
+      console.warn('Armazenamento local indisponível; o recorde será temporário.', error);
+    }
 
     // Player
     const player = {
@@ -218,7 +227,11 @@
       gameState = 'gameover';
       if (score > highScore) {
         highScore = Math.floor(score);
-        localStorage.setItem('hellRunnerHigh', highScore);
+        try {
+          localStorage.setItem('hellRunnerHigh', highScore);
+        } catch (error) {
+          console.warn('Não foi possível salvar o recorde localmente.', error);
+        }
         updateHiScore();
       }
     }

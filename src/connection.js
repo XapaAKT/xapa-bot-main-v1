@@ -133,7 +133,6 @@ export async function connect() {
     syncFullHistory: false,
     emitOwnEvents: false,
     msgRetryCounterCache,
-    shouldSyncHistoryMessage: () => false,
   });
 
   // Verificação de socket completo
@@ -189,6 +188,10 @@ export async function connect() {
 
   socket.ev.on("connection.update", async (update) => {
     const { connection, lastDisconnect } = update;
+
+    if (update.receivedPendingNotifications) {
+      successLog("✅ Notificações pendentes do WhatsApp sincronizadas.");
+    }
 
     if (connection === "close") {
       const error = lastDisconnect?.error;

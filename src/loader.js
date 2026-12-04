@@ -11,25 +11,33 @@ import { notifyJoinRequest } from "./events/group-join-request.js";
 import { handlePppPollUpdate, handlePppPollVote } from "./events/ppp-poll.js";
 import { onMessagesUpsert } from "./middlewares/onMesssagesUpsert.js";
 import { badMacHandler } from "./utils/badMacHandler.js";
-import { errorLog } from "./utils/logger.js";
+import { errorLog, infoLog, successLog, warningLog } from "./utils/logger.js";
 
 export function load(socket) {
   const safeEventHandler = async (callback, data, eventName) => {
     try {
       await callback(data);
+      return true;
     } catch (error) {
       if (badMacHandler.handleError(error, eventName)) {
-        return;
+        return false;
       }
       errorLog(`Erro ao processar evento ${eventName}: ${error.message}`);
       if (error.stack) {
         errorLog(`Stack trace: ${error.stack}`);
       }
+      return false;
     }
   };
 
   socket.ev.on("messages.upsert", async (data) => {
-    for (const message of data.messages || []) {
+    const messages = data.messages || [];
+
+    if (!messages.length) {
+      return;
+    }
+
+    for (const message of messages) {
       if (message?.message?.pollUpdateMessage) {
         await safeEventHandler(
           () => handlePppPollVote({ socket, message }),
@@ -40,18 +48,42 @@ export function load(socket) {
     }
 
     const startProcess = Date.now();
-    setTimeout(() => {
-      safeEventHandler(
+    setTimeout(async () => {
+      const messageCount = messages.length;
+      infoLog(
+        `📥 Carregando ${messageCount} nova(s) mensagem(ns) do WhatsApp (tipo: ${data.type || "desconhecido"})...`,
+      );
+
+      const processed = await safeEventHandler(
         () =>
           onMessagesUpsert({
             socket,
-            messages: data.messages,
+            messages,
             startProcess,
           }),
         data,
         "messages.upsert"
       );
+
+      if (processed) {
+        successLog(
+          `✅ Processamento das ${messageCount} mensagem(ns) recebido(s) concluído.`,
+        );
+      } else {
+        warningLog(
+          `⚠️ O processamento das ${messageCount} mensagem(ns) terminou com erro.`,
+        );
+      }
     }, TIMEOUT_IN_MILLISECONDS_BY_EVENT);
+  });
+
+  socket.ev.on("messaging-history.set", (data) => {
+    const messageCount = data.messages?.length || 0;
+    infoLog(
+      `📚 Sincronização do histórico recebida: ${messageCount} mensagem(ns)${
+        data.isLatest ? " (histórico atualizado)" : ""
+      }.`,
+    );
   });
 
   socket.ev.on("messages.update", async (updates) => {

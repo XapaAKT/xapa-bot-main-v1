@@ -1,9 +1,12 @@
 import { randomBytes } from "node:crypto";
+import { prepareWAMessageMedia } from "baileys";
 import { PREFIX } from "../../config.js";
 import { DangerError, WarningError } from "../../errors/index.js";
+import { getTsaSticker } from "../../utils/database.js";
+import { isBotOwnerMessage } from "../../utils/isBotOwnerMessage.js";
 
 const MAX = 100;
-const GATILHO = "🦇";
+const GATILHO = "⛓️";
 const QTD_REACAO = 20;
 const TIPO_PADRAO = 2;
 const emCurso = new Set();
@@ -56,6 +59,12 @@ function desembrulhar(message) {
 }
 
 const limparEmoji = (t) => String(t || "").replace(/\uFE0F/g, "").trim();
+const GATILHOS = ["⛓️", "🦇"];
+
+export function isTsaTrigger(text) {
+  const emoji = limparEmoji(text);
+  return GATILHOS.some((gatilho) => limparEmoji(gatilho) === emoji);
+}
 
 const acharContexto = (message) => {
   if (!message || typeof message !== "object") return null;
@@ -149,7 +158,15 @@ const carregar = async () => {
 
 const novoId = () => `3EB0${randomBytes(9).toString("hex").toUpperCase()}`;
 
-async function enviarAnotacoes(socket, jid, chave, proto, tipo, quantidade) {
+async function enviarAnotacoes(
+  socket,
+  jid,
+  chave,
+  proto,
+  tipo,
+  quantidade,
+  figurinha = FIGURINHA,
+) {
   let ok = 0;
   let semAck = 0;
 
@@ -160,7 +177,7 @@ async function enviarAnotacoes(socket, jid, chave, proto, tipo, quantidade) {
         messageAssociation: { associationType: tipo, parentMessageKey: chave },
       },
       associatedChildMessage: {
-        message: { stickerMessage: { ...FIGURINHA, stickerSentTs: Date.now() } },
+        message: { stickerMessage: { ...figurinha, stickerSentTs: Date.now() } },
       },
     });
 
@@ -192,16 +209,44 @@ async function enviarAnotacoes(socket, jid, chave, proto, tipo, quantidade) {
   return { ok, semAck };
 }
 
+async function carregarFigurinha(socket) {
+  const stickerBase64 = getTsaSticker();
+  if (!stickerBase64) return FIGURINHA;
+
+  const prepared = await prepareWAMessageMedia(
+    { sticker: Buffer.from(stickerBase64, "base64") },
+    { upload: socket.waUploadToServer },
+  );
+  const stickerMessage = prepared?.stickerMessage;
+
+  if (!stickerMessage?.directPath || !stickerMessage?.mediaKey) {
+    throw new DangerError("Não foi possível preparar a figurinha configurada.");
+  }
+
+  return stickerMessage;
+}
+
 /* gatilho por reação — silencioso, chamado pelo middleware */
 export async function tratarReacao({ socket, remoteJid, webMessage, isGroup }) {
   const bruto = desembrulhar(webMessage?.message);
   const reacao = bruto?.reactionMessage;
 
   if (!reacao) return false;
-  if (limparEmoji(reacao.text) !== GATILHO) return false;
+  if (!isTsaTrigger(reacao.text)) return false;
 
   const alvo = reacao.key;
   const jid = remoteJid || alvo?.remoteJid || webMessage?.key?.remoteJid;
+
+  if (
+    !(await isBotOwnerMessage({
+      socket,
+      webMessage,
+      remoteJid: jid,
+      isGroup,
+    }))
+  ) {
+    return false;
+  }
 
   if (!alvo?.id || !jid) {
     log("reação sem alvo identificável");
@@ -227,7 +272,16 @@ export async function tratarReacao({ socket, remoteJid, webMessage, isGroup }) {
       ...(isGroup && participante ? { participant: participante } : {}),
     };
 
-    const { ok, semAck } = await enviarAnotacoes(socket, jid, chave, proto, tipo, QTD_REACAO);
+    const figurinha = await carregarFigurinha(socket);
+    const { ok, semAck } = await enviarAnotacoes(
+      socket,
+      jid,
+      chave,
+      proto,
+      tipo,
+      QTD_REACAO,
+      figurinha,
+    );
     log(`enviadas ${ok}, sem ack ${semAck}`);
     return true;
   } catch (e) {
@@ -240,14 +294,26 @@ export async function tratarReacao({ socket, remoteJid, webMessage, isGroup }) {
 
 export default {
   name: "Tsa",
-  description: "Reage à mensagem marcada com figurinha, N vezes. Reagir com 🦇 dispara 20.",
+  description: "Reage à mensagem marcada com figurinha, N vezes. Reagir com ⛓️ (ou 🦇) dispara 20.",
   commands: ["tsa", "react"],
   usage: `${PREFIX}tsa 10 — ou reaja com ${GATILHO} à mensagem`,
 
   handle: async ({
     socket, remoteJid, webMessage, args, isGroup, isReply,
-    deleteMessage, sendReply, sendSuccessReact,
+    deleteMessage, sendReply, sendSuccessReact, userLid,
   }) => {
+    if (
+      !(await isBotOwnerMessage({
+        socket,
+        webMessage,
+        userLid,
+        remoteJid,
+        isGroup,
+      }))
+    ) {
+      throw new WarningError("Apenas o dono do bot pode usar este comando.");
+    }
+
     const bruto = args.find((a) => /^\d+$/.test(a));
     const quantidade = Number(bruto || 1);
 

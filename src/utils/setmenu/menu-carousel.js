@@ -13,6 +13,7 @@ export function sendSingleMenu(
   buttons,
   type,
   webMessage,
+  viewOnce,
 ) {
   const menuGifPath = path.join(
     ASSETS_DIR,
@@ -55,6 +56,6 @@ export function sendSingleMenu(
       footer: "Menu principal",
       cards: [card],
     },
-    { quoted: webMessage },
+    { quoted: webMessage, viewOnce },
   );
 }

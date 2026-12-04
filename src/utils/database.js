@@ -16,6 +16,7 @@ const defaultDatabase = () => ({
         prefix: PREFIX,
         menuType: "buttons",
         menuCarousel: false,
+        menuViewOnce: true,
         youtubeSearchCarousel: false,
         seloType: 1,
     },
@@ -36,6 +37,7 @@ const readDB = () => {
         data.settings.prefix??= PREFIX;
         data.settings.menuType??= "buttons";
         data.settings.menuCarousel??= false;
+        data.settings.menuViewOnce??= true;
         data.settings.youtubeSearchCarousel??= false;
         data.settings.seloType = data.settings.seloType === 2 ? 2 : 1;
         return data;
@@ -113,7 +115,7 @@ function getGroup(jid) {
             ownerOnlyOn: false,
             prefix: PREFIX, // <- AGORA JÁ NASCE COM PREFIX
             antiAudio: false, antiSticker: false, antiLink: false,
-            autoResponder: false, autoSticker: false, ownerReplyAudio: false,
+            autoResponder: false, autoSticker: false, autoAudioSticker: false, ownerReplyAudio: false,
             exit: true, welcome: true, onlyAdmins: false, muted: [],
             rpg: false, sus: false, joinRequestNotification: false,
         };
@@ -152,6 +154,9 @@ export const isActiveAutoResponderGroup = (jid) => isActiveGroupRestriction(jid,
 export const activateAutoStickerGroup = (jid) => updateIsActiveGroupRestriction(jid, "autoSticker", true);
 export const deactivateAutoStickerGroup = (jid) => updateIsActiveGroupRestriction(jid, "autoSticker", false);
 export const isActiveAutoStickerGroup = (jid) => isActiveGroupRestriction(jid, "autoSticker");
+export const activateAutoAudioStickerGroup = (jid) => updateIsActiveGroupRestriction(jid, "autoAudioSticker", true);
+export const deactivateAutoAudioStickerGroup = (jid) => updateIsActiveGroupRestriction(jid, "autoAudioSticker", false);
+export const isActiveAutoAudioStickerGroup = (jid) => isActiveGroupRestriction(jid, "autoAudioSticker");
 export const activateOwnerReplyAudio = (jid) => updateIsActiveGroupRestriction(jid, "ownerReplyAudio", true);
 export const deactivateOwnerReplyAudio = (jid) => updateIsActiveGroupRestriction(jid, "ownerReplyAudio", false);
 export const isActiveOwnerReplyAudio = (jid) => isActiveGroupRestriction(jid, "ownerReplyAudio");
@@ -191,7 +196,7 @@ export function getPrefix(groupJid) {
         db.groups[groupJid] = {
             active: false, prefix: PREFIX, antiAudio: false, antiSticker: false, antiLink: false,
             ownerOnlyOn: false,
-            autoResponder: false, autoSticker: false, exit: true, welcome: true, onlyAdmins: false, muted: []
+            autoResponder: false, autoSticker: false, autoAudioSticker: false, exit: true, welcome: true, onlyAdmins: false, muted: []
         };
         writeDB(db);
     }
@@ -212,6 +217,7 @@ export function setPrefix(groupJid, newPrefix) {
     if (!db.groups[groupJid]) {
         db.groups[groupJid] = {
             active: false, prefix: PREFIX, antiAudio: false, antiSticker: false, antiLink: false,
+            autoAudioSticker: false,
             autoResponder: false, autoSticker: false, exit: true, welcome: true, onlyAdmins: false, muted: []
         };
     }
@@ -225,6 +231,7 @@ export function getMenuSettings() {
     return {
         type: settings.menuType === "list" ? "list" : "buttons",
         carousel: settings.menuCarousel === true,
+        viewOnce: settings.menuViewOnce !== false,
     };
 }
 
@@ -238,6 +245,21 @@ export function setSeloType(type) {
     db.settings.seloType = type;
     writeDB(db);
     return true;
+}
+
+export function getTsaSticker() {
+    const sticker = readDB().settings?.tsaSticker;
+    return typeof sticker === "string" && sticker ? sticker : null;
+}
+
+export function setTsaSticker(sticker) {
+    if (typeof sticker !== "string" || !sticker) {
+        throw new TypeError("A figurinha do TSA deve ser uma string Base64 válida.");
+    }
+
+    const db = readDB();
+    db.settings.tsaSticker = sticker;
+    writeDB(db);
 }
 
 export function setMenuType(type) {
@@ -260,6 +282,16 @@ export function setMenuCarousel(enabled) {
     writeDB(db);
 }
 
+export function setMenuViewOnce(enabled) {
+    if (typeof enabled !== "boolean") {
+        throw new TypeError("O estado de visualização única do menu deve ser booleano.");
+    }
+
+    const db = readDB();
+    db.settings.menuViewOnce = enabled;
+    writeDB(db);
+}
+
 export function getYoutubeSearchCarousel() {
     return readDB().settings.youtubeSearchCarousel === true;
 }
@@ -279,7 +311,7 @@ export function setSpiderApiToken(t) { const db = readDB(); db.settings??= {}; d
 export function checkIfMemberIsMuted(g, m) { return (getGroup(g).muted || []).includes(m); }
 export function muteMember(g, m) { const db = readDB(); const group = getGroup(g); if (!group.muted.includes(m)) { group.muted.push(m); db.groups[g] = group; writeDB(db); } }
 export function unmuteMember(g, m) { const db = readDB(); const group = getGroup(g); group.muted = group.muted.filter(id => id!== m); db.groups[g] = group; writeDB(db); }
-export function readGroupRestrictions(jid) { const g = getGroup(jid); return { active: g.active?? true, ownerOnlyOn: g.ownerOnlyOn?? false, antiAudio: g.antiAudio?? false, antiSticker: g.antiSticker?? false, antiLink: g.antiLink?? false, autoResponder: g.autoResponder?? false, autoSticker: g.autoSticker?? false, exit: g.exit?? true, welcome: g.welcome?? true, onlyAdmins: g.onlyAdmins?? false, muted: g.muted?? [] }; }
+export function readGroupRestrictions(jid) { const g = getGroup(jid); return { active: g.active?? true, ownerOnlyOn: g.ownerOnlyOn?? false, antiAudio: g.antiAudio?? false, antiSticker: g.antiSticker?? false, antiLink: g.antiLink?? false, autoResponder: g.autoResponder?? false, autoSticker: g.autoSticker?? false, autoAudioSticker: g.autoAudioSticker?? false, exit: g.exit?? true, welcome: g.welcome?? true, onlyAdmins: g.onlyAdmins?? false, muted: g.muted?? [] }; }
 export function readRestrictedMessageTypes(jid) { const g = getGroup(jid); const r = []; if (g.antiAudio) r.push("audio"); if (g.antiSticker) r.push("sticker"); if (g.antiLink) r.push("link"); if (g.onlyAdmins) r.push("text"); return r; }
 export function isActiveGroup(jid) { return getGroup(jid).active?? true; }
 export function setActiveGroup(jid, v) { updateIsActiveGroupRestriction(jid, "active", v); }

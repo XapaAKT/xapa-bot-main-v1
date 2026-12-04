@@ -1,12 +1,12 @@
-import crypto from "node:crypto";
 import { execFile } from "node:child_process";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
-import { prepareWAMessageMedia, proto } from "baileys";
+import { prepareWAMessageMedia } from "baileys";
 import sharp from "sharp";
 import { PREFIX } from "../../../config.js";
 import { DangerError, InvalidParameterError } from "../../../errors/index.js";
+import { createAudioStickerMessage } from "../../../services/audio-sticker.js";
 import { installAudioStickerPatch } from "../../../utils/audioStickerPatch.js";
 
 installAudioStickerPatch();
@@ -23,26 +23,26 @@ const MIN_AUDIO_SECONDS = 1;
 const AUDIO_BITRATE = "24k";
 const CACHE_TTL_MS = 30 * 60 * 1000;
 
-const STICKER_RESERVA = {
-  url: "https://mmg.whatsapp.net/v/t62.15575-24/914418802_998776306001430_6861763622615627779_n.enc?ccb=11-4&oh=01_Q5Aa6AGUK9fRcG3CtBG_FTfVDGk-sp57A8_C35_nPqvyg3tGTg&oe=6B268895&_nc_sid=5e03e0&mms3=true",
-  fileSha256: Buffer.from("l8qenAIPd+CWzPtGGdCaqyrTmzRRUM7xjxxSM96/EYE=", "base64"),
-  fileEncSha256: Buffer.from("nSjnSv8U+3uEmDgJJBMqDgA8k+O6DptnIrvRIHkOdoM=", "base64"),
-  mediaKey: Buffer.from("nWG+qHli3scYN31FAJAgejf6w2oNHy1jWhlVZIv17B0=", "base64"),
-  mimetype: "image/webp",
-  height: 512,
-  width: 512,
-  directPath: "/v/t62.15575-24/914418802_998776306001430_6861763622615627779_n.enc?ccb=11-4&oh=01_Q5Aa6AGUK9fRcG3CtBG_FTfVDGk-sp57A8_C35_nPqvyg3tGTg&oe=6B268895&_nc_sid=5e03e0",
-  fileLength: 48734,
-  mediaKeyTimestamp: 1794962736,
-  isAnimated: false,
-  stickerSentTs: Date.now(),
-  isAvatar: false,
-  isAiSticker: false,
-  isLottie: false,
-};
+const QUOTE_WRAPPERS = [
+  "ephemeralMessage",
+  "viewOnceMessage",
+  "viewOnceMessageV2",
+  "viewOnceMessageV2Extension",
+  "documentWithCaptionMessage",
+];
 
-function getQuoted(webMessage) {
-  const m = webMessage?.message;
+function unwrapMessage(message) {
+  let current = message;
+  for (let i = 0; i < QUOTE_WRAPPERS.length && current; i += 1) {
+    const wrapper = QUOTE_WRAPPERS.find((key) => current[key]?.message);
+    if (!wrapper) break;
+    current = current[wrapper].message;
+  }
+  return current;
+}
+
+export function getQuoted(webMessage) {
+  const m = unwrapMessage(webMessage?.message);
   const ctx =
     m?.extendedTextMessage?.contextInfo ||
     m?.imageMessage?.contextInfo ||
@@ -50,7 +50,18 @@ function getQuoted(webMessage) {
     m?.audioMessage?.contextInfo ||
     m?.stickerMessage?.contextInfo ||
     m?.documentMessage?.contextInfo;
-  return ctx?.quotedMessage || null;
+  return unwrapMessage(ctx?.quotedMessage) || null;
+}
+
+function withQuotedMedia(webMessage, quoted) {
+  return {
+    ...webMessage,
+    message: {
+      extendedTextMessage: {
+        contextInfo: { quotedMessage: quoted },
+      },
+    },
+  };
 }
 
 // ":" e "@" do JID são inválidos em nome de arquivo no Windows
@@ -160,22 +171,9 @@ async function uploadSticker(socket, raw) {
 }
 
 async function prepararSticker({ socket, webMessage, quoted, downloadSticker, downloadImage, userLid }) {
-  const cachePath = path.join(TMP, `figsom-${cacheId(userLid)}.webp`);
-
-  try {
-    const st = await fs.stat(cachePath);
-    if (Date.now() - st.mtimeMs < CACHE_TTL_MS && st.size > 0 && st.size <= MAX_STICKER_BYTES) {
-      const cached = await fs.readFile(cachePath);
-      const meta = await sharp(cached).metadata(); // cache corrompido passava batido
-      if (meta.format === "webp" && meta.width) {
-        return await uploadSticker(socket, cached);
-      }
-    }
-    await fs.rm(cachePath, { force: true });
-  } catch { /* sem cache válido */ }
-
   if (quoted?.stickerMessage) {
     const p = await downloadSticker(webMessage, `as-st-${Date.now()}`);
+    if (!p) throw new DangerError("Não foi possível baixar a figurinha selecionada.");
     try {
       return await uploadSticker(socket, await fs.readFile(p));
     } finally {
@@ -185,6 +183,7 @@ async function prepararSticker({ socket, webMessage, quoted, downloadSticker, do
 
   if (quoted?.imageMessage) {
     const p = await downloadImage(webMessage, `as-im-${Date.now()}`);
+    if (!p) throw new DangerError("Não foi possível baixar a imagem selecionada.");
     try {
       const webp = await sharp(p)
         .resize(512, 512, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } })
@@ -196,7 +195,33 @@ async function prepararSticker({ socket, webMessage, quoted, downloadSticker, do
     }
   }
 
-  return null;
+  const cachePath = path.join(TMP, `figsom-${cacheId(userLid)}.webp`);
+  let cachedInfo;
+  try {
+    cachedInfo = await fs.stat(cachePath);
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+  }
+
+  if (!cachedInfo) return null;
+
+  if (
+    Date.now() - cachedInfo.mtimeMs >= CACHE_TTL_MS ||
+    cachedInfo.size === 0 ||
+    cachedInfo.size > MAX_STICKER_BYTES
+  ) {
+    await fs.rm(cachePath, { force: true });
+    return null;
+  }
+
+  const cached = await fs.readFile(cachePath);
+  const meta = await sharp(cached).metadata();
+  if (meta.format !== "webp" || !meta.width) {
+    await fs.rm(cachePath, { force: true });
+    return null;
+  }
+
+  return uploadSticker(socket, cached);
 }
 
 export default {
@@ -206,18 +231,20 @@ export default {
   usage: `${PREFIX}figurinhasom (figurinha) → depois ${PREFIX}figurinhasom (áudio)`,
 
   handle: async ({
-    socket, remoteJid, webMessage, isReply, userLid,
+    socket, remoteJid, webMessage, userLid,
     downloadAudio, downloadSticker, downloadImage,
     sendReply, sendErrorReply, sendSuccessReact, sendErrorReact,
   }) => {
     try {
       const quoted = getQuoted(webMessage);
-      const audio = isReply && quoted?.audioMessage ? quoted.audioMessage : null;
+      const quotedWebMessage = quoted ? withQuotedMedia(webMessage, quoted) : webMessage;
+      const audio = quoted?.audioMessage || null;
       await fs.mkdir(TMP, { recursive: true });
 
       // passo 1: guardar figurinha
       if (quoted?.stickerMessage && !audio) {
-        const p = await downloadSticker(webMessage, `fig-${Date.now()}`);
+        const p = await downloadSticker(quotedWebMessage, `fig-${Date.now()}`);
+        if (!p) throw new DangerError("Não foi possível baixar a figurinha selecionada.");
         try {
           const raw = await fs.readFile(p);
           if (raw.length > MAX_STICKER_BYTES) throw new DangerError("Figurinha grande demais.");
@@ -231,7 +258,11 @@ export default {
         return;
       }
 
-      if (!audio) throw new InvalidParameterError("Responda a um áudio (até 5 min).");
+      if (!audio) {
+        throw new InvalidParameterError(
+          "Responda primeiro a uma figurinha com o comando e depois a um áudio (até 5 min).",
+        );
+      }
 
       const original = Number(audio.seconds || 0);
       if (original > MAX_AUDIO_SECONDS) {
@@ -239,27 +270,36 @@ export default {
       }
 
       // áudio primeiro: se ele falhar, não sobra figurinha órfã no chat
-      const audioMessage = await prepararAudio({ audio, webMessage, downloadAudio, socket, sendReply });
+      const audioMessage = await prepararAudio({
+        audio,
+        webMessage: quotedWebMessage,
+        downloadAudio,
+        socket,
+        sendReply,
+      });
 
-      let stickerMessage = null;
-      try {
-        stickerMessage = await prepararSticker({ socket, webMessage, quoted, downloadSticker, downloadImage, userLid });
-      } catch (err) {
-        await sendReply(`⚠️ figurinha falhou (${err.message}), usando a reserva.`);
+      const stickerMessage = await prepararSticker({
+        socket,
+        webMessage: quotedWebMessage,
+        quoted,
+        downloadSticker,
+        downloadImage,
+        userLid,
+      });
+      if (!stickerMessage) {
+        throw new InvalidParameterError(
+          `Nenhuma figurinha foi selecionada. Responda à figurinha com ${PREFIX}figsom antes de enviar o áudio.`,
+        );
       }
 
-      stickerMessage = stickerMessage
-        ? { ...stickerMessage, isAnimated: false, stickerSentTs: Date.now(), contextInfo: {} }
-        : { ...STICKER_RESERVA, stickerSentTs: Date.now(), contextInfo: {} };
-
-      const midia = proto.Message.fromObject({ stickerMessage });
-      midia.stickerMessage.audioMessage = audioMessage;
-
-      await socket.relayMessage(remoteJid, {
-        proto: midia,
-        audioStickerMessage: { message: midia },
-        messageContextInfo: { messageSecret: crypto.randomBytes(32) },
-      }, {});
+      await socket.relayMessage(
+        remoteJid,
+        createAudioStickerMessage(audioMessage, {
+          ...stickerMessage,
+          isAnimated: false,
+        }),
+        {},
+      );
 
       await sendSuccessReact();
     } catch (erro) {

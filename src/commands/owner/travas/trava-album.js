@@ -7,9 +7,9 @@ const mod = {
   nome: "álbum",
   async run(sock, jid, opts = {}) {
     const { proto, prepareWAMessageMedia } = await import("baileys");
-    const n = Math.min(numero(opts, "n", 500), 2000);
-    const lado = numero(opts, "lado", 16384);
-    const filhos = Math.min(numero(opts, "filhos", 8), 30);
+    const n = Math.min(numero(opts, "n", 3), 5);
+    const lado = Math.min(numero(opts, "lado", 128), 512);
+    const filhos = Math.min(numero(opts, "filhos", 2), 3);
     const tipo = proto.MessageAssociation?.AssociationType?.MEDIA_ALBUM ?? TIPO_ALBUM;
 
     const up = await prepareWAMessageMedia({ image: THUMB }, { upload: sock.waUploadToServer });
@@ -41,7 +41,7 @@ const mod = {
               mimetype: "image/jpeg",
               width: lado,
               height: lado,
-              fileLength: 2 ** 31,
+              fileLength: up.imageMessage?.fileLength ?? 0,
               jpegThumbnail: thumbPodre(lado),
               caption: `🦠 ${i + 1}/${n}`,
             },
@@ -57,7 +57,7 @@ const mod = {
 
 export default {
   name: "album",
-  description: "Álbum de 500 fotos entregando 8: a galeria nunca fecha.",
+  description: "Teste seguro de associação de mensagens em álbum.",
   commands: ["album", "trava-album"],
   usage: `${PREFIX}trava album --n 500 --filhos 8`,
   handle: (ctx) => executarTrava(ctx, mod),

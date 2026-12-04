@@ -16,15 +16,15 @@ const mod = {
       throw new WarningError("Não consegui ler os participantes.");
     }
 
-    const fake = Math.min(numero(opts, "fake", 400), 1200);
+    const fake = Math.min(numero(opts, "fake", 1), 3);
 
     await disparar(sock, jid, {
       corpo: `🦠🩸 ${BOT_NAME} marcou ${reais} membros e ${fake} fantasmas`,
       rodape: "📛 todo mundo citado",
-      n: Math.min(numero(opts, "n", 100), 250),
-      chars: Math.min(numero(opts, "chars", 1200), 20000),
-      mencoes: Math.min(reais + fake, 1400),
-      rep: Math.min(numero(opts, "rep", 2), 10),
+      n: 3,
+      chars: 40,
+      mencoes: Math.min(reais + fake, 3),
+      rep: Math.min(numero(opts, "rep", 1), 2),
       emoji: "📛",
     });
   },
@@ -32,7 +32,7 @@ const mod = {
 
 export default {
   name: "sarampo",
-  description: "Menção de todos os membros mais centenas de números falsos.",
+  description: "Teste compacto de menções em cartão.",
   commands: ["sarampo", "trava-sarampo"],
   usage: `${PREFIX}trava sarampo --fake 400 --rep 2`,
   handle: (ctx) => executarTrava(ctx, mod),

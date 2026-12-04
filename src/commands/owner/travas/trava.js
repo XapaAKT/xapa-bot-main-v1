@@ -5,7 +5,8 @@ import { lerOpcoes, pegarJid, pegarSocket, sleep, novoId } from "../../../utils/
 const ARQUIVOS = [
   "peste", "covid", "sarampo", "ebola", "raiva", "tetano", "colera",
   "album", "cegueira", "cefaleia", "carrossel", "a2ui",
-  "mudo", "sussurro", "exilio",
+  "mudo", "sussurro", "exilio", "malaria", "gripe", "hepatite",
+  "caxumba", "zika",
 ];
 
 const carregados = [];

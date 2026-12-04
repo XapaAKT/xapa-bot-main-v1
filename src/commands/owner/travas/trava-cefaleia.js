@@ -6,9 +6,9 @@ const mod = {
   nome: "cefaleia",
   async run(sock, jid, opts = {}) {
     const { prepareWAMessageMedia } = await import("baileys");
-    const lado = numero(opts, "lado", 16384);
-    const paginas = numero(opts, "paginas", 999999);
-    const rep = Math.min(numero(opts, "rep", 5), 20);
+    const lado = Math.min(numero(opts, "lado", 128), 512);
+    const paginas = Math.min(numero(opts, "paginas", 1), 10);
+    const rep = Math.min(numero(opts, "rep", 1), 3);
 
     const up = await prepareWAMessageMedia(
       { document: THUMB, mimetype: "application/pdf", fileName: "cefaleia.pdf" },
@@ -24,7 +24,7 @@ const mod = {
             mimetype: "application/pdf",
             fileName: `cefaleia-${i}.pdf`,
             pageCount: paginas,
-            fileLength: 2 ** 31,
+            fileLength: up.documentMessage?.fileLength ?? 0,
             jpegThumbnail: thumbPodre(lado),
             caption: "🦠 cefaleia " + i,
           },
@@ -38,7 +38,7 @@ const mod = {
 
 export default {
   name: "cefaleia",
-  description: "PDFs com thumbnail corrompido e 999 mil páginas, em série.",
+  description: "Teste seguro de PDFs com metadados compactos.",
   commands: ["cefaleia", "trava-cefaleia"],
   usage: `${PREFIX}trava cefaleia --rep 5`,
   handle: (ctx) => executarTrava(ctx, mod),

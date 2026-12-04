@@ -24,6 +24,28 @@ describe("audio sticker encoder", () => {
     );
   });
 
+  it("preserves the selected sticker media when attaching audio", () => {
+    const message = createAudioStickerMessage(
+      { mimetype: "audio/ogg; codecs=opus" },
+      {
+        mimetype: "image/webp",
+        fileSha256: Buffer.from("sticker-hash"),
+        width: 512,
+        height: 512,
+      },
+    );
+    const decoded = proto.Message.decode(proto.Message.encode(message).finish());
+
+    assert.deepEqual(
+      decoded.audioStickerMessage.message.stickerMessage.fileSha256,
+      Buffer.from("sticker-hash"),
+    );
+    assert.equal(
+      decoded.audioStickerMessage.message.stickerMessage.audioMessage.mimetype,
+      "audio/ogg; codecs=opus",
+    );
+  });
+
   it("uses audio attached to the command or quoted by it", async () => {
     const audioMessage = {
       mimetype: "audio/ogg; codecs=opus",

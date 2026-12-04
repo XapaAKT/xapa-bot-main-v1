@@ -19,12 +19,14 @@ import {
   isLink,
   verifyPrefix,
 } from "../middlewares/index.js";
+import { processAutoAudioSticker } from "../services/audio-sticker.js";
 import { processAutoSticker } from "../services/sticker.js";
 import { badMacHandler } from "./badMacHandler.js";
 import {
   getAutoResponderResponse,
   getPrefix,
   isActiveAntiLinkGroup,
+  isActiveAutoAudioStickerGroup,
   isActiveAutoResponderGroup,
   isActiveAutoStickerGroup,
   isActiveGroup,
@@ -117,7 +119,8 @@ export async function dynamicCommand(paramsHandler, startProcess) {
     return;
   }
 
-  const activeGroup = isActiveGroup(remoteJid);
+  const isGroup = remoteJid?.endsWith("@g.us");
+  const activeGroup = isGroup ? isActiveGroup(remoteJid) : false;
   const normalizedFullMessage = fullMessage?.trim();
   const isHeartSaveTrigger =
     normalizedFullMessage?.replace(/\uFE0F/g, "") === "❤";
@@ -158,6 +161,23 @@ export async function dynamicCommand(paramsHandler, startProcess) {
           participant: webMessage.key.participant,
         },
       });
+      return;
+    }
+  }
+
+  if (activeGroup && isActiveAutoAudioStickerGroup(remoteJid)) {
+    try {
+      const processed = await processAutoAudioSticker(paramsHandler);
+      if (processed) return;
+    } catch (error) {
+      if (error instanceof WarningError) {
+        await sendWarningReply(error.message);
+      } else {
+        errorLog(`Erro no auto-FA: ${error.message}`);
+        await sendErrorReply(
+          `Não foi possível criar a figurinha com áudio: ${error.message}`,
+        );
+      }
       return;
     }
   }
@@ -217,7 +237,12 @@ export async function dynamicCommand(paramsHandler, startProcess) {
   }
 
   // GRUPO DESATIVADO
-  if (!isBotOwner({ userLid }) &&!activeGroup && !worksWhenGroupInactive) {
+  if (
+    isGroup &&
+    !isBotOwner({ userLid }) &&
+    !activeGroup &&
+    !worksWhenGroupInactive
+  ) {
     if ((messageHasPrefix || isNoPrefixCommand) && hasTypeAndCommand({ type, command })) {
       if (command.name!== "on") {
         // Notifica o owner que o bot está desativado neste grupo (sem enviar mensagem no grupo)

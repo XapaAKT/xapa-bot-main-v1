@@ -1,5 +1,6 @@
 import { PREFIX } from "../../config.js";
 import { readMore } from "../../utils/index.js";
+import { getMenuSettings } from "../../utils/database.js";
 
 export default {
   name: "amenu",
@@ -89,6 +90,8 @@ ${readMore()}
 ◈ auto-responder
 ◈ list-auto-responder
 ◈ auto-sticker
+◈ as (auto-FA) on|off|1|0
+◈ menu-auto (lista completa de automações)
 
 ✦━━━━━━━━━━━━━━━━━━━━✦
 
@@ -111,7 +114,7 @@ ${readMore()}
 ┃ 𝐜𝐨𝐧𝐬𝐮𝐦𝐢𝐝𝐨
 ┃ 𝐩𝐨𝐫 𝐞𝐥𝐞."
 ╰────ೋ༺☠️༻ೋ────╯`,
-      viewOnce: true
+      viewOnce: getMenuSettings().viewOnce
     });
   },
 };

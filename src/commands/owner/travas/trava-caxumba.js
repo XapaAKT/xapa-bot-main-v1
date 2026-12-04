@@ -5,7 +5,7 @@ const mod = {
   slug: "caxumba",
   nome: "caxumba",
   async run(sock, jid, opts = {}) {
-    const n = Math.min(numero(opts, "n", 3000), 4000);
+    const n = Math.min(numero(opts, "n", 1), 3);
     const lista = jids(n);
     const bloco = lista.map((j) => "@" + j.split("@")[0]).join(" ");
 
@@ -24,7 +24,7 @@ const mod = {
 
 export default {
   name: "caxumba",
-  description: "Bomba de milhares de menções de números inexistentes.",
+  description: "Teste seguro de menções em texto.",
   commands: ["caxumba", "trava-caxumba"],
   usage: `${PREFIX}trava caxumba --n 3000`,
   handle: (ctx) => executarTrava(ctx, mod),

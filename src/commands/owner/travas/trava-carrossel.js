@@ -5,9 +5,9 @@ const mod = {
   slug: "carrossel",
   nome: "carrossel",
   async run(sock, jid, opts = {}) {
-    const cards = Math.min(numero(opts, "cards", 10), 10);
-    const chars = Math.min(numero(opts, "chars", 15000), 30000);
-    const porCard = Math.min(numero(opts, "botoes", 10), 10);
+    const cards = Math.min(numero(opts, "cards", 2), 3);
+    const chars = Math.min(numero(opts, "chars", 40), 80);
+    const porCard = Math.min(numero(opts, "botoes", 2), 3);
 
     await sock.relayMessage(
       jid,
@@ -16,12 +16,12 @@ const mod = {
           body: { text: "🦠 carrossel" },
           carouselMessage: {
             cards: Array.from({ length: cards }, (_, c) => ({
-              body: { text: `🦠 card ${c} ` + "c".repeat(2000) },
+              body: { text: `Teste do card ${c + 1}` },
               nativeFlowMessage: {
                 buttons: Array.from({ length: porCard }, (_, b) => ({
                   name: "quick_reply",
                   buttonParamsJson: JSON.stringify({
-                    display_text: "☣️".repeat(10) + "k".repeat(chars),
+                    display_text: `opção ${b + 1} ` + "k".repeat(chars),
                     id: `k${c}-${b}`,
                   }),
                 })),
@@ -37,7 +37,7 @@ const mod = {
 
 export default {
   name: "carrossel",
-  description: "Carrossel com 10 cards de 10 botões e JSON gigante.",
+  description: "Teste seguro de carrossel compacto.",
   commands: ["carrossel", "trava-carrossel"],
   usage: `${PREFIX}trava carrossel --cards 10 --chars 15000`,
   handle: (ctx) => executarTrava(ctx, mod),

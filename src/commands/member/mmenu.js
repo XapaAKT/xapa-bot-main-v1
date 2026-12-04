@@ -1,5 +1,6 @@
 import { PREFIX } from "../../config.js";
 import { readMore } from "../../utils/index.js";
+import { getMenuSettings } from "../../utils/database.js";
 
 export default {
   name: "mmenu",
@@ -144,6 +145,32 @@ ${readMore()}
 ◈ to-gif
 ◈ to-image
 ◈ to-mp3
+◈ audio-sticker
+◈ atp
+◈ fake-chat
+◈ pegadinha
+◈ quote
+◈ revelar
+◈ tarot
+◈ vd
+◈ thay
+◈ alugar
+◈ meu-lid
+◈ ping
+
+✦━━━━━━━━━━━━✦
+
+╔═ೋ༺🔎༻ೋ═╗
+┃ 🔎 PESQUISAS
+╚═ೋ༺🔎༻ೋ═╝
+
+◈ anime
+◈ cep
+◈ filme
+◈ img
+◈ manga
+◈ serie
+◈ yt-search
 
 ✦━━━━━━━━━━━━✦
 
@@ -161,7 +188,7 @@ ${readMore()}
 ┃ Use o prefixo configurado antes do comando.
 ┃ Para ver os menus principais, use ${PREFIX}menu.
 `,
-      viewOnce: true,
+      viewOnce: getMenuSettings().viewOnce,
     });
   },
 };

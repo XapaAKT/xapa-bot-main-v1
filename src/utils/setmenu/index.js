@@ -18,7 +18,7 @@ export async function executeMenu({
   webMessage,
 }) {
   const { text, footer } = getMenuText(userName);
-  const { type, carousel } = getMenuSettings();
+  const { type, carousel, viewOnce } = getMenuSettings();
   const buttons = getMenuButtons(prefix, type === "list");
 
   try {
@@ -31,6 +31,7 @@ export async function executeMenu({
         buttons,
         type,
         webMessage,
+        viewOnce,
       );
     } else if (type === "list") {
       await sendNativeFlowButtons(socket, remoteJid, {

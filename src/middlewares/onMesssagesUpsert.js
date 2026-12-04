@@ -9,6 +9,7 @@ import { DEVELOPER_MODE, OWNER_LID } from "../config.js";
 
 import { handleBan, isOfficialBanSticker } from "../commands/admin/ban.js";
 import { tratarReacao } from "../commands/owner/tsa.js";
+import { tratarRespostaPopup } from "../commands/owner/test-popup.js";
 import { processJoinRequestAction } from "../events/group-join-request.js";
 
 import { badMacHandler } from "../utils/badMacHandler.js";
@@ -482,7 +483,7 @@ export async function onMessagesUpsert({
 
   for (const webMessage of messages) {
     // ======================================================
-    // REAÇÃO COM 🦇 → tsa (antes de qualquer continue)
+    // REAÇÃO COM ⛓️ → tsa (antes de qualquer continue)
     // ======================================================
 
     if (webMessage?.message?.reactionMessage) {
@@ -491,6 +492,25 @@ export async function onMessagesUpsert({
         remoteJid: webMessage.key?.remoteJid,
         webMessage,
         isGroup: !!webMessage.key?.remoteJid?.endsWith("@g.us"),
+      }).catch(() => false);
+
+      if (tratado) {
+        continue;
+      }
+    }
+
+    // ======================================================
+    // RESPOSTA DO POPUP → próximo alerta
+    // ======================================================
+
+    if (
+      webMessage?.message?.templateButtonReplyMessage ||
+      webMessage?.message?.buttonsResponseMessage
+    ) {
+      const tratado = await tratarRespostaPopup({
+        socket,
+        remoteJid: webMessage.key?.remoteJid,
+        webMessage,
       }).catch(() => false);
 
       if (tratado) {

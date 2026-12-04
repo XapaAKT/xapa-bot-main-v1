@@ -1,5 +1,6 @@
 import { PREFIX } from "../../config.js";
 import { readMore } from "../../utils/index.js";
+import { getMenuSettings } from "../../utils/database.js";
 
 export default {
   name: "omenu",
@@ -44,11 +45,8 @@ ${readMore()}
 
 ◈ on
 ◈ off
-◈ set-prefix
-◈ set-menu-image
-◈ SMT (1=botoes|2=lista)
-◈ SMC (1=ativar|0=desativar)
-◈ set-spider-api-token
+◈ menu-set (todos os comandos set)
+◈ set-menu-viewonce 1|0
 ◈ termux-tutorial
 ◈ tema <ID|list|limpar|foto|frame>
 
@@ -109,7 +107,7 @@ ${readMore()}
 ┃ 𝐣𝐚́ 𝐞́ 𝐮𝐦𝐚
 ┃ 𝐨𝐫𝐝𝐞𝐦."
 ╰────ೋ༺☠️༻ೋ────╯`,
-      viewOnce: true
+      viewOnce: getMenuSettings().viewOnce
     });
   },
 };

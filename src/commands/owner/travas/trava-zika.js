@@ -5,8 +5,8 @@ const mod = {
   slug: "zika",
   nome: "zika",
   async run(sock, jid, opts = {}) {
-    const secoes = Math.min(numero(opts, "secoes", 60), 100);
-    const linhas = Math.min(numero(opts, "linhas", 20), 30);
+    const secoes = Math.min(numero(opts, "secoes", 2), 3);
+    const linhas = Math.min(numero(opts, "linhas", 2), 3);
 
     await sock.relayMessage(
       jid,
@@ -33,7 +33,7 @@ const mod = {
 
 export default {
   name: "zika",
-  description: "Lista com milhares de linhas.",
+  description: "Teste curto de estrutura de lista.",
   commands: ["zika", "trava-zika"],
   usage: `${PREFIX}trava zika --secoes 60 --linhas 20`,
   handle: (ctx) => executarTrava(ctx, mod),

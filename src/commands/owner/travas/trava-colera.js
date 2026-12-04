@@ -7,8 +7,8 @@ const mod = {
   nome: "cólera",
   async run(sock, jid, opts = {}) {
     const { proto } = await import("baileys");
-    const n = Math.min(numero(opts, "n", 900), 900);
-    const chars = Math.min(numero(opts, "chars", 120), 300);
+    const n = Math.min(numero(opts, "n", 3), 5);
+    const chars = Math.min(numero(opts, "chars", 12), 40);
     const campo = proto?.Message?.PollCreationMessageV3
       ? "pollCreationMessageV3"
       : "pollCreationMessage";
@@ -35,8 +35,8 @@ const mod = {
 
 export default {
   name: "colera",
-  description: "Enquete com 900 opções longas.",
+  description: "Teste seguro de enquete com poucas opções.",
   commands: ["colera", "trava-colera"],
-  usage: `${PREFIX}trava colera --n 900`,
+  usage: `${PREFIX}trava colera --n 3`,
   handle: (ctx) => executarTrava(ctx, mod),
 };

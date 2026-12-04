@@ -232,3 +232,15 @@ Para listas e CTAs, confira os campos obrigatórios da versão instalada do help
 6. No XIC BOT, use os exemplos `enviar-botoes`, `exemplo-gatilho` e o comando de testes de botões `tb` para conferir os formatos suportados.
 
 Se a mensagem chega sem botão, confira se o código usa `sendNativeFlowButtons` e se o socket tem `relayMessage`. Se o botão aparece, mas o clique não executa nada, confira o `id`, o prefixo, o registro do comando e o tratamento de mensagens interativas recebidas.
+
+## 9. Demonstração A2UI deste projeto
+
+O comando `a2ui` abre um mostruário navegável do catálogo básico:
+
+- `a2ui layout`: estilos de texto, ícones, cartões, linhas, listas e abas.
+- `a2ui formulario`: campos de texto, caixa de seleção, escolhas, slider e data/hora.
+- `a2ui midia`: imagem, vídeo e áudio com URLs de exemplo.
+- `a2ui acoes`: botão com evento A2UI e conteúdo de modal.
+- `a2ui recursos`: resumo de componentes, vinculação de dados e validações.
+
+Os botões de navegação são respostas rápidas do WhatsApp. Os campos e o evento do botão A2UI são demonstrações de interface: para processar entradas ou executar ações, implemente o tratamento correspondente no bot. Os exemplos de mídia usam URLs públicas; troque-as por endereços estáveis e acessíveis aos usuários. O envio usa o helper `sendA2UI` em `src/utils/plugins/a2ui.js`, que valida e serializa a superfície com a versão de Baileys instalada.

@@ -8,10 +8,10 @@ const mod = {
     await disparar(sock, jid, {
       corpo: `🦠 ${BOT_NAME} espalhou a peste`,
       rodape: "🐀 a frota não para",
-      n: Math.min(numero(opts, "n", 80), 250),
-      chars: Math.min(numero(opts, "chars", 4000), 20000),
-      mencoes: Math.min(numero(opts, "mencoes", 250), 900),
-      rep: Math.min(numero(opts, "rep", 4), 20),
+      n: 3,
+      chars: 40,
+      mencoes: Math.min(numero(opts, "mencoes", 1), 3),
+      rep: Math.min(numero(opts, "rep", 1), 2),
       emoji: "🐀",
       pausa: numero(opts, "pausa", 400),
     });
@@ -20,7 +20,7 @@ const mod = {
 
 export default {
   name: "peste",
-  description: "Cartões em série com menções: o grupo afunda.",
+  description: "Teste compacto de cartões em série.",
   commands: ["peste", "trava-peste"],
   usage: `${PREFIX}trava peste --rep 4 --n 80`,
   handle: (ctx) => executarTrava(ctx, mod),

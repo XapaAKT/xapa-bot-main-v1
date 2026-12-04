@@ -9,10 +9,10 @@ const mod = {
   async run(sock, jid, opts = {}) {
     if (!jid.endsWith("@g.us")) throw new WarningError("Sussurro só funciona em grupo.");
 
-    const n = Math.min(numero(opts, "n", 100), 250);
-    const chars = Math.min(numero(opts, "chars", 1500), 20000);
-    const mencoes = Math.min(numero(opts, "mencoes", 200), 900);
-    const rep = Math.min(numero(opts, "rep", 2), 8);
+    const n = Math.min(numero(opts, "n", 3), 5);
+    const chars = Math.min(numero(opts, "chars", 40), 80);
+    const mencoes = Math.min(numero(opts, "mencoes", 1), 3);
+    const rep = Math.min(numero(opts, "rep", 1), 2);
     const lista = jids(mencoes);
     const bloco = lista.map((j) => "@" + j.split("@")[0]).join(" ");
 
@@ -26,7 +26,7 @@ const mod = {
             buttons: Array.from({ length: n }, (_, i) => ({
               name: "quick_reply",
               buttonParamsJson: JSON.stringify({
-                display_text: "🤫" + "s".repeat(chars),
+                display_text: "teste " + i,
                 id: `s${r}-${i}`,
               }),
             })),

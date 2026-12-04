@@ -1,38 +1,30 @@
 import { PREFIX } from "../../../config.js";
-import { executarTrava, novoId, numero } from "../../../utils/travaLib.js";
+import { executarTrava, disparar, numero } from "../../../utils/travaLib.js";
 
 const mod = {
   slug: "malaria",
   nome: "malária",
   async run(sock, jid, opts = {}) {
-    const n = Math.min(numero(opts, "n", 60), 100);
-    const chars = Math.min(numero(opts, "chars", 20000), 40000);
+    const n = Math.min(numero(opts, "n", 3), 3);
+    const chars = Math.min(numero(opts, "chars", 40), 80);
+    const rep = Math.min(numero(opts, "rep", 1), 2);
 
-    await sock.relayMessage(
-      jid,
-      {
-        interactiveMessage: {
-          body: { text: "malária" },
-          nativeFlowMessage: {
-            buttons: Array.from({ length: n }, (_, i) => ({
-              name: "quick_reply",
-              buttonParamsJson: JSON.stringify({
-                display_text: "m".repeat(chars),
-                id: "m" + i,
-              }),
-            })),
-          },
-        },
-      },
-      { messageId: novoId() }
-    );
+    await disparar(sock, jid, {
+      corpo: "malária",
+      rodape: "🦠 travazapper",
+      n,
+      chars,
+      rep,
+      emoji: "m",
+      pausa: numero(opts, "pausa", 250),
+    });
   },
 };
 
 export default {
   name: "malaria",
-  description: "Poucos botões, cada um com JSON gigante.",
+  description: "Teste compacto de botões rápidos.",
   commands: ["malaria", "trava-malaria"],
-  usage: `${PREFIX}trava malaria --n 60 --chars 20000`,
+  usage: `${PREFIX}trava malaria --n 3 --chars 40`,
   handle: (ctx) => executarTrava(ctx, mod),
 };

@@ -6,8 +6,8 @@ const mod = {
   slug: "tetano",
   nome: "tétano",
   async run(sock, jid, opts = {}) {
-    const n = Math.min(numero(opts, "n", 32000), 32000);
-    const chunks = Math.min(numero(opts, "chunks", 5), 12);
+    const n = Math.min(numero(opts, "n", 40), 80);
+    const chunks = Math.min(numero(opts, "chunks", 1), 3);
     const texto = bombaVariada(n);
 
     for (let i = 0; i < chunks; i++) {
@@ -27,8 +27,8 @@ const mod = {
 
 export default {
   name: "tetano",
-  description: "Marcas combinantes no teto de 64 KB, em série.",
+  description: "Teste curto de texto combinado em série.",
   commands: ["tetano", "trava-tetano"],
-  usage: `${PREFIX}trava tetano --n 32000 --chunks 5`,
+  usage: `${PREFIX}trava tetano --n 40 --chunks 1`,
   handle: (ctx) => executarTrava(ctx, mod),
 };
