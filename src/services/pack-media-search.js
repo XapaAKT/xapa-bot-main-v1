@@ -1,3 +1,8 @@
+/**
+ * Attribution: XIC BOT media-search integration, maintained by Xapa.
+ * Search sources: Tenor, Giphy, Bing Images, and DuckDuckGo Images.
+ * Media rights remain with their creators and providers.
+ */
 const USER_AGENT =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36";
 const MAX_RESULTS_PER_SOURCE = 40;

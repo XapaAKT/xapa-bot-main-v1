@@ -1,8 +1,8 @@
 import { PREFIX } from "../../config.js";
 import { InvalidParameterError, WarningError } from "../../errors/index.js";
 import {
+  CHAT_THEME_SCHEME_IDS,
   formatThemeAck,
-  formatThemeSchemeList,
   getThemeImageSource,
   getThemeVideoSource,
   preparePhotoThemeSetting,
@@ -10,13 +10,70 @@ import {
   runThemeFrameSequence,
   sendChatTheme,
 } from "../../utils/chatTheme.js";
+import {
+  createNativeFlowButton,
+  sendNativeFlowButtons,
+} from "../../utils/interactive.js";
+
+const THEME_LIST_PAGE_SIZE = 8;
+
+export function buildThemeListPage(page, prefix = PREFIX) {
+  const totalPages = Math.ceil(
+    CHAT_THEME_SCHEME_IDS.length / THEME_LIST_PAGE_SIZE,
+  );
+  if (!Number.isInteger(page) || page < 1 || page > totalPages) {
+    return null;
+  }
+
+  const schemes = CHAT_THEME_SCHEME_IDS.slice(
+    (page - 1) * THEME_LIST_PAGE_SIZE,
+    page * THEME_LIST_PAGE_SIZE,
+  );
+  const rows = schemes.map((scheme) => ({
+    title: scheme,
+    description: "Aplicar este esquema de cor",
+    id: `${prefix}tema ${scheme}`,
+  }));
+
+  if (page > 1) {
+    rows.unshift({
+      title: "← Página anterior",
+      description: `Voltar para a página ${page - 1}`,
+      id: `${prefix}tema list ${page - 1}`,
+    });
+  }
+  if (page < totalPages) {
+    rows.push({
+      title: "Próxima página →",
+      description: `Ver a página ${page + 1}`,
+      id: `${prefix}tema list ${page + 1}`,
+    });
+  }
+
+  return {
+    title: "🎨 Tema do grupo",
+    text: "Escolha uma cor para aplicar ao tema deste grupo.",
+    footer: `Página ${page}/${totalPages} • ${CHAT_THEME_SCHEME_IDS.length} opções`,
+    buttons: [
+      createNativeFlowButton("single_select", {
+        title: "Escolher uma cor",
+        sections: [
+          {
+            title: `Esquemas de cor (${page}/${totalPages})`,
+            rows,
+          },
+        ],
+      }),
+    ],
+  };
+}
 
 export default {
   name: "tema",
   description:
     "Altera o tema do grupo por ID, foto ou sequência de frames de vídeo.",
   commands: ["tema", "temachat"],
-  usage: `${PREFIX}tema <ID do tema|list> | responda a uma foto com ${PREFIX}tema foto | responda a um vídeo com ${PREFIX}tema frame | ${PREFIX}tema limpar`,
+  usage: `${PREFIX}tema <ID do tema> | ${PREFIX}tema list [página] | responda a uma foto com ${PREFIX}tema foto | responda a um vídeo com ${PREFIX}tema frame | ${PREFIX}tema limpar`,
   /**
    * @param {CommandHandleProps} props
    */
@@ -24,13 +81,28 @@ export default {
     fullArgs,
     isGroup,
     remoteJid,
+    prefix,
     socket,
     webMessage,
     sendReply,
   }) => {
     const args = fullArgs?.trim() || "";
-    if (/^(list|listar)$/i.test(args)) {
-      await sendReply(formatThemeSchemeList());
+    if (/^(list|listar)(?:\s|$)/i.test(args)) {
+      const listMatch = args.match(/^(?:list|listar)(?:\s+(\d+))?$/i);
+      const page = listMatch ? Number(listMatch[1] || 1) : NaN;
+      const listPage = buildThemeListPage(page, prefix || PREFIX);
+      if (!listPage) {
+        const totalPages = Math.ceil(
+          CHAT_THEME_SCHEME_IDS.length / THEME_LIST_PAGE_SIZE,
+        );
+        throw new InvalidParameterError(
+          `Use ${PREFIX}tema list [1-${totalPages}].`,
+        );
+      }
+
+      await sendNativeFlowButtons(socket, remoteJid, listPage, {
+        quoted: webMessage,
+      });
       return;
     }
 

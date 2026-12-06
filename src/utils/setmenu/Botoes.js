@@ -14,6 +14,13 @@ export function getMenuButtons(prefix = PREFIX, includeCategoryMenus = false) {
       { id: `${prefix}pokemon-menu`, text: "🎮 Pokémon" },
       { id: `${prefix}rpg-menu`, text: "⚔️ RPG" },
     );
+    buttons.splice(
+      5,
+      0,
+      { id: `${prefix}menu-auto`, text: "🤖 Automáticos" },
+      { id: `${prefix}menu-set`, text: "⚙️ Configurações" },
+      { id: `${prefix}menu-testes`, text: "🧪 Testes" },
+    );
   }
 
   return buttons;

@@ -1,3 +1,7 @@
+/**
+ * Attribution: Wikimedia Commons API integration for XIC BOT, maintained by
+ * Xapa. Results include license metadata; verify each item's terms and credit.
+ */
 import { errorLog } from "../utils/logger.js";
 
 const COMMONS_API_URL = "https://commons.wikimedia.org/w/api.php";

@@ -1,3 +1,7 @@
+/**
+ * Attribution: Google Images search adapter for XIC BOT, maintained by Xapa.
+ * Google and the original image creators retain their respective rights.
+ */
 const GOOGLE_IMAGES_URL = "https://www.google.com/search";
 const MAX_RESULTS = 10;
 

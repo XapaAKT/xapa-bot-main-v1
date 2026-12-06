@@ -228,3 +228,153 @@ export default {
 ```
 
 Depois que o arquivo estiver salvo na pasta de comandos, o carregador o inclui na busca recursiva. Não é necessário adicionar um `case` a um despachante central.
+
+## 7. Middlewares: onde colocar lógica global
+
+O middleware customizado oficial fica em `src/middlewares/customMiddleware.js`. Ele recebe:
+
+- `type: "message"` antes de o comando da mensagem ser despachado;
+- `type: "participant"` para eventos de entrada/saída, com `action` e `data`;
+- `socket` para operações avançadas do Baileys;
+- `commonFunctions` em mensagens, contendo os helpers do comando. Em eventos de participante, esse campo é `null`.
+
+Exemplo mínimo de middleware de mensagem:
+
+```javascript
+export async function customMiddleware({
+  type,
+  commonFunctions,
+}) {
+  if (type !== "message" || !commonFunctions) return;
+
+  const { userMessageText, sendReply } = commonFunctions;
+  if (userMessageText?.toLowerCase() === "oi") {
+    await sendReply("Olá!");
+  }
+}
+```
+
+O arquivo atual já tem lógica de exemplo para respostas de áudio a mensagens de riso e a “Oie”. Antes de adicionar outra resposta automática, considere se ela deve rodar em todos os grupos e se precisa ignorar mensagens do próprio bot.
+
+### Fluxo de uma mensagem
+
+`src/loader.js` recebe o evento `messages.upsert` e chama `src/middlewares/onMesssagesUpsert.js`. Esse middleware, em linhas gerais:
+
+1. normaliza a mensagem e obtém remetente, grupo e texto;
+2. trata participantes, eventos especiais e filtros do grupo;
+3. cria `commonFunctions` por meio de `src/utils/loadCommonFunctions.js`;
+4. executa `customMiddleware` para mensagens;
+5. chama `src/utils/dynamicCommand.js`, que procura o alias e aplica as permissões.
+
+O middleware de participantes está em `src/middlewares/onGroupParticipantsUpdate.js`. Ele envia as mensagens de boas-vindas e saída somente quando as opções persistidas do grupo estão ativas. Não coloque uma segunda implementação desse fluxo em `customMiddleware`.
+
+Se uma regra deve valer apenas para um comando, implemente-a em `handle()`, não em middleware global. Evite bloquear o loop de mensagens com tarefas longas; use limites, `await` explícito e tratamento de erros que preserve os logs.
+
+## 8. Helpers injetados e tipos
+
+`src/@types/index.d.ts` documenta `CommandHandleProps` e `CustomMiddlewareProps`. Alguns helpers comuns são:
+
+- respostas e reações: `sendReply`, `sendSuccessReply`, `sendErrorReply`, `sendReact`;
+- mídia: `sendImageFromBuffer`, `sendImageFromFile`, `sendVideoFromURL`, `sendAudioFromFile`;
+- contexto: `args`, `fullArgs`, `fullMessage`, `remoteJid`, `webMessage`, `userLid`;
+- sinalizadores da mensagem: `isImage`, `isVideo`, `isAudio`, `isSticker`, `isReply`.
+
+Confira a assinatura no tipo e em `src/utils/loadCommonFunctions.js` antes de usar um helper. Por exemplo, `sendAudioFromFile(path, true)` envia áudio como mensagem de voz; `false` envia como áudio normal. Para recursos que não têm helper adequado, use o socket injetado e cite a mensagem original quando fizer sentido.
+
+## 9. Configuração, segredos e persistência
+
+`src/config.js` centraliza nome/prefixo, diretórios, temporização de eventos, modo de desenvolvimento e configuração de integrações. Os nomes de variáveis podem ser documentados; **valores de tokens, chaves, credenciais e sessão nunca devem ser copiados para documentação, logs, mensagens ou prompts de IA**. Prefira variáveis de ambiente e placeholders em exemplos. Se uma credencial real estiver versionada, remova-a do histórico conforme o procedimento do projeto e substitua-a no serviço correspondente.
+
+Há mais de um módulo de persistência:
+
+- `src/utils/database.js` mantém configurações globais e dados de grupos em `database.json` na raiz;
+- `src/database/` contém módulos de dados específicos;
+- outros recursos usam arquivos de `database/`, sempre por meio do helper ou módulo correspondente.
+
+Não deduza o local de armazenamento pelo nome do recurso: confira o módulo que o comando já usa e reutilize sua API. Não leia nem grave JSON diretamente em comandos. Valores de configuração precisam de defaults compatíveis com bancos antigos e validação no setter.
+
+Welcome e Exit começam desligados para novos grupos. Em grupos já existentes, valores explicitamente persistidos são preservados; use `welcome 0` e `exit 0` uma vez para desligar um grupo que já estava configurado.
+
+## 10. Menus e ajustes atuais
+
+O menu principal é montado por `src/utils/setmenu/`. `getMenuButtons()` recebe `includeCategoryMenus`; as opções de submenus são incluídas somente no modo de lista. Os formatos e o carrossel são persistidos pelo módulo de banco de dados.
+
+Os menus do dono incluem `menu-set` e `menu-testes`; o menu admin inclui `menu-auto`. O menu principal em modo de lista também oferece esses submenus. Para manter uma lista atualizada:
+
+1. confirme o alias em `commands` no próprio comando;
+2. use o prefixo efetivo (`prefix` recebido pelo handler), não assuma que o prefixo global está em uso;
+3. atualize os testes de menus quando um item entra ou sai;
+4. não anuncie um comando desativado como funcional.
+
+`set-menu-viewonce 1|0` controla a visualização única dos menus que usam esse formato, inclusive os menus de membro/admin/dono e o menu principal quando é enviado em carrossel. O padrão permanece ativo para preservar o comportamento existente.
+
+O comando `tema list [página]` abre uma lista interativa paginada com todos os esquemas conhecidos. As opções são divididas em páginas para respeitar o limite de itens de uma lista do WhatsApp; selecionar uma cor envia o comando correspondente. O ajuste de tema só pode ser aplicado em um grupo.
+
+O teste visual `test-music-cover <título> - <artista>` deve responder a uma imagem de até 16 MB. Ele usa essa imagem fornecida pelo usuário para criar um PNG quadrado de prévia; não busca nem baixa capas de terceiros.
+
+## 11. Serviços, APIs e atribuição de scrapers
+
+Mantenha integrações externas em `src/services/`, não em comandos:
+
+- `src/services/tokito.js` centraliza a integração atual com a API Tokito; `src/services/spider-x-api.js` mantém reexports de compatibilidade;
+- `src/services/music-scraper.js` usa `yt-search`, `yt-dlp-wrap` e `yt-dlp` para pesquisa/metadados e extração de mídia do YouTube;
+- `src/services/music-lyrics.js` usa `yt-search` e o provedor `lyrics.ovh`;
+- `src/commands/member/lyrics-search.js` fornece links de busca para Letras.mus.br, Genius e Musixmatch, sem copiar o texto das letras;
+- `src/services/pinterest-scraper.js` consulta resultados de imagens do Pinterest;
+- `src/services/google-image-search.js`, `src/services/commons-image-search.js` e `src/services/image-search.js` consultam Google Images, Wikimedia Commons e fontes de busca de imagens;
+- `src/services/pack-media-search.js` consulta Tenor, Giphy, Bing Images e DuckDuckGo Images;
+- `src/services/catalog-search.js` usa APIs do Jikan, AniList e TMDb para informações de catálogo;
+- `src/services/sticker.js` e `src/services/ffmpeg.js` concentram processamento de mídia.
+
+Os adaptadores de busca identificam a integração do XIC BOT, as bibliotecas utilizadas e as plataformas/provedores de origem. Ao criar ou manter outro scraper, registre no cabeçalho do serviço:
+
+```text
+Integração do projeto: mantenedor responsável
+Biblioteca/upstream: nome e URL do projeto
+Fonte dos dados: site ou API
+Licença/termos e limites conhecidos
+```
+
+Não atribua ao projeto o conteúdo ou o código de terceiros. Dê crédito ao autor da biblioteca, ao serviço que fornece os dados e ao mantenedor da integração separadamente; confira os nomes e licenças nas fontes oficiais antes de afirmar autoria. Créditos não substituem autorização para copiar ou redistribuir conteúdo. Scrapers e downloads devem respeitar direitos autorais, termos de uso, limites de acesso e a autorização do usuário para o material solicitado.
+
+O comando `letra <música e artista>` retorna links de busca para os provedores de letras; ele não copia nem envia o texto completo. Prefira esse formato quando a fonte não autorizar a redistribuição do conteúdo.
+
+## 12. Conexão Baileys e diagnóstico
+
+`src/connection.js` configura o socket, estado de autenticação, pareamento e reconexão. `src/loader.js` registra listeners; `src/utils/badMacHandler.js` trata uma classe específica de falhas de sessão. Ao investigar uma desconexão:
+
+1. registre o status e o erro, sem imprimir credenciais nem arquivos de autenticação;
+2. diferencie `loggedOut`, `badSession`, `restartRequired` e falhas transitórias;
+3. confirme se uma tentativa de reconexão anterior ainda está ativa antes de iniciar outra;
+4. teste o listener isoladamente antes de alterar o fluxo global.
+
+O hook de reconhecimento para stanzas `<status>` do Baileys é aplicado pelo script de instalação `scripts/patch-baileys-chat-theme.js`. Ele usa o `sendMessageAck` existente e encaminha falhas para `onUnexpectedError`, seguindo a correção proposta em [WhiskeySockets/Baileys#2866](https://github.com/WhiskeySockets/Baileys/pull/2866). Não edite `node_modules` manualmente: alterações ali são descartadas ao reinstalar dependências; mantenha o patch idempotente no script do projeto.
+
+Os logs do bot ficam em `assets/temp/wa-logs.txt`. Redija IDs e dados pessoais ao compartilhar logs externamente.
+
+## 13. Testes e validação
+
+O projeto usa o runner nativo do Node. Execute somente o teste relacionado à alteração durante o desenvolvimento:
+
+```powershell
+node --test src/test/tema.test.js
+node --test src/test/command-menus.test.js
+node --test src/test/music-cover-card.test.js
+node --check src/commands/member/exemplo.js
+```
+
+Crie testes focados para comportamento novo: permissões, limites de entrada, fallbacks ou formatos de saída. Evite testes que dependam de WhatsApp, credenciais reais, acesso irrestrito à rede ou alterações persistentes na sessão. Para integrações externas, injete funções de envio/download e teste os resultados com dados controlados.
+
+## 14. Checklist para pessoas e agentes de IA
+
+Antes de alterar o bot:
+
+- leia este guia e `AGENTS.md`; use `README.md` para instalação e tutoriais de usuário;
+- leia o comando, helper e serviço existentes antes de adicionar uma implementação;
+- mantenha a mudança dentro da camada apropriada: comando, middleware, serviço ou persistência;
+- preserve as alterações já existentes no worktree e não altere `assets/auth/`;
+- valide aliases, pasta de permissão, prefixos por grupo, limites de mídia e tratamento de erros;
+- adicione ou ajuste um teste focado e atualize esta documentação quando o fluxo mudar;
+- nunca envie segredos, dados de sessão ou mensagens privadas para ferramentas externas ou prompts de IA.
+
+Para pedir ajuda a uma IA, compartilhe apenas os arquivos necessários, remova tokens e dados pessoais e peça que ela indique quais arquivos pretende mudar antes de uma refatoração ampla. A IA deve citar as fontes verificadas, não inventar APIs e não afirmar que uma integração externa foi testada sem execução real.

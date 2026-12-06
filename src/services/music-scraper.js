@@ -1,3 +1,8 @@
+/**
+ * Attribution: XIC BOT integration by Xapa; search metadata via yt-search;
+ * extraction via yt-dlp-wrap and yt-dlp. Source platform: YouTube.
+ * Media rights remain with the original uploaders and rights holders.
+ */
 import { existsSync } from "node:fs";
 import { mkdir, unlink } from "node:fs/promises";
 import path from "node:path";

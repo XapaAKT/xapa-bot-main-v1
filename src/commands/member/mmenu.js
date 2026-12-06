@@ -171,6 +171,7 @@ ${readMore()}
 ◈ manga
 ◈ serie
 ◈ yt-search
+◈ letra
 
 ✦━━━━━━━━━━━━✦
 

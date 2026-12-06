@@ -11,7 +11,7 @@ import { describe, it } from "node:test";
 import sharp from "sharp";
 import { proto } from "baileys";
 import adminMenu from "../commands/admin/amenu.js";
-import tema from "../commands/owner/tema.js";
+import tema, { buildThemeListPage } from "../commands/owner/tema.js";
 import ownerMenu from "../commands/owner/omenu.js";
 import {
   formatThemeTestReport,
@@ -23,7 +23,6 @@ import {
   CHAT_THEME_SCHEME_IDS,
   buildPhotoThemeSettingFromBuffer,
   buildThemeMessage,
-  formatThemeSchemeList,
   getThemeVideoSource,
   runThemeFrameSequence,
   sendChatTheme,
@@ -68,6 +67,13 @@ describe("tema command", () => {
       ),
       "utf8",
     );
+    const receiveSource = await readFile(
+      new URL(
+        "../../node_modules/baileys/src/Socket/messages-recv.js",
+        import.meta.url,
+      ),
+      "utf8",
+    );
     const defaultsSource = await readFile(
       new URL(
         "../../node_modules/baileys/src/Defaults/index.js",
@@ -88,24 +94,61 @@ describe("tema command", () => {
       defaultsSource,
       /'chat-wallpaper': '\/mms\/chat-wallpaper-image'/,
     );
+    assert.match(
+      receiveSource,
+      /ws\.on\('CB:status', \(node\) => \{\s*sendMessageAck\(node\)\.catch\(error => onUnexpectedError\(error, 'acking status'\)\);/,
+    );
   });
 
-  it("lists all 49 recognized schemes and allows listing outside groups", async () => {
-    const replies = [];
+  it("offers all 49 recognized schemes in bounded interactive list pages", () => {
+    assert.equal(CHAT_THEME_SCHEME_IDS.length, 49);
+    const totalPages = Math.ceil(CHAT_THEME_SCHEME_IDS.length / 8);
+    const pages = Array.from({ length: totalPages }, (_, index) =>
+      buildThemeListPage(index + 1, "!"),
+    );
+    const rows = pages.flatMap((page) => {
+      const [button] = page.buttons;
+      return JSON.parse(button.buttonParamsJson).sections[0].rows;
+    });
+    const schemeRows = rows.filter(({ title }) =>
+      CHAT_THEME_SCHEME_IDS.includes(title),
+    );
+
+    assert.deepEqual(
+      schemeRows.map(({ title }) => title),
+      CHAT_THEME_SCHEME_IDS,
+    );
+    assert.ok(
+      pages.every(
+        (page) =>
+          JSON.parse(page.buttons[0].buttonParamsJson).sections[0].rows.length <= 10,
+      ),
+    );
+    assert.match(rows[0].id, /^!tema /);
+    assert.ok(rows.some(({ id }) => id === "!tema list 2"));
+    assert.equal(buildThemeListPage(0, "!"), null);
+    assert.equal(buildThemeListPage(totalPages + 1, "!"), null);
+  });
+
+  it("sends the interactive theme list when requested", async () => {
+    const socket = createSocket();
 
     await tema.handle({
       fullArgs: "list",
       isGroup: false,
-      sendReply: async (message) => replies.push(message),
+      remoteJid: "5511999999999@s.whatsapp.net",
+      socket,
+      webMessage: {
+        key: { remoteJid: "5511999999999@s.whatsapp.net", id: "theme-list" },
+        message: { conversation: "!tema list" },
+      },
+      sendReply: async () => {
+        assert.fail("theme list should use an interactive list");
+      },
     });
 
-    assert.equal(CHAT_THEME_SCHEME_IDS.length, 49);
-    assert.match(replies[0], /Base \(23\)/);
-    assert.match(replies[0], /Tonal \(22\)/);
-    assert.match(replies[0], /Minimal \(4\)/);
-    assert.match(replies[0], /Royal-Blue@Tonal/);
-    assert.match(replies[0], /Pearl-Indigo@Minimal/);
-    assert.equal(replies[0], formatThemeSchemeList());
+    assert.equal(socket.calls.length, 1);
+    assert.ok(socket.calls[0][1].interactiveMessage);
   });
 
   it("finds a replied video, including an animated GIF sent as video", () => {

@@ -1,3 +1,8 @@
+/**
+ * Attribution: Pinterest search adapter for XIC BOT, maintained by Xapa.
+ * The source platform is Pinterest; image ownership and reuse rights belong
+ * to the original creators and must be checked before redistribution.
+ */
 const PINTEREST_RESOURCE_URL =
   "https://www.pinterest.com/resource/BaseSearchResource/get/";
 const MAX_RESULTS = 10;

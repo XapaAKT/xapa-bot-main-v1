@@ -95,6 +95,7 @@ ${readMore(3)}
 ◈ manga
 ◈ serie
 ◈ yt-search
+◈ letra
 
 📂 MENUS ESPECÍFICOS
 ◈ familia-menu

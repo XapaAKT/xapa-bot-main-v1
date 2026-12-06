@@ -11,6 +11,12 @@ const sourcePath = resolve(
   "Socket",
   "messages-send.js",
 );
+const receiveSourcePath = resolve(
+  baileysDirectory,
+  "src",
+  "Socket",
+  "messages-recv.js",
+);
 const defaultsPath = resolve(
   baileysDirectory,
   "src",
@@ -70,6 +76,25 @@ const patchWallpaperMediaPath = {
     `${indent}'chat-wallpaper': '/mms/chat-wallpaper-image',${newline}${indent}'product-catalog-image': '/product/image',${newline}`,
 };
 
+const patchStatusAck = {
+  label: "status stanza acknowledgement",
+  pattern:
+    /^([ \t]*)ws\.on\('CB:notification', async \(node\) => \{\r?\n\1    await processNode\('notification', node, 'handling notification', handleNotification\);\r?\n\1\}\);\r?\n/m,
+  patchedPattern:
+    /^([ \t]*)ws\.on\('CB:status', \(node\) => \{\r?\n\1    sendMessageAck\(node\)\.catch\(error => onUnexpectedError\(error, 'acking status'\)\);\r?\n\1\}\);/m,
+  replacement: (indent, newline) =>
+    [
+      `${indent}ws.on('CB:notification', async (node) => {`,
+      `${indent}    await processNode('notification', node, 'handling notification', handleNotification);`,
+      `${indent}});`,
+      "",
+      `${indent}ws.on('CB:status', (node) => {`,
+      `${indent}    sendMessageAck(node).catch(error => onUnexpectedError(error, 'acking status'));`,
+      `${indent}});`,
+      "",
+    ].join(newline),
+};
+
 const installedPackage = JSON.parse(await readFile(packagePath, "utf8"));
 if (installedPackage.name !== "@rexxhayanasi/elaina-baileys") {
   throw new Error(
@@ -80,6 +105,11 @@ if (installedPackage.name !== "@rexxhayanasi/elaina-baileys") {
 const original = await readFile(sourcePath, "utf8");
 const withMediaType = patchBlock(original, patchMediaType);
 const patched = patchBlock(withMediaType, patchType);
+const originalReceiveSource = await readFile(receiveSourcePath, "utf8");
+const patchedReceiveSource = patchBlock(
+  originalReceiveSource,
+  patchStatusAck,
+);
 const originalDefaults = await readFile(defaultsPath, "utf8");
 const patchedDefaults = patchBlock(originalDefaults, patchWallpaperMediaPath);
 
@@ -95,4 +125,11 @@ if (patchedDefaults !== originalDefaults) {
   console.log("Applied the Baileys chat-wallpaper upload path patch.");
 } else {
   console.log("Baileys chat-wallpaper upload path patch is already applied.");
+}
+
+if (patchedReceiveSource !== originalReceiveSource) {
+  await writeFile(receiveSourcePath, patchedReceiveSource, "utf8");
+  console.log("Applied the Baileys status stanza acknowledgement patch.");
+} else {
+  console.log("Baileys status stanza acknowledgement patch is already applied.");
 }
