@@ -1,5 +1,5 @@
 /**
- * Attribution: Wikimedia Commons API integration for XIC BOT, maintained by
+ * Attribution: Wikimedia Commons API integration for ULQUIORRA-BOT, maintained by
  * Xapa. Results include license metadata; verify each item's terms and credit.
  */
 import { errorLog } from "../utils/logger.js";
@@ -8,7 +8,7 @@ const COMMONS_API_URL = "https://commons.wikimedia.org/w/api.php";
 const COMMONS_IMAGE_HOST = "upload.wikimedia.org";
 const MAX_IMAGE_SIZE = 10 * 1024 * 1024;
 const USER_AGENT =
-  "XICBot/1.0 (Wikimedia Commons open-license image search)";
+  "ULQUIORRA-BOT/1.0 (Wikimedia Commons open-license image search)";
 
 function getMetadataValue(metadata, key) {
   return String(metadata?.[key]?.value || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();

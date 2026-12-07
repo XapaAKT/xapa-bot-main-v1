@@ -1,4 +1,4 @@
-# Guia do XIC BOT: funcionamento e criação de comandos
+# Guia do ULQUIORRA-BOT: funcionamento e criação de comandos
 
 Este guia descreve o que está implementado neste workspace. Os exemplos de configuração e comandos abaixo não incluem valores de credenciais.
 
@@ -326,7 +326,7 @@ Mantenha integrações externas em `src/services/`, não em comandos:
 - `src/services/catalog-search.js` usa APIs do Jikan, AniList e TMDb para informações de catálogo;
 - `src/services/sticker.js` e `src/services/ffmpeg.js` concentram processamento de mídia.
 
-Os adaptadores de busca identificam a integração do XIC BOT, as bibliotecas utilizadas e as plataformas/provedores de origem. Ao criar ou manter outro scraper, registre no cabeçalho do serviço:
+Os adaptadores de busca identificam a integração do ULQUIORRA-BOT, as bibliotecas utilizadas e as plataformas/provedores de origem. Ao criar ou manter outro scraper, registre no cabeçalho do serviço:
 
 ```text
 Integração do projeto: mantenedor responsável

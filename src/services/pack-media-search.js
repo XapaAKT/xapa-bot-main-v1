@@ -1,5 +1,5 @@
 /**
- * Attribution: XIC BOT media-search integration, maintained by Xapa.
+ * Attribution: ULQUIORRA-BOT media-search integration, maintained by Xapa.
  * Search sources: Tenor, Giphy, Bing Images, and DuckDuckGo Images.
  * Media rights remain with their creators and providers.
  */

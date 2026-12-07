@@ -1284,7 +1284,7 @@ async function renderAndSendPreview({
 
   await sendImageFromBuffer(
     canvas,
-    "⛓️ XIC BOT // Preview do perfil",
+    "⛓️ ULQUIORRA-BOT // Preview do perfil",
   );
 }
 

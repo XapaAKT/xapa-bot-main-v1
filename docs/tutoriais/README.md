@@ -1,6 +1,6 @@
 # Tutoriais para criar comandos
 
-Este guia ensina, do zero, como criar comandos para o XIC BOT. Os exemplos seguem a estrutura real do projeto e usam os helpers disponíveis em `handle()`.
+Este guia ensina, do zero, como criar comandos para o ULQUIORRA-BOT. Os exemplos seguem a estrutura real do projeto e usam os helpers disponíveis em `handle()`.
 
 ## Roteiro recomendado
 

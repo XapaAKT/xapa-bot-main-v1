@@ -1,5 +1,5 @@
 /**
- * Attribution: XIC BOT integration by Xapa; search metadata via yt-search;
+ * Attribution: ULQUIORRA-BOT integration by Xapa; search metadata via yt-search;
  * extraction via yt-dlp-wrap and yt-dlp. Source platform: YouTube.
  * Media rights remain with the original uploaders and rights holders.
  */

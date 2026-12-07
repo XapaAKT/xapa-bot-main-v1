@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080808">
+    <meta name="description" content="Painel administrativo do ULQUIORRA-BOT.">
+    <title>꧁༺𖤐⃟𝆺𝅥⃝🩸𝙐𝙇𝙌𝙐𝙄𝙊𝙍𝙍𝘼-𝘽𝙊𝙏🩸⃝𝆺𝅥⃟𖤐༻꧂</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="paper-grain" aria-hidden="true"></div>
+    <section id="login-view" class="login-view">
+      <div class="login-card ripped-edge">
+        <div class="login-stamp" aria-hidden="true">⛓</div>
+        <p class="eyebrow">ACESSO RESTRITO · PAINEL LOCAL</p>
+        <h1 class="brand-title">꧁༺𖤐⃟𝆺𝅥⃝🩸𝙐𝙇𝙌𝙐𝙄𝙊𝙍𝙍𝘼-𝘽𝙊𝙏🩸⃝𝆺𝅥⃟𖤐༻꧂</h1>
+        <p class="muted">Entre com a senha exibida no terminal do bot. Acesso somente pela sua rede privada.</p>
+        <form id="login-form">
+          <label for="password">Senha do painel</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+          <button class="primary-button" type="submit"><span>Entrar no painel</span><span aria-hidden="true">↗</span></button>
+          <p id="login-error" class="error-message" role="alert"></p>
+        </form>
+        <p class="security-note"><span aria-hidden="true">◆</span> Não compartilhe sua senha nem exponha a porta à internet.</p>
+      </div>
+    </section>
+
+    <section id="dashboard-view" class="app-shell" hidden>
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-sigil" aria-hidden="true">𖤐</div>
+          <div>
+            <p class="brand-kicker">SISTEMA DE CONTROLE</p>
+            <p class="sidebar-brand-name">ULQUIORRA<span>-BOT</span></p>
+          </div>
+        </div>
+        <div class="sidebar-status">
+          <span id="sidebar-status-dot" class="status-dot"></span>
+          <span id="sidebar-status-text">Verificando conexão</span>
+        </div>
+        <nav class="side-nav" aria-label="Navegação principal">
+          <p class="nav-caption">OPERAÇÃO</p>
+          <button class="nav-item active" type="button" data-page="overview"><span class="nav-icon">◈</span><span>Dashboard</span><span class="nav-index">01</span></button>
+          <button class="nav-item" type="button" data-page="connected"><span class="nav-icon">⛓</span><span>Grupos conectados</span><span class="nav-index">02</span></button>
+          <button class="nav-item" type="button" data-page="groups"><span class="nav-icon">▤</span><span>Gerenciamento de grupos</span><span class="nav-index">03</span></button>
+
+          <p class="nav-caption">PROTEÇÃO</p>
+          <button class="nav-item" type="button" data-page="antilink"><span class="nav-icon">⌁</span><span>Antilink</span><span class="nav-index">04</span></button>
+          <button class="nav-item" type="button" data-page="antispam"><span class="nav-icon">▧</span><span>Antispam</span><span class="nav-index">05</span></button>
+          <button class="nav-item" type="button" data-page="antiflood"><span class="nav-icon">≋</span><span>Antiflood</span><span class="nav-index">06</span></button>
+          <button class="nav-item" type="button" data-page="moderation"><span class="nav-icon">⚒</span><span>Moderação</span><span class="nav-index">07</span></button>
+
+          <p class="nav-caption">COMUNIDADE</p>
+          <button class="nav-item" type="button" data-page="welcome"><span class="nav-icon">✳</span><span>Boas-vindas</span><span class="nav-index">08</span></button>
+          <button class="nav-item" type="button" data-page="farewells"><span class="nav-icon">↘</span><span>Despedidas</span><span class="nav-index">09</span></button>
+          <button class="nav-item" type="button" data-page="commands"><span class="nav-icon">⌘</span><span>Comandos</span><span class="nav-index">10</span></button>
+          <button class="nav-item" type="button" data-page="autoresponder"><span class="nav-icon">↻</span><span>Respostas automáticas</span><span class="nav-index">11</span></button>
+          <button class="nav-item" type="button" data-page="warnings"><span class="nav-icon">⚑</span><span>Sistema de advertências</span><span class="nav-index">12</span></button>
+
+          <p class="nav-caption">SISTEMA</p>
+          <button class="nav-item" type="button" data-page="users"><span class="nav-icon">♙</span><span>Usuários e permissões</span><span class="nav-index">13</span></button>
+          <button class="nav-item" type="button" data-page="logs"><span class="nav-icon">▥</span><span>Logs e atividades</span><span class="nav-index">14</span></button>
+          <button class="nav-item" type="button" data-page="settings"><span class="nav-icon">⚙</span><span>Configurações</span><span class="nav-index">15</span></button>
+        </nav>
+        <div class="sidebar-footer">
+          <span class="footer-chain" aria-hidden="true">⛓ ━━━━━ ⛓</span>
+          <span>PAINEL LOCAL · SESSÃO PROTEGIDA</span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button id="sidebar-toggle" class="mobile-menu" type="button" aria-label="Abrir navegação" aria-expanded="false">☰</button>
+            <div>
+              <p class="eyebrow">ULQUIORRA-BOT <span class="slash">/</span> <span id="current-section">DASHBOARD</span></p>
+              <h1 id="page-title">Centro de operações</h1>
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <span id="connection-status" class="status-pill"><span class="status-dot"></span>Verificando...</span>
+            <button id="logout-button" class="quiet-button" type="button">Sair <span aria-hidden="true">↗</span></button>
+          </div>
+        </header>
+
+        <section id="page-overview" class="page active">
+          <div class="hero-panel ripped-edge">
+            <div class="hero-copy">
+              <p class="eyebrow">ESTAÇÃO DE CONTROLE · <span id="hero-date"></span></p>
+              <h2>꧁༺𖤐⃟𝆺𝅥⃝🩸𝙐𝙇𝙌𝙐𝙄𝙊𝙍𝙍𝘼-𝘽𝙊𝙏🩸⃝𝆺𝅥⃟𖤐༻꧂</h2>
+              <p>Uma central de operação para os grupos conectados. Ajuste somente recursos que já estão integrados ao bot.</p>
+              <button class="text-button" type="button" data-open-page="connected">VER GRUPOS CONECTADOS <span aria-hidden="true">↗</span></button>
+            </div>
+            <div class="hero-stamp" aria-hidden="true"><span>ULQ</span><small>WHATSAPP<br>CONTROL</small></div>
+            <div class="hero-scratch" aria-hidden="true"></div>
+          </div>
+
+          <div class="metric-grid">
+            <article class="metric-card"><p class="eyebrow">CONEXÃO</p><strong id="overview-status" class="metric-value">—</strong><span class="metric-note">Estado atual do WhatsApp</span></article>
+            <article class="metric-card"><p class="eyebrow">GRUPOS</p><strong id="group-count" class="metric-value">—</strong><span class="metric-note">Grupos acessíveis ao bot</span></article>
+            <article class="metric-card"><p class="eyebrow">PESSOAS ALCANÇADAS</p><strong id="user-count" class="metric-value">—</strong><span class="metric-note">Participantes únicos disponíveis</span></article>
+            <article class="metric-card"><p class="eyebrow">MENSAGENS</p><strong class="metric-value metric-unknown">N/D</strong><span class="metric-note">Contagem não instrumentada no bot</span></article>
+            <article class="metric-card"><p class="eyebrow">COMANDOS NO PAINEL</p><strong id="command-count" class="metric-value">0</strong><span class="metric-note">Executados nesta sessão</span></article>
+            <article class="metric-card"><p class="eyebrow">PROTEÇÕES ATIVAS</p><strong id="protection-count" class="metric-value">—</strong><span class="metric-note">Opções suportadas nos grupos</span></article>
+          </div>
+
+          <div class="content-grid">
+            <article class="panel-card">
+              <div class="panel-heading"><div><p class="eyebrow">SINAL DO SISTEMA</p><h3>Atividade recente</h3></div><button class="quiet-button" type="button" data-open-page="logs">ABRIR LOGS ↗</button></div>
+              <ol id="activity-log" class="activity-log" aria-live="polite"><li class="empty-state">As ações desta sessão aparecerão aqui.</li></ol>
+            </article>
+            <article class="panel-card event-card">
+              <div class="panel-heading"><div><p class="eyebrow">HISTÓRICO DE EVENTOS</p><h3>Coleta não conectada</h3></div><span class="pending-mark">PENDENTE</span></div>
+              <p>O bot ainda não registra eventos históricos em uma fonte consultável pelo painel. Nenhum dado será estimado ou inventado.</p>
+              <span class="card-rule"></span>
+              <p class="small-muted">Mensagens processadas e atividades anteriores a esta sessão não estão disponíveis.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="page-connected" class="page" hidden>
+          <div class="page-heading"><p class="eyebrow">REDE ATIVA</p><h2>Grupos conectados</h2><p class="muted">Grupos retornados pela conexão atual do WhatsApp. As imagens e participantes são consultados quando disponíveis.</p></div>
+          <div id="connected-group-list" class="group-grid"></div>
+          <p id="connected-groups-error" class="error-message" role="alert"></p>
+        </section>
+
+        <section id="page-groups" class="page" hidden>
+          <div class="page-heading-row"><div class="page-heading"><p class="eyebrow">CONTROLE INDIVIDUAL</p><h2>Gerenciamento de grupos</h2><p class="muted">Cada ajuste é salvo no grupo escolhido e não altera os demais.</p></div><button id="open-leave-dialog" class="danger-outline" type="button">⛓ Sair de grupos</button></div>
+          <div class="management-layout">
+            <article class="panel-card group-picker-card">
+              <label for="group-select">Grupo do WhatsApp</label>
+              <select id="group-select"><option value="">Carregando grupos...</option></select>
+              <p id="group-id" class="small-muted"></p>
+              <div id="selected-group-summary" class="selected-group-summary"></div>
+            </article>
+            <article id="group-settings" class="panel-card settings-panel" hidden>
+              <div class="panel-heading"><div><p class="eyebrow">CONFIGURAÇÃO DO GRUPO</p><h3>Recursos integrados</h3></div><span class="live-tag">SALVA NO BOT</span></div>
+              <div class="prefix-field"><label for="group-prefix">Prefixo dos comandos</label><input id="group-prefix" maxlength="3" autocomplete="off" placeholder="¡"></div>
+              <div id="feature-list" class="feature-list"></div>
+              <button id="save-settings" class="primary-button" type="button">Salvar alterações <span aria-hidden="true">↗</span></button>
+              <p id="groups-error" class="error-message" role="alert"></p>
+            </article>
+          </div>
+        </section>
+
+        <section id="page-antilink" class="page" hidden>
+          <div class="page-heading"><p class="eyebrow">PROTEÇÃO INTEGRADA</p><h2>Antilink</h2><p class="muted">Este controle altera a configuração `antiLink` existente por grupo.</p></div>
+          <article class="panel-card feature-control-card"><label for="antilink-group">Grupo</label><select id="antilink-group"></select><div id="antilink-control"></div><p class="small-muted">A proteção existente é aplicada pelo middleware de mensagens. Não há painel de permissões de links nesta integração.</p><p id="antilink-error" class="error-message" role="alert"></p></article>
+        </section>
+
+        <section id="page-antispam" class="page" hidden>
+          <div class="page-heading"><p class="eyebrow">PROTEÇÃO · INTEGRAÇÃO PENDENTE</p><h2>Antispam</h2><p class="muted">Não há um controle antispam persistido e conectado ao fluxo do bot neste momento.</p></div>
+          <article class="panel-card pending-panel"><span class="pending-stamp">NÃO CONECTADO</span><h3>Sem interruptores fictícios</h3><p>Este espaço está preparado para receber uma API quando o recurso for implementado no middleware e na persistência. Nenhuma alteração será enviada ao bot.</p><ul class="pending-list"><li>Antispam, detecção de repetição e janela de tempo</li><li>Antipalavrão, anticontato e antipornografia</li><li>Proteção contra divulgação e mensagens repetidas</li><li>Ação de moderação, exceções por grupo e auditoria</li></ul></article>
+        </section>
+
+        <section id="page-antiflood" class="page" hidden>
+          <div class="page-heading"><p class="eyebrow">PROTEÇÃO · INTEGRAÇÃO PENDENTE</p><h2>Antiflood</h2><p class="muted">O bot não possui um limitador de frequência integrado a este painel.</p></div>
+          <article class="panel-card pending-panel"><span class="pending-stamp">NÃO CONECTADO</span><h3>Configuração indisponível</h3><p>Limites, janelas, exceções e ações não serão simulados. A conexão deve ser implementada no middleware antes de ativar controles aqui.</p></article>
+        </section>
+
+        <section id="page-moderation" class="page" hidden>
+          <div class="page-heading"><p class="eyebrow">AÇÕES EXISTENTES</p><h2>Moderação</h2><p class="muted">Atalhos para handlers administrativos já carregados pelo bot. A execução continua sujeita às validações e limitações do comando original.</p></div>
+          <div id="moderation-actions" class="action-grid"></div>
+          <article class="notice-card"><strong>Importante</strong><span>As respostas dos comandos podem ser enviadas ao grupo selecionado. Ações que exigem um membro usam o seletor da tela de comandos.</span></article>
+        </section>
+
+        <section id="page-welcome" class="page" hidden>
+          <div class="page-heading"><p class="eyebrow">RECURSO INTEGRADO</p><h2>Boas-vindas</h2><p class="muted">Ative ou desative a opção `welcome` já usada pelo bot para cada grupo.</p></div>
+          <article class="panel-card feature-control-card"><label for="welcome-group">Grupo</label><select id="welcome-group"></select><div id="welcome-control"></div><p id="welcome-error" class="error-message" role="alert"></p></article>
+        </section>
+
+        <section id="page-farewells" class="page" hidden>
+          <div class="page-heading"><p class="eyebrow">COMUNIDADE · INTEGRAÇÃO PENDENTE</p><h2>Despedidas</h2><p class="muted">Não foi encontrada uma configuração de despedida conectada ao painel.</p></div>
+          <article class="panel-card pending-panel"><span class="pending-stamp">NÃO CONECTADO</span><h3>Mensagens de saída não configuradas</h3><p>A configuração e o evento de saída ainda precisam ser ligados ao backend antes que este painel possa alterá-los.</p></article>
+        </section>
+
+        <section id="page-commands" class="page" hidden>
+          <div class="page-heading"><p class="eyebrow">HANDLERS DO BOT</p><h2>Comandos</h2><p class="muted">Lista de comandos por categoria. O comando será executado no grupo selecionado e as respostas normais podem aparecer no chat.</p></div>
+          <article class="panel-card command-card">
+            <label for="command-group">Grupo</label><select id="command-group"><option value="">Carregando grupos...</option></select>
+            <label for="command-filter">Filtrar comandos</label><input id="command-filter" type="search" autocomplete="off" placeholder="Nome, alias ou descrição">
+            <label for="command-select">Comando</label><select id="command-select"><option value="">Carregando comandos...</option></select>
+            <p id="command-description" class="muted"></p>
+            <label for="member-select">Participante alvo <span class="optional">· opcional</span></label><select id="member-select"><option value="">Sem participante selecionado</option></select>
+            <p class="small-muted">Use quando o handler precisar de menção ou resposta a alguém.</p>
+            <label for="command-args">Argumentos</label><input id="command-args" maxlength="1000" autocomplete="off" placeholder="Argumentos aceitos pelo comando">
+            <p id="command-usage" class="small-muted"></p>
+            <label id="command-confirm-row" class="confirm-row" hidden><input id="confirm-command-action" type="checkbox"><span id="command-confirm-text"></span></label>
+            <button id="run-command" class="primary-button" type="button">Executar no grupo <span aria-hidden="true">↗</span></button>
+            <p id="commands-error" class="error-message" role="alert"></p>
+          </article>
+        </section>
+
+        <section id="page-autoresponder" class="page" hidden>
+          <div class="page-heading"><p class="eyebrow">CONFIGURAÇÃO EXISTENTE</p><h2>Respostas automáticas</h2><p class="muted">Ative o recurso por grupo e consulte os gatilhos globais atualmente cadastrados.</p></div>
+          <article class="panel-card feature-control-card"><label for="autoresponder-group">Grupo</label><select id="autoresponder-group"></select><div id="autoresponder-control"></div><p id="autoresponder-error" class="error-message" role="alert"></p></article>
+          <article class="panel-card response-list-card"><div class="panel-heading"><div><p class="eyebrow">DADOS CADASTRADOS</p><h3>Gatilhos e respostas</h3></div><span id="autoresponder-count" class="live-tag">—</span></div><div id="autoresponder-list" class="response-list"></div><p class="small-muted">Esta tela é somente leitura; a edição é feita pelos comandos existentes.</p></article>
+        </section>
+
+        <section id="page-warnings" class="page" hidden>
+          <div class="page-heading"><p class="eyebrow">MODERAÇÃO EXISTENTE</p><h2>Sistema de advertências</h2><p class="muted">Use os comandos já registrados para advertir, consultar ou reverter advertências.</p></div>
+          <div id="warning-actions" class="action-grid"></div>
+          <article class="notice-card"><strong>Consulta de advertências</strong><span>Os dados são mantidos pelo sistema atual. A consulta e as alterações continuam passando pelos comandos existentes, com seleção de grupo e participante.</span></article>
+        </section>
+
+        <section id="page-users" class="page" hidden>
+          <div class="page-heading"><p class="eyebrow">PERMISSÕES DO PROJETO</p><h2>Usuários e permissões</h2><p class="muted">Os papéis vêm da organização das pastas de comandos; o painel não altera permissões individuais.</p></div>
+          <div class="role-grid">
+            <article class="panel-card role-card"><span class="role-symbol">01</span><p class="eyebrow">OWNER</p><h3>Dono</h3><p>Comandos carregados da pasta de proprietário.</p><strong id="owner-command-total">— comandos</strong></article>
+            <article class="panel-card role-card"><span class="role-symbol">02</span><p class="eyebrow">ADMIN</p><h3>Administrador</h3><p>Comandos administrativos carregados pelo bot.</p><strong id="admin-command-total">— comandos</strong></article>
+            <article class="panel-card role-card"><span class="role-symbol">03</span><p class="eyebrow">MEMBER</p><h3>Membro</h3><p>Comandos disponíveis aos membros conforme o dispatcher.</p><strong id="member-command-total">— comandos</strong></article>
+          </div>
+          <article class="notice-card"><strong>Sem edição de ACL</strong><span>Não existe um editor de permissões de usuário conectado ao backend. Os comandos mantêm a validação original e ações de alto risco permanecem bloqueadas no painel.</span></article>
+        </section>
+
+        <section id="page-logs" class="page" hidden>
+          <div class="page-heading-row"><div class="page-heading"><p class="eyebrow">REGISTRO DA SESSÃO</p><h2>Logs e atividades</h2><p class="muted">Ações iniciadas nesta sessão do painel; não representa o histórico completo do bot.</p></div><button id="clear-log" class="quiet-button" type="button">LIMPAR ESTA SESSÃO</button></div>
+          <article class="panel-card"><ol id="activity-log-full" class="activity-log" aria-live="polite"><li class="empty-state">Nenhuma ação nesta sessão.</li></ol></article>
+          <article class="notice-card"><strong>Histórico global não conectado</strong><span>Logs históricos e eventos de mensagens ainda não têm uma API de consulta neste painel.</span></article>
+        </section>
+
+        <section id="page-settings" class="page" hidden>
+          <div class="page-heading"><p class="eyebrow">SISTEMA LOCAL</p><h2>Configurações</h2><p class="muted">Informações de operação do painel e atalhos para opções já suportadas.</p></div>
+          <div class="settings-grid">
+            <article class="panel-card"><p class="eyebrow">SEGURANÇA</p><h3>Acesso protegido</h3><p>Senha obrigatória, cookie de sessão protegido e acesso pela rede privada.</p><span class="live-tag">ATIVO</span></article>
+            <article class="panel-card"><p class="eyebrow">CONEXÃO</p><h3>WhatsApp</h3><p id="settings-connection">Verificando estado da conexão.</p><span id="settings-state" class="small-muted"></span></article>
+            <article class="panel-card"><p class="eyebrow">CONFIGURAÇÃO POR GRUPO</p><h3>Prefixo e recursos</h3><p>Essas opções são salvas por grupo na configuração já usada pelo bot.</p><button class="text-button" type="button" data-open-page="groups">ABRIR CONFIGURAÇÕES ↗</button></article>
+          </div>
+          <article class="notice-card"><strong>Opções não expostas aqui</strong><span>Tokens, credenciais e configurações internas não são exibidos pelo painel.</span></article>
+        </section>
+
+        <footer class="main-footer"><span>ULQUIORRA-BOT · CONTROLE LOCAL</span><span>ESTRUTURA · SEGURANÇA · OPERAÇÃO</span></footer>
+      </main>
+      <button id="sidebar-backdrop" class="sidebar-backdrop" type="button" aria-label="Fechar navegação" hidden></button>
+
+      <dialog id="leave-groups-dialog" class="dialog-card" aria-labelledby="leave-dialog-title">
+        <div class="panel-heading"><div><p class="eyebrow">AÇÃO DESTRUTIVA</p><h2 id="leave-dialog-title">Sair de grupos</h2></div><button id="close-leave-dialog" class="quiet-button" type="button" aria-label="Fechar">✕</button></div>
+        <p class="muted">O bot será removido dos grupos selecionados. Isso não apaga os grupos nem o histórico.</p>
+        <div class="selection-tools"><button id="select-all-groups" class="text-button" type="button">Selecionar todos</button><button id="clear-group-selection" class="text-button" type="button">Limpar seleção</button></div>
+        <div id="leave-groups-list" class="group-select-list"></div>
+        <label class="confirm-row"><input id="confirm-group-leave" type="checkbox"><span>Confirmo que quero remover o bot dos grupos selecionados.</span></label>
+        <p id="leave-groups-error" class="error-message" role="alert"></p>
+        <div class="dialog-actions"><button id="cancel-leave-dialog" class="quiet-button" type="button">Cancelar</button><button id="leave-selected-groups" class="danger-button" type="button" disabled>Sair dos selecionados</button></div>
+      </dialog>
+    </section>
+  </body>
+</html>

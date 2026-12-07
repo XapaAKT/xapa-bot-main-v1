@@ -1,5 +1,5 @@
 /**
- * Attribution: Pinterest search adapter for XIC BOT, maintained by Xapa.
+ * Attribution: Pinterest search adapter for ULQUIORRA-BOT, maintained by Xapa.
  * The source platform is Pinterest; image ownership and reuse rights belong
  * to the original creators and must be checked before redistribution.
  */

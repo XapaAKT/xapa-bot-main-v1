@@ -13,7 +13,7 @@ import { errorLog } from "../../utils/logger.js";
 
 const PACK_SIZE = 50;
 const MAX_QUERY_LENGTH = 100;
-const PACK_PUBLISHER = "Pack criado pelo XIC-BOT";
+const PACK_PUBLISHER = "Pack criado pelo ULQUIORRA-BOT";
 const PROCESSING_CONCURRENCY = 4;
 
 function summarizeError(error) {
@@ -134,7 +134,7 @@ export default {
         stickers,
         name: theme,
         publisher: PACK_PUBLISHER,
-        description: `Pack criado pelo XIC-BOT: ${theme}`,
+        description: `Pack criado pelo ULQUIORRA-BOT: ${theme}`,
       });
       await sendSuccessReact();
     } finally {

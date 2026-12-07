@@ -35,7 +35,7 @@ export async function notifyJoinRequest({ socket, data }) {
   await sendInteractiveButtons(socket, remoteJid, {
     title: "Pedido para entrar no grupo",
     text: `👤 @${participantNumber} pediu para entrar neste grupo.\n\nEscolha uma ação:`,
-    footer: "XIC-BOT • Solicitação de entrada",
+    footer: "ULQUIORRA-BOT • Solicitação de entrada",
     buttons: [
       { id: approveId, text: "✅ Aceitar" },
       { id: rejectId, text: "❌ Recusar" },

@@ -50,7 +50,7 @@ export default {
 
     if (!question) {
       await sendReply(
-        `🛠️ *Suporte XIC BOT*\n` +
+        `🛠️ *Suporte ULQUIORRA-BOT*\n` +
           `Este suporte usa respostas rápidas, sem IA.\n\n` +
           `Exemplos:\n` +
           `• ${prefix}suporte como usar downloads\n` +

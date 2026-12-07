@@ -12,24 +12,24 @@ export default {
     const vcard = [
       "BEGIN:VCARD",
       "VERSION:3.0",
-      "FN:XIC Laboratório",
-      "ORG:XIC Bot;",
+      "FN:ULQUIORRA-BOT",
+      "ORG:ULQUIORRA-BOT;",
       `TEL;type=CELL;type=VOICE;waid=${DEMO_NUMBER}:+${DEMO_NUMBER}`,
       "URL:https://example.com",
-      "NOTE:Contato demonstrativo do XIC Bot.",
+      "NOTE:Contato demonstrativo do ULQUIORRA-BOT.",
       "END:VCARD",
     ].join("\n");
 
     await socket.sendMessage(remoteJid, {
       contacts: {
-        displayName: "XIC Laboratório",
+        displayName: "ULQUIORRA-BOT",
         contacts: [{ vcard }],
       },
     });
     await sendInteractiveButtons(socket, remoteJid, {
       title: "📇 Contato demonstrativo",
       text: "Contato de teste com empresa e ação rápida.",
-      footer: "XIC Bot Lab",
+      footer: "ULQUIORRA-BOT",
       buttons: [
         { id: `${PREFIX}brincar vitrine`, text: "🛒 Abrir vitrine" },
         { id: `${PREFIX}brincar caca`, text: "🗺️ Caça ao tesouro" },

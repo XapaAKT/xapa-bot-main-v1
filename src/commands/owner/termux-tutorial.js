@@ -58,7 +58,7 @@ const STEPS = [
   {
     title: "Passo 4/5: colocar os arquivos do bot",
     text:
-      "Clone o repositório do XIC BOT com estes comandos:\n\n" +
+      "Clone o repositório do ULQUIORRA-BOT com estes comandos:\n\n" +
       `git clone ${BOT_REPOSITORY_URL} bot\n` +
       "cd bot\n\n" +
       "Ou use o botão abaixo para receber o projeto em um arquivo ZIP neste chat.\n\n" +
@@ -178,7 +178,7 @@ export default {
         await sendDocumentFromBuffer(
           archive,
           "application/zip",
-          "xic-bot.zip",
+          "ulquiorra-bot.zip",
         );
       } catch (error) {
         errorLog(`[TERMUX TUTORIAL DOWNLOAD ERROR] ${error.stack || error.message || error}`);

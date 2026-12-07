@@ -1,4 +1,4 @@
-# XIC BOT AGENT GUIDE
+# ULQUIORRA-BOT AGENT GUIDE
 
 This file is the single source of truth for agents and contributors who need fast, reliable project context.
 
@@ -15,7 +15,7 @@ For installation walkthroughs and end-user tutorials, see `README.md`.
 
 ## PROJECT_OVERVIEW
 
-**XIC BOT** is a modular WhatsApp bot framework built on the Baileys ecosystem.
+**ULQUIORRA-BOT** is a modular WhatsApp bot framework built on the Baileys ecosystem.
 
 Core principles:
 
@@ -43,6 +43,7 @@ Main runtime flow:
 4. `src/middlewares/onMesssagesUpsert.js` receives messages, filters stale events, handles muted users and participant events, and injects common functions.
 5. `src/utils/dynamicCommand.js` validates prefix, permission, group state, and dispatches the selected command.
 6. `src/services/*` and `src/utils/*` provide integrations, media processing, database access, and helpers.
+7. `src/services/dashboard.js` serves the password-protected, local-network management panel.
 
 High-value architectural notes:
 
@@ -69,6 +70,7 @@ High-value architectural notes:
 | `src/services/spider-x-api.js` | Spider X integration for downloads, AI, Pinterest, Brat, and related endpoints. |
 | `src/services/sticker.js` | Sticker processing and EXIF handling. |
 | `src/services/ffmpeg.js` | Media conversion and audio/video processing. |
+| `src/services/dashboard.js` | Local-network web panel for bot status, group settings, and administrative commands. |
 
 ## COMMAND_GUIDE
 

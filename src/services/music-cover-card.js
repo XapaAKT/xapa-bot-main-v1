@@ -81,7 +81,7 @@ export async function renderMusicCoverCard({
       <rect x="88" y="1122" width="1024" height="2" fill="#ffffff" fill-opacity=".25"/>
       <rect x="88" y="1122" width="414" height="2" fill="url(#accent)"/>
       <text x="88" y="1165" fill="#ffffff" fill-opacity=".62" font-family="Arial, sans-serif" font-size="15" letter-spacing="3">MUSIC COVER PREVIEW</text>
-      <text x="1112" y="1165" fill="#9fffd5" font-family="Arial, sans-serif" font-size="15" text-anchor="end" letter-spacing="3">XAPA  •  XIC BOT</text>
+      <text x="1112" y="1165" fill="#9fffd5" font-family="Arial, sans-serif" font-size="15" text-anchor="end" letter-spacing="3">XAPA  •  ULQUIORRA-BOT</text>
     </svg>
   `);
 

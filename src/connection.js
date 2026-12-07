@@ -27,6 +27,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import pino from "pino";
 import { PREFIX, TEMP_DIR } from "./config.js";
+import { setDashboardSocket } from "./services/dashboard.js";
 import { load } from "./loader.js";
 import { badMacHandler } from "./utils/badMacHandler.js";
 import { onlyNumbers, question } from "./utils/index.js";
@@ -134,6 +135,7 @@ export async function connect() {
     emitOwnEvents: false,
     msgRetryCounterCache,
   });
+  setDashboardSocket(socket);
 
   // Verificação de socket completo
   socket.ev.on("connection.update", async (update) => {

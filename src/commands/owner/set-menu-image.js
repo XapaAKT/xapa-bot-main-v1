@@ -34,12 +34,12 @@ export default {
     }
 
     try {
-      const menuImagePath = path.join(ASSETS_DIR, "images", "xic-bot.png");
+      const menuImagePath = path.join(ASSETS_DIR, "images", "ulquiorra-bot.png");
 
       let backupPath = "";
 
       if (fs.existsSync(menuImagePath)) {
-        backupPath = path.join(ASSETS_DIR, "images", "xic-bot-backup.png");
+        backupPath = path.join(ASSETS_DIR, "images", "ulquiorra-bot-backup.png");
 
         fs.copyFileSync(menuImagePath, backupPath);
       }

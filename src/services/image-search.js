@@ -1,5 +1,5 @@
 /**
- * Attribution: XIC BOT image-search integration, maintained by Xapa.
+ * Attribution: ULQUIORRA-BOT image-search integration, maintained by Xapa.
  * Sources include Yandex, Bing, Rule34, Gelbooru, and Yande; rights and terms
  * remain with those providers and the original image creators.
  */

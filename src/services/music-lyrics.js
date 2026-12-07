@@ -1,5 +1,5 @@
 /**
- * Attribution: XIC BOT integration by Xapa; search metadata via yt-search;
+ * Attribution: ULQUIORRA-BOT integration by Xapa; search metadata via yt-search;
  * lyrics data provider: lyrics.ovh. Lyrics rights remain with their holders.
  */
 import yts from "yt-search";

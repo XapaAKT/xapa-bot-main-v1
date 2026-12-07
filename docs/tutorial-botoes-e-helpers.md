@@ -229,7 +229,7 @@ Para listas e CTAs, confira os campos obrigatórios da versão instalada do help
 3. Confirme que o botão aparece e que tocar nele envia o comando correto.
 4. Teste o prefixo personalizado do grupo e as permissões do comando de destino.
 5. Registre os erros do `sendNativeFlowButtons` no log. Não esconda a exceção nem anuncie sucesso antes de o envio terminar.
-6. No XIC BOT, use os exemplos `enviar-botoes`, `exemplo-gatilho` e o comando de testes de botões `tb` para conferir os formatos suportados.
+6. No ULQUIORRA-BOT, use os exemplos `enviar-botoes`, `exemplo-gatilho` e o comando de testes de botões `tb` para conferir os formatos suportados.
 
 Se a mensagem chega sem botão, confira se o código usa `sendNativeFlowButtons` e se o socket tem `relayMessage`. Se o botão aparece, mas o clique não executa nada, confira o `id`, o prefixo, o registro do comando e o tratamento de mensagens interativas recebidas.
 

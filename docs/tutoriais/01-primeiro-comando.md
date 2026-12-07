@@ -1,6 +1,6 @@
 # 1. Criando seu primeiro comando
 
-Um comando do XIC BOT é um arquivo JavaScript com metadados e uma função `handle`. O carregador encontra o arquivo, reconhece os nomes cadastrados e chama `handle()` quando o comando é usado.
+Um comando do ULQUIORRA-BOT é um arquivo JavaScript com metadados e uma função `handle`. O carregador encontra o arquivo, reconhece os nomes cadastrados e chama `handle()` quando o comando é usado.
 
 ## Passo 1: escolha a pasta
 

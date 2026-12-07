@@ -2,6 +2,7 @@ node_modules/
 temp/
 assets/images/personalizado/
 .env
+assets/temp/dashboard-password
 baileys_store/
 *.log
 .DS_Store

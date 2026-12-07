@@ -51,7 +51,7 @@ export default {
 
       await sendImageFromBuffer(
         card,
-        "🎧 Prévia de capa musical criada pelo XIC BOT.",
+        "🎧 Prévia de capa musical criada pelo ULQUIORRA-BOT.",
       );
       await sendSuccessReact();
     } finally {
