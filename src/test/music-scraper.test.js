@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { getYoutubeVideoId } from "../services/music-scraper.js";
+import { getYoutubeVideoId } from "../scrapers/music-scraper.js";
 
 describe("getYoutubeVideoId", () => {
   it("extracts IDs from standard YouTube URL formats", () => {

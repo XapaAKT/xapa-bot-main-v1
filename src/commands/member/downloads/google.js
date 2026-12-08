@@ -1,6 +1,6 @@
 import { PREFIX } from "../../../config.js";
 import { InvalidParameterError } from "../../../errors/index.js";
-import { searchGoogleImages } from "../../../services/google-image-search.js";
+import { searchGoogleImages } from "../../../scrapers/google-image-search.js";
 import { errorLog } from "../../../utils/logger.js";
 import {
   generateWAMessageContent,

@@ -20,6 +20,50 @@ const YTDLP_PATH = path.resolve(
 const YTDlpWrap = YTDlpWrapModule.default || YTDlpWrapModule;
 let ytDlpPromise;
 
+/* ── PONTUAÇÃO DE VERSÃO ───────────────────────────────────────────────
+   O YouTube está cheio de versão censurada, rádio edit e Kidz Bop.
+   Estes padrões decidem o que sobe e o que afunda na lista.
+   Mexa aqui se quiser inverter a preferência. */
+const RE_LIBERADA =
+  /\b(explicit|uncensored|sem censura|parental advisory|album version|dirty)\b/i;
+const RE_CENSURADA =
+  /\b(clean|censored|censurad[ao]|radio edit|kidz bop|lyrics clean|sem palavr)/i;
+const RE_LIXO =
+  /\b(cover|karaoke|instrumental|slowed|reverb|8d|tutorial|aula)\b/i;
+const RE_OFICIAL = /\b(official (audio|video|music)|topic)\b/i;
+
+function segundos(video) {
+  if (Number.isFinite(video.seconds)) return video.seconds;
+  const [m, s] = String(video.duration?.timestamp || "").split(":").reverse();
+  const total = Number(m || 0) * 60 + Number(s || 0);
+  return Number.isFinite(total) ? total : 0;
+}
+
+function pontuar(video, termo) {
+  const titulo = `${video.title || ""} ${video.author?.name || ""}`;
+  let ponto = 0;
+
+  if (RE_LIBERADA.test(titulo)) ponto += 70;
+  if (RE_CENSURADA.test(titulo)) ponto -= 70;
+  if (RE_OFICIAL.test(titulo)) ponto += 25;
+  if (RE_LIXO.test(titulo)) ponto -= 30;
+
+  if (termo) {
+    const palavras = termo.toLowerCase().split(/\s+/).filter(Boolean);
+    const alvo = titulo.toLowerCase();
+    const bateram = palavras.filter((p) => alvo.includes(p)).length;
+    ponto += (bateram / Math.max(1, palavras.length)) * 40;
+  }
+
+  ponto += Math.min(25, Math.log10((video.views || 1) + 1) * 4);
+
+  const dur = segundos(video);
+  if (dur && (dur < 45 || dur > 720)) ponto -= 25;
+  if (video.ago && /year/i.test(String(video.ago))) ponto += 3;
+
+  return ponto;
+}
+
 function toVideoData(video) {
   return {
     videoId: video.videoId,
@@ -27,36 +71,56 @@ function toVideoData(video) {
     title: video.title || "Música",
     author: video.author?.name || "Desconhecido",
     duration: video.duration?.timestamp || "Desconhecida",
+    seconds: segundos(video),
     thumbnail: video.thumbnail,
     views: video.views,
+    ago: video.ago,
     releaseDate: video.uploadedAt || video.publishedAt,
   };
 }
 
-export async function searchMusic(query, limit = 5) {
-  const searchResult = await yts(query);
+/* ── BUSCA ─────────────────────────────────────────────────────────────
+   `preferirLiberada` (padrão true) roda variações e junta tudo.
+   Com false, a ordem inverte e a versão limpa sobe. */
+export async function searchMusic(query, limit = 5, opts = {}) {
+  const { preferirLiberada = true } = opts;
+  const variantes = preferirLiberada
+    ? [query, `${query} explicit`, `${query} uncensored`]
+    : [query, `${query} clean`];
 
-  return (searchResult.videos || [])
-    .filter((video) => video.url && video.videoId)
+  const listas = await Promise.allSettled(variantes.map((v) => yts(v)));
+  const vistos = new Set();
+  const candidatos = [];
+
+  for (const lista of listas) {
+    if (lista.status !== "fulfilled") continue;
+    for (const video of lista.value.videos || []) {
+      if (!video?.videoId || !video?.url || vistos.has(video.videoId)) continue;
+      vistos.add(video.videoId);
+      candidatos.push({ ...video, ponto: pontuar(video, query) });
+    }
+  }
+
+  return candidatos
+    .sort((a, b) => b.ponto - a.ponto)
     .slice(0, limit)
     .map(toVideoData);
 }
 
-async function findVideo(query) {
+async function findVideo(query, opts = {}) {
   const videoId = getYoutubeVideoId(query);
 
   if (videoId) {
     return { ...toVideoData({ url: query, videoId }), videoId };
   }
 
-  const searchResult = await yts(query);
-  const video = searchResult.videos?.[0];
+  const [melhor] = await searchMusic(query, 1, opts);
 
-  if (!video?.url) {
+  if (!melhor?.url) {
     throw new Error("Nenhuma música foi encontrada.");
   }
 
-  return toVideoData(video);
+  return melhor;
 }
 
 export function getYoutubeVideoId(value) {
@@ -95,8 +159,8 @@ async function getYtDlp() {
   return ytDlpPromise;
 }
 
-export async function scrapeMusic(query) {
-  const video = await getMusicInfo(query);
+export async function scrapeMusic(query, opts = {}) {
+  const video = await getMusicInfo(query, opts);
   await mkdir(TEMP_AUDIO_DIR, { recursive: true });
 
   const filePath = path.join(
@@ -148,8 +212,8 @@ export async function scrapeMusic(query) {
   }
 }
 
-export async function getMusicInfo(query) {
-  const video = await findVideo(query.trim());
+export async function getMusicInfo(query, opts = {}) {
+  const video = await findVideo(query.trim(), opts);
   const ytDlp = await getYtDlp();
   const info = await ytDlp.getVideoInfo([
     video.url,
@@ -171,8 +235,8 @@ export async function getMusicInfo(query) {
   };
 }
 
-export async function scrapeVideo(query) {
-  const video = await findVideo(query.trim());
+export async function scrapeVideo(query, opts = {}) {
+  const video = await findVideo(query.trim(), opts);
   await mkdir(TEMP_AUDIO_DIR, { recursive: true });
 
   const filePath = path.join(

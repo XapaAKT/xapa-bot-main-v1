@@ -10,8 +10,7 @@ import { onMessagesUpsert } from "./onMesssagesUpsert.js";
 export { messageHandler, onGroupParticipantsUpdate, onMessagesUpsert };
 
 import { delay } from "baileys";
-import { OWNER_LID } from "../config.js";
-import { getPrefix } from "../utils/database.js";
+import { getBotOwners, getPrefix } from "../utils/database.js";
 
 export function verifyPrefix(prefix, groupJid) {
   const groupPrefix = getPrefix(groupJid);
@@ -117,7 +116,7 @@ export async function isAdmin({ remoteJid, userLid, socket }) {
   );
 
   if (!participant) {
-    return userLid === OWNER_LID;
+    return isBotOwner({ userLid });
   }
 
   const isOwner = userLid === owner || participant.admin === "superadmin";
@@ -128,7 +127,11 @@ export async function isAdmin({ remoteJid, userLid, socket }) {
 }
 
 export function isBotOwner({ userLid }) {
-  return userLid === OWNER_LID;
+  const normalizeJid = (jid) =>
+    typeof jid === "string" ? jid.replace(/:\d+(?=@)/g, "").trim() : "";
+  const normalizedUserLid = normalizeJid(userLid);
+  return !!normalizedUserLid &&
+    getBotOwners().some((ownerJid) => normalizeJid(ownerJid) === normalizedUserLid);
 }
 
 export async function checkPermission({ type, socket, userLid, remoteJid }) {
@@ -149,7 +152,7 @@ export async function checkPermission({ type, socket, userLid, remoteJid }) {
       return false;
     }
 
-    const isBotOwner = userLid === OWNER_LID;
+    const botOwner = isBotOwner({ userLid });
 
     const isOwner = userLid === owner || participant.admin === "superadmin";
 
@@ -164,11 +167,11 @@ export async function checkPermission({ type, socket, userLid, remoteJid }) {
     );
 
     if (type === "admin") {
-      return isOwner || isAdmin || isBotOwner;
+      return isOwner || isAdmin || botOwner;
     }
 
     if (type === "owner") {
-      if (isBotOwner) {
+      if (botOwner) {
         return true;
       }
 

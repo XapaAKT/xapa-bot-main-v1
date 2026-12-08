@@ -3,7 +3,7 @@
  *
  * @author Xapa
  */
-import { BOT_LID, OWNER_LID } from "../config.js";
+import { BOT_LID } from "../config.js";
 import { sendCleanChat } from "../utils/cleanChat.js";
 import {
   readGroupRestrictions,
@@ -13,7 +13,7 @@ import { hasGroupStatusMessage } from "../utils/groupStatusMessage.js";
 import { hasDirectMedia } from "../utils/index.js";
 import { errorLog } from "../utils/logger.js";
 import { hasPaymentMessage } from "../utils/paymentMessage.js";
-import { isAdmin } from "./index.js";
+import { isAdmin, isBotOwner } from "./index.js";
 
 async function runAntiPaymentStep(step, errorMessage) {
   try {
@@ -64,7 +64,7 @@ export async function messageHandler(socket, webMessage) {
       return;
     }
 
-    const isBotOrOwner = userLid === OWNER_LID || userLid === BOT_LID;
+    const isBotOrOwner = isBotOwner({ userLid }) || userLid === BOT_LID;
 
     if (isBotOrOwner) {
       return;

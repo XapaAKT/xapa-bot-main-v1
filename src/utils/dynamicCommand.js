@@ -35,6 +35,7 @@ import {
   isActiveSusGroup,
 } from "./database.js";
 import { findCommandImport } from "./index.js";
+import { isBotOwnerMessage } from "./isBotOwnerMessage.js";
 import { errorLog } from "./logger.js";
 import { isVip } from "./vip.js";
 
@@ -327,6 +328,14 @@ export async function dynamicCommand(paramsHandler, startProcess) {
     await sendWarningReply(
       `🚫 Este comando está desativado no momento.\nMotivo: ${command.disabledReason}`,
     );
+    return;
+  }
+
+  if (
+    type === "owner" &&
+    !(await isBotOwnerMessage(paramsHandler))
+  ) {
+    await sendWarningReply("Apenas donos do bot podem usar este comando.");
     return;
   }
 

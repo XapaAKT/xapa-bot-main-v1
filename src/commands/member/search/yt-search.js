@@ -1,6 +1,6 @@
 import { PREFIX } from "../../../config.js";
 import { InvalidParameterError, WarningError } from "../../../errors/index.js";
-import { searchMusic } from "../../../services/music-scraper.js";
+import { searchMusic } from "../../../scrapers/music-scraper.js";
 import {
   createNativeFlowButton,
   sendInteractiveCarousel,

@@ -18,3 +18,24 @@ it("processes prefixed commands in private chats", async () => {
   assert.equal(warnings.length, 1);
   assert.match(warnings[0], /¡menu/);
 });
+
+it("blocks owner commands in private chats for non-owners", async () => {
+  const warnings = [];
+  const userJid = "5511999999999@s.whatsapp.net";
+
+  await dynamicCommand({
+    commandName: "adddono",
+    fullMessage: "¡adddono",
+    prefix: "¡",
+    remoteJid: userJid,
+    socket: {},
+    userLid: userJid,
+    webMessage: {
+      key: { remoteJid: userJid, participant: userJid },
+    },
+    sendWarningReply: async (message) => warnings.push(message),
+  });
+
+  assert.equal(warnings.length, 1);
+  assert.match(warnings[0], /Apenas donos do bot/);
+});

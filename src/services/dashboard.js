@@ -52,12 +52,124 @@ const EXTRA_GROUP_SETTINGS = [
 ];
 const sessions = new Map();
 const loginAttempts = new Map();
+const contactNames = new Map();
+const MAX_CONTACT_NAMES = 10_000;
 
 let activeSocket = null;
 let connectionState = "connecting";
 let server = null;
 let dashboardPassword = "";
 let dashboardPort = 3001;
+
+function normalizeParticipantId(identifier) {
+  return typeof identifier === "string"
+    ? identifier.replace(/:\d+(?=@)/g, "").trim()
+    : "";
+}
+
+function isWhatsAppJid(value) {
+  return /@(lid|s\.whatsapp\.net)$/i.test(value);
+}
+
+function findParticipantName(candidates, identifiers = []) {
+  const knownIds = new Set(identifiers.map(normalizeParticipantId).filter(Boolean));
+  for (const candidate of candidates) {
+    if (typeof candidate !== "string") continue;
+    const name = candidate.trim();
+    if (!name || isWhatsAppJid(name) || knownIds.has(normalizeParticipantId(name))) {
+      continue;
+    }
+    return name;
+  }
+  return "";
+}
+
+function rememberContactNames(contacts) {
+  for (const contact of contacts || []) {
+    const identifiers = [
+      contact.id,
+      contact.lid,
+      contact.jid,
+      contact.phoneNumber,
+    ].map(normalizeParticipantId).filter(Boolean);
+    const name = findParticipantName(
+      [contact.name, contact.notify, contact.verifiedName],
+      identifiers,
+    );
+    if (!name) continue;
+
+    for (const identifier of identifiers) {
+      contactNames.delete(identifier);
+      contactNames.set(identifier, name);
+    }
+  }
+
+  while (contactNames.size > MAX_CONTACT_NAMES) {
+    contactNames.delete(contactNames.keys().next().value);
+  }
+}
+
+function getContactName(socket, identifiers) {
+  for (const identifier of identifiers) {
+    const normalizedId = normalizeParticipantId(identifier);
+    const cachedName = contactNames.get(normalizedId);
+    if (cachedName) return cachedName;
+
+    const contact =
+      socket?.store?.contacts?.[normalizedId] ||
+      socket?.contacts?.[normalizedId];
+    const contactName = findParticipantName(
+      [contact?.name, contact?.notify, contact?.verifiedName],
+      [normalizedId, contact?.id],
+    );
+    if (contactName) return contactName;
+  }
+  return "";
+}
+
+async function getParticipantName(socket, participant, identifiers) {
+  const metadataName = findParticipantName(
+    [participant.name, participant.notify, participant.verifiedName],
+    identifiers,
+  );
+  if (metadataName) return metadataName;
+
+  const contactName = getContactName(socket, identifiers);
+  if (contactName) return contactName;
+
+  const rememberedName = findParticipantName(
+    [getRememberedParticipantName(identifiers)],
+    identifiers,
+  );
+  if (rememberedName) return rememberedName;
+
+  const lid = identifiers
+    .map(normalizeParticipantId)
+    .find((identifier) => identifier.endsWith("@lid"));
+  const lidMapping = socket?.signalRepository?.lidMapping;
+  if (lid && typeof lidMapping?.getPNForLID === "function") {
+    try {
+      const phoneJid = normalizeParticipantId(
+        await lidMapping.getPNForLID.call(lidMapping, lid),
+      );
+      if (phoneJid) {
+        const resolvedIdentifiers = [...identifiers, phoneJid];
+        const resolvedContactName = getContactName(socket, resolvedIdentifiers);
+        if (resolvedContactName) return resolvedContactName;
+
+        const resolvedRememberedName = findParticipantName(
+          [getRememberedParticipantName(resolvedIdentifiers)],
+          resolvedIdentifiers,
+        );
+        if (resolvedRememberedName) return resolvedRememberedName;
+      }
+    } catch (error) {
+      warningLog(`[Painel] Não foi possível resolver o contato ${lid}: ${error.message}`);
+    }
+  }
+
+  return "Nome não identificado";
+}
 
 export function isPrivateNetworkAddress(address) {
   if (!address) return false;
@@ -90,6 +202,8 @@ export function setDashboardSocket(socket) {
   activeSocket = socket;
   connectionState = "connecting";
 
+  socket?.ev?.on("contacts.upsert", rememberContactNames);
+  socket?.ev?.on("contacts.update", rememberContactNames);
   socket?.ev?.on("connection.update", (update) => {
     if (!update?.connection) return;
 
@@ -480,21 +594,16 @@ export function createDashboardApp({ password = getDashboardPassword() } = {}) {
       }
 
       const metadata = await socket.groupMetadata(groupJid);
-      const participants = (metadata.participants || [])
+      const participants = await Promise.all((metadata.participants || [])
         .filter((participant) => typeof participant.id === "string" && participant.id)
-        .map((participant) => {
+        .map(async (participant) => {
           const identifiers = [
             participant.id,
             participant.lid,
             participant.jid,
             participant.phoneNumber,
           ].filter((identifier) => typeof identifier === "string" && identifier);
-          const name =
-            participant.name ||
-            participant.notify ||
-            participant.verifiedName ||
-            getRememberedParticipantName(identifiers) ||
-            "Nome não identificado";
+          const name = await getParticipantName(socket, participant, identifiers);
           const lid =
             participant.lid ||
             (participant.id.endsWith("@lid") ? participant.id : "");
@@ -504,7 +613,7 @@ export function createDashboardApp({ password = getDashboardPassword() } = {}) {
             lid,
             admin: participant.admin === "admin" || participant.admin === "superadmin",
           };
-        });
+        }));
       response.json({ participants });
     } catch (error) {
       errorLog(`[Painel] Falha ao carregar membros: ${error.message}`);

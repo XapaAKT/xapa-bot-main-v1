@@ -5,7 +5,7 @@
  * @author Xapa
  */
 
-import { DEVELOPER_MODE, OWNER_LID } from "../config.js";
+import { DEVELOPER_MODE } from "../config.js";
 
 import { handleBan, isOfficialBanSticker } from "../commands/admin/ban.js";
 import { tratarReacao } from "../commands/owner/tsa.js";
@@ -13,6 +13,7 @@ import { tratarRespostaPopup } from "../commands/owner/test-popup.js";
 import { processJoinRequestAction } from "../events/group-join-request.js";
 
 import { badMacHandler } from "../utils/badMacHandler.js";
+import { isBotOwnerMessage } from "../utils/isBotOwnerMessage.js";
 
 import {
   checkIfMemberIsMuted,
@@ -540,14 +541,14 @@ export async function onMessagesUpsert({
         commonFunctions = webMessage?.message
           ? loadCommonFunctions({ socket, webMessage })
           : null;
-        const senderLid =
-          (webMessage?.key?.fromMe && OWNER_LID) ||
-          commonFunctions?.userLid ||
-          webMessage?.key?.participant ||
-          webMessage?.key?.senderPn;
-        const ownerLid = normalizeJid(OWNER_LID);
-        const isOwner =
-          !!ownerLid && normalizeJid(senderLid) === ownerLid;
+        const isOwner = commonFunctions
+          ? await isBotOwnerMessage({
+              ...commonFunctions,
+              socket,
+              webMessage,
+              isGroup: true,
+            })
+          : false;
 
         if (!isOwner) {
           if (

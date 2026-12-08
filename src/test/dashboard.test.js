@@ -110,6 +110,9 @@ describe("management dashboard", () => {
     const firstGroup = "123456789-123456789@g.us";
     const secondGroup = "987654321-987654321@g.us";
     const rememberedLid = "5511888888888@lid";
+    const mappedLid = "5511666666666@lid";
+    const mappedPhone = "5511991111111@s.whatsapp.net";
+    const unresolvedLid = "5511555555555@lid";
     const leftGroups = [];
     const socketEvents = new EventEmitter();
     clearRememberedParticipantNames();
@@ -128,11 +131,21 @@ describe("management dashboard", () => {
           { id: "5511999999999@s.whatsapp.net", name: "Membro", admin: null },
           { id: "5511777777777@lid", notify: "Nome nos participantes", admin: "admin" },
           { id: rememberedLid, admin: null },
+          { id: mappedLid, name: mappedLid, notify: mappedLid, admin: null },
+          { id: unresolvedLid, name: unresolvedLid, notify: unresolvedLid, admin: null },
         ],
       }),
+      signalRepository: {
+        lidMapping: {
+          getPNForLID: async (lid) => lid === mappedLid ? mappedPhone : "",
+        },
+      },
       groupLeave: async (jid) => leftGroups.push(jid),
     };
     setDashboardSocket(socket);
+    socketEvents.emit("contacts.upsert", [
+      { id: mappedPhone, notify: "Nome resolvido pelo contato" },
+    ]);
     socketEvents.emit("connection.update", { connection: "open" });
 
     const server = createDashboardApp({
@@ -163,6 +176,8 @@ describe("management dashboard", () => {
         ["Membro", ""],
         ["Nome nos participantes", "5511777777777@lid"],
         ["Nome lembrado", rememberedLid],
+        ["Nome resolvido pelo contato", mappedLid],
+        ["Nome não identificado", unresolvedLid],
       ]);
 
       const avatar = await fetch(

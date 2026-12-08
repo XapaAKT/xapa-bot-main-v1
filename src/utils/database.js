@@ -1,11 +1,12 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
-import { PREFIX, TOKITO_API_TOKEN } from "../config.js";
+import { OWNER_LID, PREFIX, TOKITO_API_TOKEN } from "../config.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const dbPath = path.join(__dirname, "../../database.json");
+let botOwnersCache = null;
 
 const defaultDatabase = () => ({
     users: {},
@@ -90,6 +91,77 @@ export function getWhatsAppName(identifiers) {
         if (typeof name === "string" && name.trim()) return name.trim();
     }
     return "";
+}
+
+function normalizeOwnerJid(identifier) {
+    return typeof identifier === "string"
+        ? identifier.replace(/:\d+(?=@)/g, "").trim()
+        : "";
+}
+
+function isOwnerJid(identifier) {
+    return /^\d+@(lid|s\.whatsapp\.net)$/i.test(identifier);
+}
+
+export function getBotOwners() {
+    if (botOwnersCache) return [...botOwnersCache];
+
+    const storedOwners = readDB().settings?.botOwners;
+    const owners = Array.isArray(storedOwners) ? storedOwners : [];
+    botOwnersCache = [...new Set(
+        [OWNER_LID, ...owners]
+            .map(normalizeOwnerJid)
+            .filter((jid) => isOwnerJid(jid)),
+    )];
+    return [...botOwnersCache];
+}
+
+export function addBotOwner(identifiers) {
+    if (!Array.isArray(identifiers)) return false;
+
+    const newOwners = [...new Set(
+        identifiers
+            .map(normalizeOwnerJid)
+            .filter((jid) => isOwnerJid(jid) && jid !== normalizeOwnerJid(OWNER_LID)),
+    )];
+    if (!newOwners.length) return false;
+
+    const db = readDB();
+    const existingOwners = Array.isArray(db.settings.botOwners)
+        ? db.settings.botOwners.map(normalizeOwnerJid).filter(isOwnerJid)
+        : [];
+    if (!newOwners.some((jid) => !existingOwners.includes(jid))) return false;
+    const combinedOwners = [...new Set([...existingOwners, ...newOwners])];
+
+    db.settings.botOwners = combinedOwners;
+    writeDB(db);
+    botOwnersCache = null;
+    return true;
+}
+
+export function removeBotOwner(identifiers) {
+    if (!Array.isArray(identifiers)) return false;
+
+    const removedOwners = new Set(
+        identifiers
+            .map(normalizeOwnerJid)
+            .filter((jid) => isOwnerJid(jid) && jid !== normalizeOwnerJid(OWNER_LID)),
+    );
+    const db = readDB();
+    const existingOwners = Array.isArray(db.settings.botOwners)
+        ? db.settings.botOwners.map(normalizeOwnerJid).filter(isOwnerJid)
+        : [];
+    const remainingOwners = existingOwners.filter((jid) => !removedOwners.has(jid));
+    if (remainingOwners.length === existingOwners.length) return false;
+
+    if (remainingOwners.length) {
+        db.settings.botOwners = remainingOwners;
+    } else {
+        delete db.settings.botOwners;
+    }
+    writeDB(db);
+    botOwnersCache = null;
+    return true;
 }
 
 // USERS, AUTO-RESPONDER, ETC... (mantive igual)

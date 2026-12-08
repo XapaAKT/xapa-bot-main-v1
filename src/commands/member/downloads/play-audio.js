@@ -9,7 +9,7 @@ import {
   removeScrapedFile,
   scrapeMusic,
   searchMusic,
-} from "../../../services/music-scraper.js";
+} from "../../../scrapers/music-scraper.js";
 import { sendInteractiveCarousel } from "../../../utils/interactive.js";
 import { errorLog } from "../../../utils/logger.js";
 

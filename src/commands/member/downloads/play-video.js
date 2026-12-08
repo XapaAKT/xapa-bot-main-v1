@@ -4,7 +4,7 @@ import {
   getYoutubeVideoId,
   removeScrapedFile,
   scrapeVideo,
-} from "../../../services/music-scraper.js";
+} from "../../../scrapers/music-scraper.js";
 import { errorLog } from "../../../utils/logger.js";
 
 export default {

@@ -4,7 +4,7 @@ import {
   downloadImage,
   parseImageSearchQuery,
   searchImages,
-} from "../../../services/image-search.js";
+} from "../../../scrapers/image-search.js";
 import { errorLog } from "../../../utils/logger.js";
 
 // Mini tutorial:

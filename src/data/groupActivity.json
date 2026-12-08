@@ -4,22 +4,27 @@
       "members": {
         "227886971789349@lid": {
           "joinedAt": 1795371168811,
-          "lastMessage": 1796671974764,
+          "lastMessage": 1796694653449,
           "registered": false
         },
         "146360154206349@lid": {
           "joinedAt": 1796518489450,
-          "lastMessage": 1796584511752,
+          "lastMessage": 1796696850526,
           "registered": false
         },
         "18039483441156@lid": {
           "joinedAt": 1796518612329,
-          "lastMessage": 1796588943745,
+          "lastMessage": 1796696999150,
           "registered": false
         },
         "150139943551199@lid": {
           "joinedAt": 1796559625099,
-          "lastMessage": 1796671621947,
+          "lastMessage": 1796697266629,
+          "registered": false
+        },
+        "219881035280560@lid": {
+          "joinedAt": 1796680878084,
+          "lastMessage": 1796681263393,
           "registered": false
         }
       }
@@ -46,7 +51,7 @@
       "members": {
         "227886971789349@lid": {
           "joinedAt": 1795400395435,
-          "lastMessage": 1796592987443,
+          "lastMessage": 1796689667095,
           "registered": false
         },
         "13916449022202@lid": {
@@ -56,7 +61,7 @@
         },
         "229682033230034@lid": {
           "joinedAt": 1795710626758,
-          "lastMessage": 1796561415317,
+          "lastMessage": 1796689654739,
           "registered": false
         },
         "156126909886719@lid": {
@@ -151,7 +156,7 @@
       "members": {
         "227886971789349@lid": {
           "joinedAt": 1795644155932,
-          "lastMessage": 1796671007646,
+          "lastMessage": 1796679909472,
           "registered": false
         }
       }
@@ -160,7 +165,7 @@
       "members": {
         "227886971789349@lid": {
           "joinedAt": 1795648593769,
-          "lastMessage": 1796601377856,
+          "lastMessage": 1796694690721,
           "registered": false
         }
       }
@@ -197,12 +202,17 @@
       "members": {
         "227886971789349@lid": {
           "joinedAt": 1795742854665,
-          "lastMessage": 1796080177434,
+          "lastMessage": 1796698662667,
           "registered": false
         },
         "18039483441156@lid": {
           "joinedAt": 1795742929619,
-          "lastMessage": 1796168431854,
+          "lastMessage": 1796698653363,
+          "registered": false
+        },
+        "867051314767696@bot": {
+          "joinedAt": 1796695011034,
+          "lastMessage": 1796695012158,
           "registered": false
         }
       }
@@ -271,6 +281,15 @@
         "227886971789349@lid": {
           "joinedAt": 1796606816763,
           "lastMessage": 1796606834150,
+          "registered": false
+        }
+      }
+    },
+    "120363429380577985@g.us": {
+      "members": {
+        "227886971789349@lid": {
+          "joinedAt": 1796690369969,
+          "lastMessage": 1796690369969,
           "registered": false
         }
       }

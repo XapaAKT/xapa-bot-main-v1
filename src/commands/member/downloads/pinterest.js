@@ -1,6 +1,6 @@
 import { PREFIX } from "../../../config.js";
 import { InvalidParameterError } from "../../../errors/index.js";
-import { searchPinterest } from "../../../services/pinterest-scraper.js";
+import { searchPinterest } from "../../../scrapers/pinterest-scraper.js";
 import { errorLog } from "../../../utils/logger.js";
 import {
   generateWAMessageContent,

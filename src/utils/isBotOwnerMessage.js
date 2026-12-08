@@ -1,4 +1,5 @@
 import { OWNER_LID } from "../config.js";
+import { getBotOwners } from "./database.js";
 
 const normalizeJid = (jid) =>
   String(jid || "")
@@ -11,11 +12,16 @@ export async function isBotOwnerMessage({
   userLid,
   remoteJid,
   isGroup,
+  primaryOnly = false,
 }) {
   const key = webMessage?.key || {};
   if (key.fromMe) return true;
 
-  const ownerLid = normalizeJid(OWNER_LID);
+  const ownerLids = new Set(
+    (primaryOnly ? [OWNER_LID] : getBotOwners())
+      .map(normalizeJid)
+      .filter(Boolean),
+  );
   const senders = [
     userLid,
     key.participant,
@@ -25,7 +31,7 @@ export async function isBotOwnerMessage({
     ...(!isGroup ? [remoteJid] : []),
   ].filter(Boolean);
 
-  if (senders.some((sender) => normalizeJid(sender) === ownerLid)) {
+  if (senders.some((sender) => ownerLids.has(normalizeJid(sender)))) {
     return true;
   }
 
@@ -37,7 +43,7 @@ export async function isBotOwnerMessage({
 
     try {
       const lid = await lidMapping.getLIDForPN.call(lidMapping, sender);
-      if (normalizeJid(lid) === ownerLid) return true;
+      if (ownerLids.has(normalizeJid(lid))) return true;
     } catch {
       // Tenta os outros identificadores disponíveis.
     }

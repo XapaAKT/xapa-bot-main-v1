@@ -42,7 +42,7 @@ Main runtime flow:
 3. `src/loader.js` registers listeners and wraps event execution with safe error handling.
 4. `src/middlewares/onMesssagesUpsert.js` receives messages, filters stale events, handles muted users and participant events, and injects common functions.
 5. `src/utils/dynamicCommand.js` validates prefix, permission, group state, and dispatches the selected command.
-6. `src/services/*` and `src/utils/*` provide integrations, media processing, database access, and helpers.
+6. `src/scrapers/*` contains web-page scraping/search adapters; `src/services/*` and `src/utils/*` provide API integrations, media processing, database access, and helpers.
 7. `src/services/dashboard.js` serves the password-protected, local-network management panel.
 
 High-value architectural notes:
@@ -67,6 +67,7 @@ High-value architectural notes:
 | `src/utils/loadCommonFunctions.js` | Injected helper functions used by command handlers. |
 | `src/utils/database.js` | Safe access layer for JSON persistence. |
 | `src/@types/index.d.ts` | Typing and documentation for command and middleware props. |
+| `src/scrapers/` | Web-page scraping and search adapters used by member commands. |
 | `src/services/spider-x-api.js` | Spider X integration for downloads, AI, Pinterest, Brat, and related endpoints. |
 | `src/services/sticker.js` | Sticker processing and EXIF handling. |
 | `src/services/ffmpeg.js` | Media conversion and audio/video processing. |

@@ -6,7 +6,7 @@ import { InvalidParameterError, WarningError } from "../../errors/index.js";
 import {
   downloadPackMedia,
   searchPackMedia,
-} from "../../services/pack-media-search.js";
+} from "../../scrapers/pack-media-search.js";
 import { processPackSticker } from "../../services/sticker.js";
 import { getRandomName, removeFileIfExists } from "../../utils/index.js";
 import { errorLog } from "../../utils/logger.js";

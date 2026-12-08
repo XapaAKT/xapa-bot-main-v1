@@ -314,19 +314,20 @@ O teste visual `test-music-cover <título> - <artista>` deve responder a uma ima
 
 ## 11. Serviços, APIs e atribuição de scrapers
 
-Mantenha integrações externas em `src/services/`, não em comandos:
+Mantenha a extração de páginas e resultados de busca em `src/scrapers/`. Use `src/services/` para integrações de APIs e processamento de mídia; comandos devem apenas coordenar essas funções:
 
 - `src/services/tokito.js` centraliza a integração atual com a API Tokito; `src/services/spider-x-api.js` mantém reexports de compatibilidade;
-- `src/services/music-scraper.js` usa `yt-search`, `yt-dlp-wrap` e `yt-dlp` para pesquisa/metadados e extração de mídia do YouTube;
+- `src/scrapers/music-scraper.js` usa `yt-search`, `yt-dlp-wrap` e `yt-dlp` para pesquisa/metadados e extração de mídia do YouTube;
 - `src/services/music-lyrics.js` usa `yt-search` e o provedor `lyrics.ovh`;
 - `src/commands/member/lyrics-search.js` fornece links de busca para Letras.mus.br, Genius e Musixmatch, sem copiar o texto das letras;
-- `src/services/pinterest-scraper.js` consulta resultados de imagens do Pinterest;
-- `src/services/google-image-search.js`, `src/services/commons-image-search.js` e `src/services/image-search.js` consultam Google Images, Wikimedia Commons e fontes de busca de imagens;
-- `src/services/pack-media-search.js` consulta Tenor, Giphy, Bing Images e DuckDuckGo Images;
+- `src/scrapers/pinterest-scraper.js` consulta resultados de imagens do Pinterest;
+- `src/scrapers/google-image-search.js` e `src/scrapers/image-search.js` consultam Google Images e outras fontes de busca;
+- `src/services/commons-image-search.js` usa a API do Wikimedia Commons;
+- `src/scrapers/pack-media-search.js` consulta Tenor, Giphy, Bing Images e DuckDuckGo Images;
 - `src/services/catalog-search.js` usa APIs do Jikan, AniList e TMDb para informações de catálogo;
 - `src/services/sticker.js` e `src/services/ffmpeg.js` concentram processamento de mídia.
 
-Os adaptadores de busca identificam a integração do ULQUIORRA-BOT, as bibliotecas utilizadas e as plataformas/provedores de origem. Ao criar ou manter outro scraper, registre no cabeçalho do serviço:
+Os adaptadores de busca identificam a integração do ULQUIORRA-BOT, as bibliotecas utilizadas e as plataformas/provedores de origem. Ao criar ou manter outro scraper, registre essas informações no cabeçalho do arquivo em `src/scrapers/`:
 
 ```text
 Integração do projeto: mantenedor responsável
