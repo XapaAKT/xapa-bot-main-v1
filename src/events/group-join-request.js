@@ -33,9 +33,9 @@ export async function notifyJoinRequest({ socket, data }) {
   const rejectId = `${ACTION_PREFIX}reject:${encode(remoteJid)}:${encode(participantJid)}`;
 
   await sendInteractiveButtons(socket, remoteJid, {
-    title: "Pedido para entrar no grupo",
-    text: `👤 @${participantNumber} pediu para entrar neste grupo.\n\nEscolha uma ação:`,
-    footer: "ULQUIORRA-BOT • Solicitação de entrada",
+    title: "Solicitação de entrada",
+    text: `𖤐 @${participantNumber} pediu acesso ao grupo.\n\nRevise o perfil e escolha uma ação.`,
+    footer: "ULQUIORRA-BOT · MODERAÇÃO",
     buttons: [
       { id: approveId, text: "✅ Aceitar" },
       { id: rejectId, text: "❌ Recusar" },
@@ -86,7 +86,7 @@ export async function processJoinRequestAction({
 
   if (!allowed) {
     await commonFunctions.sendReply(
-      "❌ Apenas administradores podem aceitar ou recusar pedidos de entrada.",
+      "⛓ Apenas administradores podem decidir sobre pedidos de entrada.",
     );
     return true;
   }
@@ -100,8 +100,8 @@ export async function processJoinRequestAction({
 
   await commonFunctions.sendReply(
     action === "approve"
-      ? `✅ Pedido de @${participant.replace(/\D/g, "")} aceito.`
-      : `❌ Pedido de @${participant.replace(/\D/g, "")} recusado.`,
+      ? `𖤐 @${participant.replace(/\D/g, "")} teve a entrada aprovada.`
+      : `⛓ @${participant.replace(/\D/g, "")} teve a entrada recusada.`,
     [participant],
   );
 

@@ -1,21 +1,11 @@
+import { BOT_IDENTITY } from "../personality.js";
+
 export function getMenuText(userName) {
   return {
-    text: `╔══════ೋღ🫧ღೋ══════╗
-⛓️ 𝕏𝔸ℙ𝔸 𝕀ℕ ℂℍ𝔸𝕀ℕ𝕊 ⛓️
-   『 𝐌𝐄𝐍𝐔 • 𝐇𝐔𝐁 』
-╚══════ೋღ🫧ღೋ══════╝
+    text: `𖤐 ULQUIORRA-BOT · MENU PRINCIPAL
 
-╭━──────༺🫧༻──────━╮
-┃ ⛓️ 𝐒𝐞𝐣𝐚 𝐛𝐞𝐦-𝐯𝐢𝐧𝐝𝐨.
-┃ 🌊 𝐎 𝐜𝐨𝐧𝐡𝐞𝐜𝐢𝐦𝐞𝐧𝐭𝐨
-┃     𝐜𝐨𝐦𝐞𝐜̧𝐚 𝐚𝐪𝐮𝐢.
-╰━──────༺🫧༻──────━╯
-
-◦•●◉✿ 𝐌𝐄𝐍𝐔 ✿◉●•◦`,
-    footer: `╭━━━━━━━━━━━━━━━━━━━━╮
-┃ 👤 𝐔𝐒𝐔Á𝐑𝐈𝐎
-┃ ✦ Olá, ${userName}
-┃ ✦ Escolha um menu abaixo
-╰━━━━━━━━━━━━╯`,
+Escolha uma categoria. Os comandos fazem o resto.`,
+    footer: `${BOT_IDENTITY}
+⛓ ${userName} · escolha seu próximo passo`,
   };
 }

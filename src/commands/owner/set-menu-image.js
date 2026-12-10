@@ -52,7 +52,7 @@ export default {
 
       fs.renameSync(tempPath, menuImagePath);
 
-      await sendSuccessReply("Imagem do menu atulizada com sucesso !");
+      await sendSuccessReply("𖤐 Imagem do menu atualizada.");
     } catch (error) {
       errorLog(`Erro ao alterar imagem do menu:  ${error}`);
       await sendErrorReply(

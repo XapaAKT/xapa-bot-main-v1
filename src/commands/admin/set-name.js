@@ -40,7 +40,7 @@ export default {
       const oldName = groupMetadata.subject;
       await socket.groupUpdateSubject(remoteJid, fullArgs);
       await sendSuccessReply(
-        `Nome do grupo alterado com sucesso!\n\n*Antigo*: ${oldName}\n\n*Novo*: ${fullArgs}`
+        `𖤐 Nome do grupo alterado.\n\n*Antes*: ${oldName}\n\n*Agora*: ${fullArgs}`
       );
     } catch (error) {
       errorLog("Error ao alterar o nome do grupo:", error);

@@ -1,6 +1,6 @@
 import { PREFIX } from "../../../config.js";
 
-const HELP_TEXT = `╭━━〔 ⚔️ GUIA DO RPG XAPA 〕━━╮
+const HELP_TEXT = `╭━━〔 ⚔️ GUIA DO RPG 〕━━╮
 ┃
 ┃ 🎮 COMO COMEÇAR
 ┃ 1. Um administrador ativa: ${PREFIX}rpg on

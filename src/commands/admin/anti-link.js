@@ -43,6 +43,6 @@ export default {
     }
     await sendSuccessReact();
     const context = antiLinkOn ? "ativado" : "desativado";
-    await sendReply(`Recurso de anti-link ${context} com sucesso!`);
+    await sendReply(`⚙ Filtro de links ${context}.`);
   },
 };

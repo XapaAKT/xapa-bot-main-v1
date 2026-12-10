@@ -92,7 +92,7 @@ export default {
 
     await sendSuccessReply(
       enable
-        ? `🛡️ DEFESA XIC ATIVADA
+        ? `🛡️ DEFESA ULQUIORRA-BOT ATIVADA
 
 ✓ anti-link
 ✓ anti-video
@@ -103,8 +103,8 @@ export default {
 ✓ anti-product
 ✓ anti-status-grupo
 
-XIC://FORTRESS_MODE_ON`
-        : `☠️ DEFESA XIC DESATIVADA
+𖤐 PROTEÇÕES ATIVAS`
+        : `☠️ DEFESA ULQUIORRA-BOT DESATIVADA
 
 ✗ anti-link
 ✗ anti-video
@@ -115,7 +115,7 @@ XIC://FORTRESS_MODE_ON`
 ✗ anti-product
 ✗ anti-status-grupo
 
-XIC://FORTRESS_MODE_OFF`
+𖤐 PROTEÇÕES DESATIVADAS`
     );
   },
 };

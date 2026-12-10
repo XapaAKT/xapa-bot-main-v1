@@ -19,12 +19,12 @@ import { PREFIX } from "../../config.js";
 
 export default {
   name: "saudacao",
-  description: "Cumprimenta quem chamou o comando.",
+  description: "Confirma que o comando está pronto.",
   commands: ["saudacao", "oi-bot"],
   usage: `${PREFIX}saudacao`,
 
   handle: async ({ sendReply }) => {
-    await sendReply("Olá! Comando funcionando.");
+    await sendReply("𖤐 Comando ativo. O caos pode continuar.");
   },
 };
 ```
@@ -50,7 +50,7 @@ Salve o arquivo, inicie o bot pelo processo normal do projeto e envie o prefixo 
 ```javascript
 handle: async ({ sendReply, sendReact }) => {
   await sendReact("👋");
-  await sendReply("Olá!");
+  await sendReply("𖤐 Estou aqui. O que houve?");
 },
 ```
 

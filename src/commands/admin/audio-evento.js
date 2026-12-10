@@ -39,7 +39,7 @@ export default {
     }
 
     await sendSuccessReply(
-      `Áudio-evento ${shouldEnable ? "ligado" : "desligado"} com sucesso!`
+      `⚙ Áudio de evento ${shouldEnable ? "ativado" : "desativado"}.`
     );
   },
 };

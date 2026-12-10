@@ -54,6 +54,6 @@ export default {
       antiLottieStickerOn,
     );
     const status = antiLottieStickerOn ? "ativado" : "desativado";
-    await sendSuccessReply(`Anti-lottie-sticker ${status} com sucesso!`);
+    await sendSuccessReply(`⚙ Filtro de stickers animados ${status}.`);
   },
 };

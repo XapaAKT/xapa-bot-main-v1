@@ -10,7 +10,7 @@ const HTML_PRIMITIVE_TYPE = "GenAIaeacdsnwHtmlPrimitive";
 
 export default {
   name: "tictactoe",
-  description: "Abre o jogo da velha interativo Xapa.",
+  description: "Abre o jogo da velha interativo do ULQUIORRA-BOT.",
   commands: ["tictactoe", "ttt", "velha"],
   usage: `${PREFIX}velha`,
 
@@ -30,7 +30,7 @@ export default {
       messageType: 1,
       submessages: [{
         messageType: 2,
-        messageText: "⛓️ JOGO DA VELHA XAPA. Toque no tabuleiro para jogar contra o bot.",
+        messageText: "⛓️ JOGO DA VELHA ULQUIORRA-BOT. Toque no tabuleiro para jogar contra o bot.",
       }],
       unifiedResponse: {
         data: Buffer.from(JSON.stringify({

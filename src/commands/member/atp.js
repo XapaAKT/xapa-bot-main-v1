@@ -24,7 +24,7 @@ export default {
   }) => {
     if (!args?.length) {
       throw new InvalidParameterError(
-        `Uso: ${PREFIX}atp XAPA IN CHAINS`
+        `Uso: ${PREFIX}atp <texto>`
       );
     }
 
@@ -46,7 +46,7 @@ export default {
           webMessage?.notifyName ||
           userLid?.replace(/@lid$/, "") ||
           "usuário",
-        botName: "ULQUIORRA BOT",
+        botName: "ULQUIORRA-BOT",
       });
 
       await sendStickerFromFile(stickerPath);

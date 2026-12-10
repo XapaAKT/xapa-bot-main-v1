@@ -53,7 +53,7 @@ ${readMore(3)}
 ◈ gpt-5-mini (DESATIVADO)
 ◈ ia-sticker (DESATIVADO)
 
-🛠️ XAPA BOT
+🛠️ ULQUIORRA-BOT
 ◈ catalogo (DESATIVADO)
 ◈ calculadora
 ◈ dono
@@ -104,7 +104,7 @@ ${readMore(3)}
 ◈ rpg-menu
 
 ╭━━━━━━━━━━━━━━━━━━━━━━╮
-┃ 🌟 XAPA BOT
+┃ 🌟 ULQUIORRA-BOT
 ┃ 💡 Use os comandos com o prefixo configurado
 ╰━━━━━━━━━━━━━━━━━━━━━━╯
 `,

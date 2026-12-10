@@ -33,6 +33,6 @@ export default {
     }
     await sendSuccessReact();
     const context = autoResponder ? "ativado" : "desativado";
-    await sendReply(`Recurso de auto-responder ${context} com sucesso!`);
+    await sendReply(`𖤐 Respostas automáticas ${context}.`);
   },
 };

@@ -1,12 +1,13 @@
 /**
  * Funções comuns de uso geral
- * do bot. Estilo XAPA IN CHAINS
+ * do bot. Identidade ULQUIORRA-BOT.
  *
  * @author Xapa
  */
 import { delay } from "baileys";
 import fs from "node:fs";
 import { TIMEOUT_IN_MILLISECONDS_BY_EVENT } from "../config.js";
+import { formatCommandResult } from "./personality.js";
 import {
   ajustAudioByBuffer,
   baileysIs,
@@ -92,7 +93,7 @@ export function loadCommonFunctions({ socket, webMessage }) {
       optionalParams = { mentions };
     }
     return await socket.sendMessage(remoteJid, {
-      text: `${text}`,
+      text: formatCommandResult(`${text}`),
       ...optionalParams,
     });
   };
@@ -103,7 +104,7 @@ export function loadCommonFunctions({ socket, webMessage }) {
       optionalParams = { mentions };
     }
     return await socket.sendMessage(remoteJid, {
-      text: `${text}`,
+      text: formatCommandResult(`${text}`),
       ...optionalParams,
       edit: messageToEdit.key,
     });
@@ -119,7 +120,7 @@ export function loadCommonFunctions({ socket, webMessage }) {
     }
     return await socket.sendMessage(
       remoteJid,
-      { text: `${text}`, ...optionalParams },
+      { text: formatCommandResult(`${text}`), ...optionalParams },
       { quoted: JSON.parse(JSON.stringify(webMessage)), ...sendOptions }
     );
   };
@@ -132,7 +133,7 @@ export function loadCommonFunctions({ socket, webMessage }) {
     return await socket.sendMessage(
       remoteJid,
       {
-        text: `${text}`,
+        text: formatCommandResult(`${text}`),
         ...optionalParams,
         edit: messageToEdit.key,
       },
@@ -183,7 +184,10 @@ export function loadCommonFunctions({ socket, webMessage }) {
 
   const sendWaitReply = async (text, mentions) => {
     await sendWaitReact();
-    return await sendReply(`${text || "Carregando dados..."}`, mentions);
+    return await sendReply(
+      `${text || "𖤐 Processando. Aguarde um instante."}`,
+      mentions,
+    );
   };
 
   const sendWarningReply = async (text, mentions) => {

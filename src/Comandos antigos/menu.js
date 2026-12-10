@@ -4,7 +4,7 @@ import { readMore, getUserName } from "../../utils/index.js";
 
 export default {
   name: "menu",
-  description: "Central de menus do Xapa-Bot",
+  description: "Central de menus do ULQUIORRA-BOT",
   commands: ["menu", "help"],
   usage: `${PREFIX}menu`,
 
@@ -15,14 +15,14 @@ export default {
 
     await sendImageFromFile(
       path.join(ASSETS_DIR, "images", "xapa-hub.png"),
-      `╭─────༺🌹⃟𝐗𝐀𝐏𝐀𝅯🫠༺─────╮
+      `╭─────༺ 𖤐 ULQUIORRA-BOT ༻─────╮
 ${readMore()}
            『 𝐌𝐄𝐍𝐔 𝐇𝐔𝐁 』
 
 ╭━━━━━━━━━━━━━━━━━━━━╮
 ┃ 👤 𝐔𝐒𝐔Á𝐑𝐈𝐎
-┃ ✦ Olá, ${userName}
-┃ ✦ Escolha um menu abaixo
+┃ ✦ ${userName}, menu aberto.
+┃ ✦ Escolha seu próximo passo
 ╰━━━━━━━━━━━━━━━━━━━━╯
 
 ╭━━━━━━━━━━━━━━━━━━━━╮

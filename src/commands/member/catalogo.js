@@ -3,7 +3,7 @@ import { readMore } from "../../utils/index.js";
 
 export default {
   name: "catalogo",
-  description: "Catálogo oficial do ULQUIORRA BOT",
+  description: "Catálogo oficial do ULQUIORRA-BOT",
   commands: ["catalogo", "catalog", "precos", "preços"],
   usage: `${PREFIX}catalogo`,
   disabledReason: "O catálogo está temporariamente desativado.",
@@ -12,12 +12,12 @@ export default {
     await sendReply(`
 
 ╔══════════════════════════════╗
-         📦 𝐗𝐈𝐂 • 𝐂𝐀𝐓𝐀𝐋𝐎𝐆𝐎
+         📦 ULQUIORRA-BOT · CATÁLOGO
 ╚══════════════════════════════╝
 ${readMore()}
 ⚠️ 𝐀𝐕𝐈𝐒𝐎
 
-⛓️ 𝐎 𝐗𝐈𝐂 𝐁𝐎𝐓 𝐚𝐢𝐧𝐝𝐚 𝐞𝐬𝐭𝐚́ 𝐞𝐦
+⛓️ O ULQUIORRA-BOT ainda está em
 𝐝𝐞𝐬𝐞𝐧𝐯𝐨𝐥𝐯𝐢𝐦𝐞𝐧𝐭𝐨.
 
 𝐀𝐨 𝐚𝐝𝐪𝐮𝐢𝐫𝐢𝐫 𝐨 𝐛𝐨𝐭 𝐯𝐨𝐜𝐞̂
@@ -44,7 +44,7 @@ ${readMore()}
 
 📦 𝐈𝐍𝐂𝐋𝐔𝐈
 
-✅ 𝐀𝐜𝐞𝐬𝐬𝐨 𝐚𝐨 𝐗𝐈𝐂 𝐁𝐎𝐓
+✅ Acesso ao ULQUIORRA-BOT
 ✅ 𝐀𝐭𝐮𝐚𝐥𝐢𝐳𝐚𝐜̧𝐨̃𝐞𝐬
 ✅ 𝐒𝐮𝐩𝐨𝐫𝐭𝐞
 ✅ 𝐍𝐨𝐯𝐨𝐬 𝐜𝐨𝐦𝐚𝐧𝐝𝐨𝐬
@@ -67,15 +67,14 @@ Wa.me/+553199713-8522
 ${PREFIX}sugestao 𝐬𝐮𝐚 𝐢𝐝𝐞𝐢𝐚
 
 𝐏𝐚𝐫𝐚 𝐧𝐨𝐬 𝐚𝐣𝐮𝐝𝐚𝐫 𝐚
-𝐜𝐫𝐞𝐬𝐜𝐞𝐫𝐦𝐨𝐬 𝐨 𝐗𝐈𝐂
-𝐣𝐮𝐧𝐭𝐨𝐬.
+ajudar o ULQUIORRA-BOT a crescer.
 
 🖤 𝐒𝐮𝐚 𝐨𝐩𝐢𝐧𝐢𝐚̃𝐨
 𝐞́ 𝐦𝐮𝐢𝐭𝐨 𝐢𝐦𝐩𝐨𝐫𝐭𝐚𝐧𝐭𝐞
 𝐩𝐚𝐫𝐚 𝐧𝐨́𝐬.
 
 ╔══════════════════════╗
-      ⚙️ 𝐗𝐈𝐂 • 𝐁𝐎𝐓
+      ⚙️ ULQUIORRA-BOT
 ╚══════════════════════╝
 
 `);

@@ -43,6 +43,6 @@ export default {
     }
     updateIsActiveGroupRestriction(remoteJid, "anti-image", antiImageOn);
     const status = antiImageOn ? "ativado" : "desativado";
-    await sendSuccessReply(`Anti-image ${status} com sucesso!`);
+    await sendSuccessReply(`⚙ Filtro anti-imagens ${status}.`);
   },
 };

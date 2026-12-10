@@ -58,6 +58,6 @@ export default {
       return;
     }
 
-    await sendReply("⛓️ Auto-sticker desativado com sucesso.");
+    await sendReply("⚙ Auto-sticker desativado.");
   },
 };

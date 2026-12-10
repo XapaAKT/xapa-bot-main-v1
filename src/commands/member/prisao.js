@@ -39,7 +39,7 @@ export default {
     const pena = Math.floor(Math.random() * 120) + 1;
     const crime = crimes[Math.floor(Math.random() * crimes.length)];
 
-    await sendReply(`🚓 𝐏𝐎𝐋𝐈́𝐂𝐈𝐀 𝐃𝐎 𝐗𝐈𝐂
+    await sendReply(`🚓 REGISTRO DE PRISÃO · ULQUIORRA-BOT
 
 ████░░░░░░ 𝟏𝟎%
 ███░░░░░░░ 𝟑𝟎%
@@ -67,7 +67,7 @@ ${crime}
 🚫 𝐒𝐞𝐦 𝐝𝐢𝐫𝐞𝐢𝐭𝐨 𝐚 𝐟𝐢𝐚𝐧𝐜̧𝐚.
 
 👮 𝐀𝐠𝐞𝐧𝐭𝐞 𝐫𝐞𝐬𝐩𝐨𝐧𝐬𝐚́𝐯𝐞:
-𝐗𝐈𝐂 𝐏𝐨𝐥𝐢𝐜𝐞
+ULQUIORRA-BOT · Agente do sistema
 
 ⛓️━━━━━━━━━━━━━━━━━━━━━━⛓️`, marcado ? [alvo] : undefined);
 

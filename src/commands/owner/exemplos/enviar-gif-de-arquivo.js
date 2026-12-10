@@ -40,7 +40,7 @@ export default {
 
     await sendGifFromFile(
       path.join(ASSETS_DIR, "samples", "sample-video.mp4"),
-      `Olá @${userLid.split("@")[0]}! Este gif é para você!`,
+      `𖤐 @${userLid.split("@")[0]}, este GIF chegou até você. Use com sabedoria.`,
       [userLid]
     );
 

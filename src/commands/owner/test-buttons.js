@@ -106,7 +106,7 @@ const nativeFlowTests = [
     buttons: [
       makeButton("cta_copy", {
         display_text: "📋 Copiar código",
-        copy_code: "XIC-TESTE-2026",
+        copy_code: "ULQUIORRA-TESTE-2026",
       }),
     ],
   },
@@ -165,7 +165,7 @@ const nativeFlowTests = [
     kind: "style",
     label: "estilo com cabeçalho e rodapé",
     text: "Estilo 3/4: cabeçalho, corpo e rodapé.",
-    title: "⛓️ XIC • PAINEL",
+    title: "⛓️ ULQUIORRA-BOT • PAINEL",
     footer: "╰─ 𝑻𝑬𝑺𝑻𝑬 𝑵𝑨𝑻𝑰𝑽𝑶 ─╯",
     buttons: [
       makeButton("quick_reply", {
@@ -264,7 +264,7 @@ const standardTests = [
 
 async function sendTest(socket, remoteJid, test) {
   const common = {
-    title: test.title ?? "⛓️ 𝕏𝕀ℂ-𝔹𝕆𝕋 • TESTE DE BOTÕES",
+    title: test.title ?? "⛓️ ULQUIORRA-BOT • TESTE DE BOTÕES",
     text: test.text,
     footer: test.footer ?? "Toque no botão para testar esta variação.",
   };

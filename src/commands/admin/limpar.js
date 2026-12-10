@@ -36,7 +36,7 @@ export default {
       remoteJid,
       sendText,
       sendSuccessReply,
-      successMessage: "Chat limpo com sucesso!",
+      successMessage: "𖤐 Histórico removido. Esta conversa começa de novo.",
     });
   },
 };

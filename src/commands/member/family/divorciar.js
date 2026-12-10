@@ -20,7 +20,7 @@ export default {
       if (sendSuccessReact) await sendSuccessReact();
 
       await sendReply(
-        `💔 Divórcio realizado com sucesso.\n\nFamília: ${family.name}`,
+        `💔 Vínculo encerrado.\n\nFamília: ${family.name}`,
       );
     } catch (error) {
       return await reply(error.message || "Erro ao divorciar.");

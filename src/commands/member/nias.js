@@ -67,7 +67,7 @@ export default {
 🛠️ 𝐓𝐞𝐬𝐭𝐞𝐬
 🎓 𝐅𝐢𝐧𝐬 𝐄𝐝𝐮𝐜𝐚𝐜𝐢𝐨𝐧𝐚𝐢𝐬
 
-⛓️ 𝐎 𝐗𝐈𝐂 𝐁𝐎𝐓 𝐧𝐚̃𝐨 𝐚𝐩𝐨𝐢𝐚, 𝐧𝐚̃𝐨 𝐢𝐧𝐜𝐞𝐧𝐭𝐢𝐯𝐚 𝐞 𝐧𝐚̃𝐨 𝐬𝐞 𝐫𝐞𝐬𝐩𝐨𝐧𝐬𝐚𝐛𝐢𝐥𝐢𝐳𝐚 𝐩𝐨𝐫 𝐪𝐮𝐚𝐥𝐪𝐮𝐞𝐫 𝐮𝐬𝐨 𝐢𝐥𝐞𝐠𝐚𝐥, 𝐝𝐚𝐧𝐨𝐬𝐨 𝐨𝐮 𝐜𝐨𝐧𝐭𝐫𝐚́𝐫𝐢𝐨 𝐚̀ 𝐥𝐞𝐠𝐢𝐬𝐥𝐚𝐜̧𝐚̃𝐨.
+⛓️ O ULQUIORRA-BOT não apoia, não incentiva e não se responsabiliza por uso ilegal, danoso ou contrário à legislação.
 
 ⚖️ 𝐎 𝐪𝐮𝐞 𝐯𝐨𝐜𝐞̂ 𝐟𝐚𝐫𝐚́ 𝐜𝐨𝐦 𝐨 𝐪𝐮𝐞 𝐯𝐢𝐮 𝐚𝐪𝐮𝐢...
 

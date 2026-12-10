@@ -296,7 +296,7 @@ function makeResultMessage(expression, result, prefix) {
 
   return {
     text: `╭━━━〔 🧮 CALCULADORA 〕━━━╮\n\n  📐 *Expressão:* ${expression}\n  ✅ *Resultado:* ${formatResult(result)}\n\n╰━━━━━━━━━━━━━━━━━━━━━━╯\nToque no botão para ver como cheguei ao resultado.`,
-    footer: "ULQUIORRA BOT • Matemática",
+    footer: "ULQUIORRA-BOT · Matemática",
     buttons: [
       createNativeFlowButton("quick_reply", {
         display_text: "📖 Passo a passo",

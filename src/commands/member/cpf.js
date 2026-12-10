@@ -52,7 +52,7 @@ export default {
 ⚠️ 𝐀𝐜𝐮𝐬𝐚𝐜̧𝐚̃𝐨:
 ${motivo}
 
-╰━━━〔 🚨 Receita Federal do XIC 〕━━━╯`, marcado ? [alvoJid] : undefined);
+╰━━━〔 🚨 Arquivo do ULQUIORRA-BOT 〕━━━╯`, marcado ? [alvoJid] : undefined);
 
   },
 };

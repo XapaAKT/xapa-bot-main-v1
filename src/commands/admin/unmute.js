@@ -59,6 +59,6 @@ export default {
     }
 
     unmuteMember(remoteJid, userId);
-    await sendSuccessReply(`🔊 Usuário @${onlyNumbers(userId)} desmutado com sucesso!`, [userId]);
+    await sendSuccessReply(`🔊 @${onlyNumbers(userId)} pode falar novamente.`, [userId]);
   },
 };

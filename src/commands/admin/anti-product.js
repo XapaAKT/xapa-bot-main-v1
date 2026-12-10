@@ -43,6 +43,6 @@ export default {
     }
     updateIsActiveGroupRestriction(remoteJid, "anti-product", antiProductOn);
     const status = antiProductOn ? "ativado" : "desativado";
-    await sendSuccessReply(`Anti-product ${status} com sucesso!`);
+    await sendSuccessReply(`⚙ Filtro de produtos ${status}.`);
   },
 };

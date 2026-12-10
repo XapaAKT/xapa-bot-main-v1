@@ -71,7 +71,7 @@ export async function renderMusicCoverCard({
       <rect width="1200" height="1200" fill="url(#shade)"/>
       <circle cx="1030" cy="170" r="115" fill="#9fffd5" opacity=".08"/>
       <circle cx="150" cy="790" r="150" fill="#80bfff" opacity=".07"/>
-      <text x="88" y="94" fill="#9fffd5" font-family="Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="6">XIC  /  SOUND LAB</text>
+      <text x="88" y="94" fill="#9fffd5" font-family="Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="6">ULQUIORRA-BOT  /  SOUND LAB</text>
       <text x="1112" y="94" fill="#ffffff" fill-opacity=".72" font-family="Arial, sans-serif" font-size="17" text-anchor="end" letter-spacing="3">COVER STUDY  01</text>
       <rect x="266" y="161" width="668" height="668" rx="8" fill="none" stroke="url(#accent)" stroke-width="3" opacity=".9"/>
       <path d="M88 855h78" stroke="url(#accent)" stroke-width="5" stroke-linecap="round"/>
@@ -81,7 +81,7 @@ export async function renderMusicCoverCard({
       <rect x="88" y="1122" width="1024" height="2" fill="#ffffff" fill-opacity=".25"/>
       <rect x="88" y="1122" width="414" height="2" fill="url(#accent)"/>
       <text x="88" y="1165" fill="#ffffff" fill-opacity=".62" font-family="Arial, sans-serif" font-size="15" letter-spacing="3">MUSIC COVER PREVIEW</text>
-      <text x="1112" y="1165" fill="#9fffd5" font-family="Arial, sans-serif" font-size="15" text-anchor="end" letter-spacing="3">XAPA  •  ULQUIORRA-BOT</text>
+      <text x="1112" y="1165" fill="#9fffd5" font-family="Arial, sans-serif" font-size="15" text-anchor="end" letter-spacing="3">ULQUIORRA-BOT</text>
     </svg>
   `);
 

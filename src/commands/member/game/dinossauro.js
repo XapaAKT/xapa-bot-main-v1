@@ -29,7 +29,7 @@ export default {
       messageType: 1,
       submessages: [{
         messageType: 2,
-        messageText: "🦖 JOGO DO DINOSSAURO XAPA. Toque no jogo para começar e pular os obstáculos.",
+        messageText: "🦖 JOGO DO DINOSSAURO ULQUIORRA-BOT. Toque no jogo para começar e pular os obstáculos.",
       }],
       unifiedResponse: {
         data: Buffer.from(JSON.stringify({

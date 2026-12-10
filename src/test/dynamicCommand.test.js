@@ -17,6 +17,7 @@ it("processes prefixed commands in private chats", async () => {
 
   assert.equal(warnings.length, 1);
   assert.match(warnings[0], /¡menu/);
+  assert.match(warnings[0], /não consta nos meus registros/);
 });
 
 it("blocks owner commands in private chats for non-owners", async () => {
@@ -37,5 +38,5 @@ it("blocks owner commands in private chats for non-owners", async () => {
   });
 
   assert.equal(warnings.length, 1);
-  assert.match(warnings[0], /Apenas donos do bot/);
+  assert.match(warnings[0], /Apenas o dono do bot/);
 });

@@ -33,7 +33,7 @@ export default {
       if (socket && remoteJid) {
         await sendInteractiveButtons(socket, remoteJid, {
           text: "🎒 O que você quer fazer agora?",
-          footer: "Pokémon Xapa",
+          footer: "Pokémon · ULQUIORRA-BOT",
           buttons: [
             { id: `${PREFIX}loja-pokemon`, text: "🏪 Loja" },
             { id: `${PREFIX}pescar`, text: "🎣 Pescar" },

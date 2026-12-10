@@ -33,7 +33,7 @@ function getHostedPageUrl() {
 
 export default {
   name: "pegadinha",
-  description: "Abre uma interação nativa da pegadinha ULQUIORRA.",
+  description: "Abre uma interação nativa da pegadinha do ULQUIORRA-BOT.",
   commands: ["pegadinha", "pegadinha-passo-2", "pegadinha-fim"],
   usage: `!pegadinha (ou ${PREFIX}pegadinha) [--arquivo | --link]`,
   noPrefix: true,

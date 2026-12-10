@@ -11,7 +11,7 @@ export default {
   handle: async ({ args, prefix, sendSuccessReply }) => {
     if (args.length !== 1 || !["1", "2"].includes(args[0])) {
       throw new InvalidParameterError(
-        `Use 1 para o selo XIC ou 2 para o selo MetaAI. Exemplo: ${prefix || PREFIX}set-selo 1`,
+        `Use 1 para o selo ULQUIORRA-BOT ou 2 para o selo MetaAI. Exemplo: ${prefix || PREFIX}set-selo 1`,
       );
     }
 
@@ -19,7 +19,7 @@ export default {
     setSeloType(seloType);
     await sendSuccessReply(
       seloType === 1
-        ? "Selo XIC selecionado. O comando dono usará o selo do Xapa."
+        ? "Selo ULQUIORRA-BOT selecionado. O comando do dono usará essa assinatura."
         : "Selo MetaAI selecionado. O comando dono usará o SeloMeta.",
     );
   },

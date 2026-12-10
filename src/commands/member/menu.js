@@ -4,7 +4,7 @@ import { executeMenu } from "../../utils/setmenu/index.js";
 
 export default {
   name: "menu",
-  description: "Menu principal do ULQUIORRA BOT",
+  description: "Menu principal do ULQUIORRA-BOT",
   commands: ["menu", "ULQUIORRA"],
   usage: `${PREFIX}menu`,
   

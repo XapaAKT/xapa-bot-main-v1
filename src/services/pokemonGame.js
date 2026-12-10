@@ -277,7 +277,7 @@ export function buildPokedexText(catalog = [], collection = [], jid = "") {
   });
 
   return `╭━━━━━━━━━━━━━⛓️
-│ 『 POKÉDEX XAPA 』
+│ 『 POKÉDEX ULQUIORRA-BOT 』
 │ 👤 @${normalizeJid(jid)}
 │ ✅ Descobertos: ${Object.keys(ownedCounts).filter((key) => ownedCounts[key] > 0).length}/${catalog.length}
 │

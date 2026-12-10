@@ -19,7 +19,7 @@ export default {
   handle: async ({ socket, remoteJid, sendSuccessReply, sendErrorReply }) => {
     try {
       await socket.groupSettingUpdate(remoteJid, "announcement");
-      await sendSuccessReply("Grupo fechado com sucesso!");
+      await sendSuccessReply("⛓ Grupo fechado. A conversa fica em pausa.");
     } catch (error) {
       await sendErrorReply(
         "Para fechar o grupo, eu preciso ser administrador dele!"

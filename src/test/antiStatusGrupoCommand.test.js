@@ -73,8 +73,8 @@ describe("anti-status-grupo command", () => {
       false,
     );
     assert.deepStrictEqual(replies, [
-      "Anti-status-grupo ativado com sucesso!",
-      "Anti-status-grupo desativado com sucesso!",
+      "⚙ Proteção contra mudanças no grupo: ativa.",
+      "⚙ Proteção contra mudanças no grupo: inativa.",
     ]);
   });
 });

@@ -115,7 +115,7 @@ export default {
         await runGit(getPushArgs(targetBranch));
       }
 
-      await sendReply(`✅ Alterações enviadas para o GitHub com sucesso!\n\n📝 *Commit:* ${motivo}\n\n🔗 Verifique seu repositório para confirmar.`);
+      await sendReply(`𖤐 Alterações enviadas para o GitHub.\n\n📝 *Commit:* ${motivo}\n\n🔗 Confira o repositório para confirmar.`);
     } catch (error) {
       const errorMsg = getErrorMessage(error);
       

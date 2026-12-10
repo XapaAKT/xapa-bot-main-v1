@@ -30,7 +30,7 @@ export default {
       socket,
       remoteJid,
       {
-        title: "👪 Família XIC",
+        title: "👪 Família · ULQUIORRA-BOT",
         text: "Escolha uma ação da sua família:",
         footer: "Os pedidos precisam ser aceitos pelos participantes.",
         buttons: [

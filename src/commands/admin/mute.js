@@ -107,6 +107,6 @@ export default {
 
     muteMember(remoteJid, userId);
 
-    await sendSuccessReply(`🔇 @${targetUserNumber} foi mutado com sucesso neste grupo!`, [userId]);
+    await sendSuccessReply(`🔇 @${targetUserNumber} foi silenciado neste grupo.`, [userId]);
   },
 };

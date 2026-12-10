@@ -36,7 +36,7 @@ export default {
       if (stdout.includes("Already up to date")) {
         await sendReply(`✅ Bot já está sincronizado com o GitHub.\n\n📊 Nenhuma alteração para baixar.\n\n⏳ Reiniciando em instantes...`);
       } else {
-        await sendReply(`✅ Bot restaurado com sucesso do GitHub!\n\n📥 Arquivos baixados e atualizados.\n\n⏳ Reiniciando em instantes...`);
+        await sendReply(`𖤐 Atualização recebida do GitHub.\n\n📥 Arquivos baixados e atualizados.\n\n⏳ Reiniciando em instantes...`);
       }
 
       // Restart the bot

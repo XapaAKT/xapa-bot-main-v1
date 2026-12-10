@@ -37,7 +37,7 @@ export default {
       await fs.writeFile(inputPath, await createTextCanvas(text, { background }));
       stickerPath = await processStaticSticker(inputPath, {
         username: webMessage?.pushName || userLid?.replace(/@lid$/, "") || "usuário",
-        botName: "ULQUIORRA BOT",
+        botName: "ULQUIORRA-BOT",
       });
       await sendSuccessReact();
       await sendStickerFromFile(stickerPath);

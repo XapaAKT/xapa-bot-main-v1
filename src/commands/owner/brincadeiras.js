@@ -21,7 +21,7 @@ function getQuotedKey(webMessage) {
 }
 
 function buildMenu() {
-  return `╔═══〔 𖤐 BRINCADEIRAS XIC 𖤐 〕═══╗
+  return `╔═══〔 𖤐 BRINCADEIRAS 𖤐 〕═══╗
 ║ ${PREFIX}brincar editar <texto>
 ║ ${PREFIX}brincar fixar
 ║ ${PREFIX}brincar enquete
@@ -83,7 +83,7 @@ export default {
 
     if (action === "enquete") {
       await sendPoll(
-        "𖤐 Enquete do Laboratório XIC",
+        "𖤐 Enquete do Laboratório",
         ["⚔️ Poder", "🔮 Magia", "🛡️ Defesa", "🗺️ Exploração"],
         false,
       );
@@ -106,9 +106,9 @@ export default {
     if (action === "vitrine") {
       await socket.sendMessage(remoteJid, {
         product: {
-          productImage: { url: "https://placehold.co/600x600/png?text=XIC+MEME" },
+          productImage: { url: "https://placehold.co/600x600/png?text=ULQUIORRA+MEME" },
           productId: "xic-meme-demo",
-          title: "Poção de Mana do Xapa",
+          title: "Poção de Mana do Abismo",
           description: "Produto demonstrativo, sem compra real.",
           currencyCode: "BRL",
           priceAmount1000: 9990,

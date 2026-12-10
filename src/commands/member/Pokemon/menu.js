@@ -18,7 +18,7 @@ export default {
 
   handle: async ({ socket, remoteJid, webMessage, prefix = PREFIX }) => {
     await sendNativeFlowButtons(socket, remoteJid, {
-      title: "🎮 Pokémon XIC",
+      title: "🎮 Pokémon · ULQUIORRA-BOT",
       text: "Escolha uma atividade Pokémon:",
       footer: "Capture, treine e negocie.",
       buttons: [

@@ -148,7 +148,7 @@ export async function handleBan({
     await socket.groupParticipantsUpdate(remoteJid, [memberToRemoveLid], "remove");
 
       await sendSuccessReact();
-      await sendReply("✅ Membro removido do grupo com sucesso!");
+      await sendReply("⛓ Membro removido. A moderação foi aplicada.");
 
       } catch (error) {
       errorLog(JSON.stringify(error, null, 2));

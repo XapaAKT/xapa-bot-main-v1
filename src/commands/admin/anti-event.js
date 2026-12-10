@@ -43,6 +43,6 @@ export default {
     }
     updateIsActiveGroupRestriction(remoteJid, "anti-event", antiEventOn);
     const status = antiEventOn ? "ativado" : "desativado";
-    await sendSuccessReply(`Anti-event ${status} com sucesso!`);
+    await sendSuccessReply(`⚙ Filtro anti-eventos ${status}.`);
   },
 };

@@ -39,12 +39,12 @@ export default {
 
       if (!texto) {
         return sendReply(`
-▓▒░ 𝕏𝕀ℂ://𝕊𝕌𝔾𝔼𝕊𝕋𝕆ℕ ░▒▓
+𖤐 ULQUIORRA-BOT · SUGESTÃO
 
-✦ 𝐔𝐒𝐎:
+Como usar:
 ▌${PREFIX}sugestao <sua sugestão>
 
-✦ 𝐄𝐗𝐄𝐌𝐏𝐋𝐎:
+Exemplo:
 ▌${PREFIX}sugestao cria um comando de clima
 `);
       }
@@ -77,27 +77,20 @@ export default {
       await sendSuccessReact();
 
       await sendReply(`
-▓▒░ 𝕏𝕀ℂ://𝕊𝕌𝔾𝔼𝕊𝕋𝕆ℕ ░▒▓
-
-☑ 𝐒𝐔𝐆𝐄𝐒𝐓𝐀̃𝐎 𝐄𝐍𝐕𝐈𝐀𝐃𝐀 𝐂𝐎𝐌 𝐒𝐔𝐂𝐄𝐒𝐒𝐎
-
-𖤐 𝕆 𝕟ó 𝕣𝕖𝕔𝕖𝕓𝕖𝕦 𝕤𝕦𝕒 𝕚𝕕𝕖𝕚𝕒.
-𖤐 𝕄𝕖𝕣𝕔𝕚 𝕡𝕖𝕝𝕒 𝕔𝕠𝕟𝕥𝕣𝕚𝕓𝕦𝕚çã𝕠.
+𖤐 Sugestão registrada. Ela já está na fila do dono.
 `);
 
       if (OWNER_LID) {
         try {
           await socket.sendMessage(OWNER_LID, {
             text: `
-▓▒░ 𝕏𝕀ℂ://𝕊𝕌𝔾𝔼𝕊𝕋𝕀𝕆ℕ_ℕ𝕆𝕋𝕀𝔽𝕐 ░▒▓
+𖤐 ULQUIORRA-BOT · NOVA SUGESTÃO
 
-👤 𝕌𝕊𝕌Áℝ𝕀𝕆 :: ${name}
-📱 𝕹Ú𝕸𝔼ℝ𝕆 :: ${number}
-💬 𝕀𝔻𝔼𝕀𝔸 :: ${texto}
-🕒 𝔻𝔸𝕋𝔸 :: ${new Date().toLocaleString("pt-BR")}
-📌 𝕊𝕋𝔸𝕋𝕌𝕊 :: pendente
-
-𖤐 𝕏𝔸ℙ𝔸 𝕀ℕ ℂℍ𝔸𝕀ℕ𝕊
+Usuário: ${name}
+Número: ${number}
+Ideia: ${texto}
+Data: ${new Date().toLocaleString("pt-BR")}
+Status: pendente
             `.trim(),
           });
         } catch {
@@ -106,7 +99,7 @@ export default {
       }
     } catch (err) {
       console.error(err);
-      await sendReply("⛓️❌ Erro ao enviar a sugestão.");
+      await sendReply("⚙ Não foi possível registrar a sugestão. Tente novamente.");
     }
   },
 };

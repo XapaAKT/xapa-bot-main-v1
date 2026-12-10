@@ -49,18 +49,17 @@ export default {
       await sendSuccessReply(
 `⛧━━━━━༺𖤐༻━━━━━⛓️━━━━━༺𖤐༻━━━━━⛧
 ┃
-┃  🩸 *ULQUIORRA BOT ESTÁ DE VOLTA*
+┃  🩸 *ULQUIORRA-BOT ESTÁ DE VOLTA*
 ┃
-┃  O próprio Xapa resolveu
-┃  sair da aposentadoria. 💀
+┃  O dono autorizou o retorno.
+┃  Os sistemas estão ativos. ⚙
 ┃
 ┃  ⛓️ *STATUS :: ONLINE*
 ┃
-┃  A desgraça foi reativada
-┃  oficialmente pelo dono.
+┃  O grupo pode voltar
+┃  a usar os comandos.
 ┃
-┃  Agora podem voltar a pedir
-┃  comando, ajuda e coisa inútil. 🗿
+┃  Sem cerimônia: podem seguir.
 ┃
 ⛧━━━━━༺𖤐༻━━━━━⛓️━━━━━༺𖤐༻━━━━━⛧`
       );
@@ -76,19 +75,11 @@ export default {
 ┃
 ┃  🤡 *COMUNICADO OFICIAL* 🤡
 ┃
-┃  O ADM não aguentou 5 min
-┃  sem o ULQUIORRA BOT e veio chorar
-┃  no meu PV.
+┃  O administrador reativou
+┃  o ULQUIORRA-BOT neste grupo.
 ┃
-┃  "mano volta com o bot pfv,
-┃   o grupo morreu sem ele" 😭🙏
-┃
-┃  Chegou até a prometer que vai
-┃  parar de mandar bom dia com
-┃  florzinha.
-┃
-┃  Como eu tenho pena de gente
-┃  carente...
+┃  Os comandos estão disponíveis
+┃  novamente. Usem com juízo.
 ┃
 ┃  ⛓️ *BOT RELIGADO NA MARRA* ⛓️
 ┃

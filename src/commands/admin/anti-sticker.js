@@ -43,6 +43,6 @@ export default {
     }
     updateIsActiveGroupRestriction(remoteJid, "anti-sticker", antiStickerOn);
     const status = antiStickerOn ? "ativado" : "desativado";
-    await sendSuccessReply(`Anti-sticker ${status} com sucesso!`);
+    await sendSuccessReply(`⚙ Filtro anti-stickers ${status}.`);
   },
 };

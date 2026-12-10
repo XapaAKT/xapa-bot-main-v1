@@ -142,7 +142,7 @@ Helper injetado no objeto recebido por `handle`. Envia texto ao chat e cita/resp
 
 ```javascript
 handle: async ({ sendReply }) => {
-  await sendReply("Olá!");
+  await sendReply("𖤐 Estou aqui. O que houve?");
 }
 ```
 
@@ -221,7 +221,7 @@ export default {
       throw new WarningError(`Use: ${PREFIX}saudacao <nome>`);
     }
 
-    await sendReply(`Olá, ${nome}!`);
+    await sendReply(`𖤐 ${nome}, você chamou. O que precisa?`);
     await sendSuccessReact();
   },
 };
@@ -249,7 +249,7 @@ export async function customMiddleware({
 
   const { userMessageText, sendReply } = commonFunctions;
   if (userMessageText?.toLowerCase() === "oi") {
-    await sendReply("Olá!");
+    await sendReply("𖤐 Estou aqui. O que houve?");
   }
 }
 ```

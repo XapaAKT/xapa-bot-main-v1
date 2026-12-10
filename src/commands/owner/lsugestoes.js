@@ -48,16 +48,14 @@ export default {
 
       if (!suggestions.length) {
         return sendReply(`
-▓▒░ 𝕏𝕀ℂ://𝕊𝕌𝔾𝔼𝕊𝕋𝕆ℕ_𝕃𝕀𝕊𝕋 ░▒▓
+𖤐 ULQUIORRA-BOT · SUGESTÕES
 
-☠ 𝕊𝔼𝕄 𝕊𝕌𝔾𝔼𝕊𝕋𝕆𝔼𝕊 𝕊𝔸𝕃𝕍𝔸𝔻𝔸𝕊
+Nenhuma sugestão foi registrada.
 `);
       }
 
       let text = `
-▓▒░ 𝕏𝕀ℂ://𝕊𝕌𝔾𝔼𝕊𝕋𝕆ℕ_𝕃𝕀𝕊𝕋 ░▒▓
-
-☣ 𝕊𝕌𝔾𝔼𝕊𝕋𝕆𝔼𝕊 𝕊𝔸𝕃𝕍𝔸𝔻𝔸𝕊 ☣
+𖤐 ULQUIORRA-BOT · SUGESTÕES REGISTRADAS
 
 `;
 

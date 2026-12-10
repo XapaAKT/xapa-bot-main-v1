@@ -52,7 +52,7 @@ export default {
       "anti-status-grupo",
       antiStatusGrupoOn,
     );
-    const status = antiStatusGrupoOn ? "ativado" : "desativado";
-    await sendSuccessReply(`Anti-status-grupo ${status} com sucesso!`);
+    const status = antiStatusGrupoOn ? "ativa" : "inativa";
+    await sendSuccessReply(`⚙ Proteção contra mudanças no grupo: ${status}.`);
   },
 };

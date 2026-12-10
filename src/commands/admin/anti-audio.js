@@ -43,6 +43,6 @@ export default {
     }
     updateIsActiveGroupRestriction(remoteJid, "anti-audio", antiAudioOn);
     const status = antiAudioOn ? "ativado" : "desativado";
-    await sendSuccessReply(`Anti-audio ${status} com sucesso!`);
+    await sendSuccessReply(`⚙ Filtro anti-áudio ${status}.`);
   },
 };

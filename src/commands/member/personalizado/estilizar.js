@@ -30,7 +30,7 @@ export default {
 
     if (!text) {
       throw new InvalidParameterError(
-        `Escreva algo para estilizar. Exemplo: ${PREFIX}estilizar Xapa in Chains`,
+        `Escreva algo para estilizar. Exemplo: ${PREFIX}estilizar ULQUIORRA-BOT`,
       );
     }
 
@@ -42,7 +42,7 @@ export default {
     }
 
     await sendReply(
-      `꧁༒︎ 𝕏𝕀ℂ-𝔹𝕆𝕋 ༒︎꧂
+      `꧁༒︎ ULQUIORRA-BOT ༒︎꧂
 ╔═══════ ⛓️ ═══════╗
    𝐎𝐅𝐈𝐂𝐈𝐍𝐀 𝐃𝐄 𝐄𝐒𝐓𝐈𝐋𝐎
 ╚═══════ ⛓️ ═══════╝

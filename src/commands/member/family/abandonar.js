@@ -29,7 +29,7 @@ export default {
 
       if (sendSuccessReact) await sendSuccessReact();
 
-      const text = `👶 Filho removido da família com sucesso.\n\nFamília: ${family.name}`;
+      const text = `👶 Vínculo familiar removido.\n\nFamília: ${family.name}`;
 
       if (sendText) {
         await sendText(text, [targetJid]);

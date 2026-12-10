@@ -17,7 +17,10 @@ const YTDLP_PATH = path.resolve(
   ".cache",
   "yt-dlp.exe",
 );
-const YTDlpWrap = YTDlpWrapModule.default || YTDlpWrapModule;
+const YTDlpWrap =
+  YTDlpWrapModule.default?.default ||
+  YTDlpWrapModule.default ||
+  YTDlpWrapModule;
 let ytDlpPromise;
 
 /* ── PONTUAÇÃO DE VERSÃO ───────────────────────────────────────────────

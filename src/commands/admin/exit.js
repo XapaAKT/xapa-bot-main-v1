@@ -43,7 +43,7 @@ export default {
     await sendSuccessReact();
     const context = exit ? "ativado" : "desativado";
     await sendReply(
-      `Recurso de envio de mensagem de saída ${context} com sucesso!`
+      `𖤐 Aviso de saída ${context}.`
     );
   },
 };

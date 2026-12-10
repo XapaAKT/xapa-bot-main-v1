@@ -42,7 +42,7 @@ export default {
 
     await sendImageFromFile(
       path.join(ASSETS_DIR, "images", "ulquiorra-bot.png"),
-      "Logo do ULQUIORRA BOT!"
+      "Logo do ULQUIORRA-BOT."
     );
 
     await delay(3000);
@@ -53,7 +53,7 @@ export default {
 
     await sendImageFromFile(
       path.join(ASSETS_DIR, "images", "ulquiorra-bot.png"),
-      `Logo do ULQUIORRA BOT para você @${userLid.split("@")[0]}!`,
+      `Logo do ULQUIORRA-BOT para você @${userLid.split("@")[0]}.`,
       [userLid]
     );
 

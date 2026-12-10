@@ -65,6 +65,7 @@ High-value architectural notes:
 | `src/middlewares/customMiddleware.js` | Official extension point for custom global logic. |
 | `src/utils/dynamicCommand.js` | Prefix validation, permission enforcement, and command dispatch. |
 | `src/utils/loadCommonFunctions.js` | Injected helper functions used by command handlers. |
+| `src/utils/personality.js` | Central identity, tone modes, and varied system messages. |
 | `src/utils/database.js` | Safe access layer for JSON persistence. |
 | `src/@types/index.d.ts` | Typing and documentation for command and middleware props. |
 | `src/scrapers/` | Web-page scraping and search adapters used by member commands. |
@@ -83,12 +84,12 @@ import { InvalidParameterError } from "../../errors/index.js";
 
 export default {
   name: "command",
-  description: "What it does",
+  description: "O que o comando faz",
   commands: ["alias1", "alias2"],
   usage: `${PREFIX}command <args>`,
   handle: async ({ sendReply, args }) => {
-    if (!args[0]) throw new InvalidParameterError("Missing arguments!");
-    await sendReply("Success!");
+    if (!args[0]) throw new InvalidParameterError("Informe os argumentos que faltam.");
+    await sendReply("𖤐 Feito. Próximo problema?");
   },
 };
 ```
@@ -121,6 +122,8 @@ Useful `handle()` capabilities:
 - context values: `args`, `fullArgs`, `fullMessage`, `remoteJid`, `replyText`, `userLid`
 
 Custom global logic should go into `src/middlewares/customMiddleware.js`.
+
+Use `src/utils/personality.js` for shared bot identity and system-level copy. Keep routine interactions natural, reserve sarcasm for low-stakes moments, and use the serious tone for permissions, errors, and moderation.
 
 Use it for:
 

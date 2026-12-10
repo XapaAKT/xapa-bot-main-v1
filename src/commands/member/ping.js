@@ -89,7 +89,7 @@ function readMore(count = 4000) {
 export default {
   name: "ping",
 
-  description: "Exibe informações e status do ULQUIORRA BOT.",
+  description: "Exibe informações e status do ULQUIORRA-BOT.",
 
   commands: ["ping", "pong"],
 
@@ -139,7 +139,7 @@ export default {
       const message = await sendReply(
         `⛧━━━━━<⛧>━━━━━⛓️━━━━━<⛧>━━━━━⛧
 ╠━━━፝֟━̷━🩸━━<⛧>━━🩸━̷━፝֟━━━╮
-┃ ⛓️ 𝐗𝐈𝐂-𝐁𝐎𝐓 :: 𝐂𝐎𝐍𝐄𝐂𝐓𝐈𝐍𝐆...
+┃ ⛓️ ULQUIORRA-BOT :: CONSULTANDO...
 ╠━━━፝֟━̷━🩸━━<⛧>━━🩸━̷━፝֟━━━╯
 ⛧━━━━━<⛧>━━━━━⛓️━━━━━<⛧>━━━━━⛧`
       );
@@ -172,7 +172,7 @@ export default {
       const text =
 `⛧━━━━━<⛧>━━━━━⛓️━━━━━<⛧>━━━━━⛧
 ╠━━━፝֟━̷━🩸━━<⛧>━━🩸━̷━፝֟━━━╮
-┃ ⛓️ 𝐗𝐈𝐂-𝐁𝐎𝐓 • 𝐗𝐀𝐏𝐀 𝐈𝐍 𝐂𝐇𝐀𝐈𝐍𝐒
+┃ ⛓️ ULQUIORRA-BOT · SISTEMAS
 ┃${rm}
 ┃ 🩸 𝐑𝐄𝐒𝐏𝐎𝐒𝐓𝐀 :: ${responseTime.toFixed(3)}ms
 ┃ ☠ 𝐏𝐈𝐍𝐆 :: ${latency.toFixed(2)}ms
@@ -190,7 +190,7 @@ export default {
 ╠━━━፝֟━̷━🩸━━<⛧>━━🩸━̷━፝֟━━━╯
 ⛧━━━━━<⛧>━━━━━⛓️━━━━━<⛧>━━━━━⛧
 
-> <⛧> 𝐗𝐈𝐂-𝐁𝐎𝐓 • 𝐗𝐚𝐩𝐚 𝐢𝐧 𝐂𝐡𝐚𝐢𝐧𝐬 ⛓️
+> <⛧> ULQUIORRA-BOT ⛓️
 
 🖤 𝐒𝐓𝐀𝐓𝐔𝐒 :: 𝐎𝐍𝐋𝐈𝐍𝐄
 ⚙️ 𝐍𝐎𝐃𝐄 :: ${nodeVersion}

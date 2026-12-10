@@ -18,7 +18,7 @@ export default {
       path.join(ASSETS_DIR, "images", "xapa-member.png"),
 `
 ┏═•✭･ﾟ✧*･ﾟ| ⊱✿⊰ |*✭˚･ﾟ✧･ﾟ•═┓
-┣⋆⃟ۣۜ᭪➣ 𖡦 𝕏𝔸ℙ𝔸 𝕀ℕ ℂℍ𝔸𝕀ℕ𝕊 【🌹】
+┣⋆⃟ۣۜ᭪➣ 𖡦 ULQUIORRA-BOT 【🌹】
 ┗═•✭･ﾟ✧*･ﾟ| ⊱✿⊰ |*✭˚･ﾟ✧･ﾟ•═┛
 ╎
 ‎┏═•✭･ﾟ✧*･ﾟ| ⊱✿⊰ |*✭˚･ﾟ✧･ﾟ•═┓
@@ -26,7 +26,7 @@ export default {
 ┃╎✫✫✫✫✫
 ┃╎  *𝑴𝒆𝒎𝒃𝒆𝒓 𝑯𝒖𝒃*
 ┃╎ ✯ *Prefixo*: ${PREFIX}
-┃╎ ✯ *Bot*: 𝕏𝔸ℙ𝔸 𝕀ℕ ℂℍ𝔸𝕀ℕ𝕊
+┃╎ ✯ *Bot*: ULQUIORRA-BOT
 ┃╎ ✯ *Status*: _ONLINE_
 ┃╎✫✫✫✫✫
 ┃╰━━─ ≪ •❈• ≫ ─━━╯

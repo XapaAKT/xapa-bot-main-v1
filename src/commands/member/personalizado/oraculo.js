@@ -1,5 +1,6 @@
 import { PREFIX } from "../../../config.js";
 import { getUserName } from "../../../utils/index.js";
+import { BOT_IDENTITY } from "../../../utils/personality.js";
 
 const prophecies = [
   "Uma mensagem que você está adiando vai continuar lá. Coragem: responda.",
@@ -13,7 +14,7 @@ const prophecies = [
 
 export default {
   name: "oraculo",
-  description: "Consulta as previsões duvidosas do oráculo XIC.",
+  description: "Consulta as previsões duvidosas do oráculo do ULQUIORRA-BOT.",
   commands: ["oraculo", "profecia"],
   usage: `${PREFIX}oraculo`,
 
@@ -25,7 +26,7 @@ export default {
       prophecies[Math.floor(Math.random() * prophecies.length)];
 
     await sendReply(
-      `꧁༒︎ 𝕏𝕀ℂ-𝔹𝕆𝕋 ༒︎꧂
+      `𖤐 ${BOT_IDENTITY}
 ╔═══════ 🔮 ═══════╗
     𝐎 𝐎𝐑𝐀́𝐂𝐔𝐋𝐎
 ╚═══════ 🔮 ═══════╝

@@ -31,7 +31,7 @@ export default {
     try {
       await socket.groupParticipantsUpdate(remoteJid, [userLid], "promote");
 
-      await sendSuccessReply("Usuário promovido com sucesso!");
+      await sendSuccessReply("𖤐 Novo administrador registrado.");
     } catch (error) {
       errorLog(`Erro ao promover usuário: ${error.message}`);
       await sendErrorReply(

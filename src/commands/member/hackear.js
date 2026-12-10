@@ -22,17 +22,17 @@ export default {
 
     const alvos = [
       "NASA", "Pentágono", "CIA", "WhatsApp", "Facebook", "Google",
-      "ULQUIORRA BOT", "Pix do Nubank", "Servidor do GOV", "Instagram",
+      "ULQUIORRA-BOT", "Pix do Nubank", "Servidor do GOV", "Instagram",
       "Banco Central", "PC do Vizinho", "Roteador da Claro", "Netflix"
     ];
 
     const sucessos = [
       "✅ Senha encontrada: 123456",
-      "✅ Backdoor instalada com sucesso",
+      "✅ Backdoor simulada instalada",
       "✅ Banco de dados baixado",
       "✅ Acesso root concedido",
       "✅ Câmera ativada",
-      "✅ 2FA bypassado com sucesso"
+      "✅ Verificação simulada superada"
     ];
 
     const falhas = [
@@ -62,21 +62,21 @@ export default {
       "Fazendo dump da memória RAM..."
     ];
 
-    let msg = `💻 *XAPA HACKER v2.0*\n\n🎯 Alvo: *${alvoNome}*\n📡 Servidor: *${alvo}*\n\n${barra(0)}`;
+    let msg = `💻 *ULQUIORRA-BOT // SIMULAÇÃO*\n\n🎯 Alvo: *${alvoNome}*\n📡 Servidor: *${alvo}*\n\n${barra(0)}`;
     const sent = await sendReply(msg);
 
     for (let i = 0; i <= 10; i++) {
       await delay(700);
       const pct = i * 10;
       const log = logs[Math.floor(Math.random() * logs.length)];
-      msg = `💻 *XAPA HACKER v2.0*\n\n🎯 Alvo: *${alvoNome}*\n📡 Servidor: *${alvo}*\n\n${barra(pct)}\n\n> ${log}`;
+      msg = `💻 *ULQUIORRA-BOT // SIMULAÇÃO*\n\n🎯 Alvo: *${alvoNome}*\n📡 Servidor: *${alvo}*\n\n${barra(pct)}\n\n> ${log}`;
       await socket.sendMessage(webMessage.key.remoteJid, { text: msg, edit: sent.key });
     }
 
     await delay(1000);
 
     const resultado = deuCerto
-     ? `✅ *INVASÃO CONCLUÍDA*\n\n${sucessos[Math.floor(Math.random() * sucessos.length)]}\n\n☠️ *ULQUIORRA BOT foi o melhor hacker do bairro*`
+     ? `✅ *INVASÃO CONCLUÍDA*\n\n${sucessos[Math.floor(Math.random() * sucessos.length)]}\n\n☠️ *ULQUIORRA-BOT conhece bem o próprio sistema*`
       : `❌ *FALHA NA INVASÃO*\n\n${falhas[Math.floor(Math.random() * falhas.length)]}\n\n😭 *Volta pra hackear WiFi do vizinho*`;
 
     await socket.sendMessage(webMessage.key.remoteJid, { text: resultado, edit: sent.key });

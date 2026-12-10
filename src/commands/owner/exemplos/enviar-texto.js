@@ -24,7 +24,7 @@ export default {
     await delay(3000);
 
     await sendText(
-      `Olá! Esta mensagem menciona você: @${userLid.split("@")[0]}`,
+      `𖤐 @${userLid.split("@")[0]}, você foi marcado. Era isso.`,
       [userLid]
     );
 

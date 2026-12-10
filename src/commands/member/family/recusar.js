@@ -16,7 +16,7 @@ export default {
 
       if (sendSuccessReact) await sendSuccessReact();
 
-      await sendReply(`❌ Pedido recusado com sucesso.\n\nTipo: ${proposal.type}`);
+      await sendReply(`⛓ Pedido recusado.\n\nTipo: ${proposal.type}`);
     } catch (error) {
       return await reply(error.message || "Erro ao recusar pedido.");
     }

@@ -85,7 +85,7 @@ export default {
 
 ━━━━━━━━━━
 
-✅ *Registro atualizado com sucesso*
+𖤐 *Registro atualizado*
 > Use ${PREFIX}ibge @alguem pra consultar outra pessoa`;
 
     await sendEditedText(resultado, sent, marcado ? [alvoJid] : undefined);

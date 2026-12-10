@@ -1,5 +1,6 @@
 import { PREFIX } from "../../../config.js";
 import { getUserName } from "../../../utils/index.js";
+import { BOT_IDENTITY } from "../../../utils/personality.js";
 
 const auras = [
   {
@@ -42,7 +43,7 @@ export default {
     const aura = auras[Math.floor(Math.random() * auras.length)];
 
     await sendReply(
-      `꧁༒︎ 𝕏𝕀ℂ-𝔹𝕆𝕋 ༒︎꧂
+      `𖤐 ${BOT_IDENTITY}
 ╔═══════ ⛧ ═══════╗
    𝐋𝐄𝐈𝐓𝐔𝐑𝐀 𝐃𝐄 𝐀𝐔𝐑𝐀
 ╚═══════ ⛧ ═══════╝

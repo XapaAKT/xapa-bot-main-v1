@@ -29,7 +29,7 @@ export default {
     const userId = args[0] ? `${onlyNumbers(args[0])}@lid` : null;
     try {
       await socket.groupParticipantsUpdate(remoteJid, [userId], "demote");
-      await sendSuccessReply("Usuário rebaixado com sucesso!");
+      await sendSuccessReply("⛓ Cargo de administrador removido.");
     } catch (error) {
       errorLog(`Erro ao rebaixar administrador: ${error.message}`);
       await sendErrorReply(

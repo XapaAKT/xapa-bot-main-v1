@@ -2,7 +2,7 @@ import { PREFIX, BOT_NAME } from "../../config.js";
 import { InvalidParameterError } from "../../errors/index.js";
 
 const CORPO = "tenta sair agora kjkjkjk\n\nCada OK abre o próximo. Use --max para definir o teto.";
-const RODAPE = "🦠 loop de alerta — Ulquiorra";
+const RODAPE = "🦠 loop de alerta — ULQUIORRA-BOT";
 const MAX_PADRAO = 25;
 const MAX_TETO = 999;
 

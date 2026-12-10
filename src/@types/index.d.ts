@@ -11,7 +11,7 @@ declare global {
    *   if (type === "message" && commonFunctions) {
    *     const { sendReply, userMessageText } = commonFunctions;
    *     if (userMessageText?.toLowerCase() === "oi") {
-   *       await sendReply("Olá! 👋");
+   *       await sendReply("𖤐 Pode falar. O que houve?");
    *     }
    *   }
    * }
@@ -317,7 +317,7 @@ declare global {
      *
      * Exemplo:
      * ```javascript
-     * const response = await sendText("Olá @usuário!", ["123456789@s.whatsapp.net"]);
+     * const response = await sendText("𖤐 @usuário, você foi marcado. Pode seguir.", ["123456789@s.whatsapp.net"]);
      * await sendEditedText("Mensagem editada", response, ["123456789@s.whatsapp.net"]);
      * ```
      * @param text Texto da mensagem
@@ -532,7 +532,7 @@ declare global {
      *
      * Exemplo:
      * ```javascript
-     * await sendSuccessReply("Operação concluída com sucesso!");
+     * await sendSuccessReply("𖤐 A operação foi concluída. Feito.");
      * ```
      * @param text Texto da mensagem de sucesso
      * @param mentions Array opcional de IDs de usuários para mencionar
@@ -645,7 +645,7 @@ declare global {
      *
      * Exemplo:
      * ```javascript
-     * await sendText("Olá @usuário!", ["123456789@s.whatsapp.net"]);
+     * await sendText("𖤐 @usuário, você foi marcado. Pode seguir.", ["123456789@s.whatsapp.net"]);
      * ```
      * @param text Texto da mensagem
      * @param mentions Array opcional de IDs de usuários para mencionar

@@ -17,7 +17,7 @@ export default {
     await sendImageFromFile(
       path.join(ASSETS_DIR, "images", "xapa-adm.png"),
       `
-▓▒░ 𝕏𝕀ℂ://𝔸𝔻𝕸𝕴𝕹_𝕸𝔼𝕹𝖀 ░▒▓
+▓▒░ ULQUIORRA-BOT://MENU_DE_ADMINISTRAÇÃO ░▒▓
 
 🔰 *ADMIN*
 

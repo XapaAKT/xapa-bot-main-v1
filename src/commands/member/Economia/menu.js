@@ -20,7 +20,7 @@ export default {
 
   handle: async ({ socket, remoteJid, webMessage, prefix = PREFIX }) => {
     await sendNativeFlowButtons(socket, remoteJid, {
-      title: "💰 Economia XIC",
+      title: "💰 Economia · ULQUIORRA-BOT",
       text: "Escolha uma operação econômica:",
       footer: "Use suas moedas com sabedoria.",
       buttons: [

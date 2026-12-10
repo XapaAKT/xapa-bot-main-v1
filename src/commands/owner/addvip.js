@@ -75,17 +75,13 @@ export default {
       const dias = extractDays(args);
 
       if (!targetJid || dias === null || Number.isNaN(dias)) {
-        return sendReply(`
-▓▒░ 𝕏𝕀ℂ://𝕍𝕀𝕻_𝕹𝕺𝕯𝔼 ░▒▓
+        return sendReply(`𖤐 Formato do VIP:
 
-☠ 𝕱𝕺𝕽𝕸𝔸𝕋𝕆 𝕀ℕ𝕍𝔸𝕃𝕀𝔻𝕆
+${PREFIX}addvip @usuario 30
+${PREFIX}addvip 5511999999999 30
+${PREFIX}addvip (respondendo à mensagem) 30
 
-▌${PREFIX}addvip @usuario 30
-▌${PREFIX}addvip 5511999999999 30
-▌${PREFIX}addvip (respondendo mensagem) 30
-
-𖤐 𝕋ℍ𝔼 𝕹𝕺𝔻𝔼 𝕀𝕊 𝕊𝕋𝕀𝕃𝕃 𝔸𝕃𝕀𝕍𝔼
-`);
+Use 0 dias para acesso permanente.`);
       }
 
       const vip = readVip();
@@ -94,16 +90,9 @@ export default {
 
       if (existing) {
         if (existing.infinito) {
-          return sendReply(`
-▓▒░ 𝕏𝕀ℂ://𝕍𝕀𝕻_𝕹𝕺𝔻𝔼 ░▒▓
-
-⚠ 𝕌𝕊𝔼ℝ 𝔸𝕃𝕽𝔼𝔸𝔻𝕐 𝕊𝔼𝕋 𝕋𝕆 𝕀ℕ𝔽𝕀ℕ𝕀𝕋𝔼
-
-▌𝕌𝕊𝔼ℝ :: @${targetJid.split("@")[0]}
-▌𝕊𝕋𝔸𝕋𝕌𝕊 :: 𝕍𝕀𝕻_∞
-
-𖤐 𝕊𝕐𝕊𝕋𝔼𝕄 𝕽𝔼𝕄𝔼𝕄𝕭𝔼ℝ𝕊
-`);
+          return sendReply(
+            `⛓ @${targetJid.split("@")[0]} já tem acesso VIP permanente.`,
+          );
         }
 
         if (dias === 0) {
@@ -115,17 +104,9 @@ export default {
 
         saveVip(vip);
 
-        return sendReply(`
-▓▒░ 𝕏𝕀ℂ://𝕍𝕀𝕻_𝕌ℙ𝔻𝔸𝕋𝔼 ░▒▓
-
-☣ 𝔸ℂℂ𝔼𝕊𝕊 𝔾ℝ𝔸ℕ𝕋𝔼𝔻 ☣
-
-▌𝕌𝕊𝔼ℝ :: @${targetJid.split("@")[0]}
-▌𝕊𝕋𝔸𝕋𝕌𝕊 :: 𝕍𝕀𝕻 ${existing.infinito ? "∞" : ""}
-▌𝔻𝔸𝕐𝕊 :: ${existing.infinito ? "𝕀ℕ𝔽𝕀ℕ𝕀𝕋𝔼" : existing.dias}
-
-𖤐 𝕋ℍ𝔼 𝕹𝕺𝔻𝔼 𝕴𝕾 𝕾𝕿𝕴𝕷𝕷 𝕬𝕷𝕴𝖁𝕰
-`);
+        return sendReply(
+          `𖤐 @${targetJid.split("@")[0]} teve o acesso VIP atualizado.\n\nStatus: ${existing.infinito ? "permanente" : "ativo"}\nDias: ${existing.infinito ? "∞" : existing.dias}`,
+        );
       }
 
       vip.push({
@@ -136,26 +117,12 @@ export default {
 
       saveVip(vip);
 
-      return sendReply(`
-▓▒░ 𝕏𝕀ℂ://𝕍𝕀𝕻_𝕹𝕺𝔻𝔼 ░▒▓
-
-☣ 𝔸ℂℂ𝔼𝕊𝕊 𝔾ℝ𝔸ℕ𝕋𝔼𝔻 ☣
-
-▌𝕌𝕊𝔼ℝ :: @${targetJid.split("@")[0]}
-▌𝕊𝕋𝔸𝕋𝕌𝕊 :: ${dias === 0 ? "𝕍𝕀𝕻_∞" : "𝕍𝕀𝕻"}
-▌𝔻𝔸𝕐𝕊 :: ${dias === 0 ? "𝕀ℕ𝔽𝕀ℕ𝕀𝕋𝔼" : dias}
-
-𖤐 𝕋ℍ𝔼 𝔼𝕐𝔼 𝕊𝔼𝔼𝕊
-𖤐 𝕋ℍ𝔼 𝕹𝕺𝔻𝔼 ℝ𝔼𝕄𝔼𝕄𝔹𝔼ℝ𝕊
-𖤐 𝕋ℍ𝔼 𝕹𝕺𝔻𝔼 𝕴𝕾 𝕾𝕿𝕴𝕷𝕷 𝕬𝕷𝕴𝖁𝕰
-`);
+      return sendReply(
+        `𖤐 @${targetJid.split("@")[0]} agora tem acesso VIP.\n\nStatus: ${dias === 0 ? "permanente" : "ativo"}\nDias: ${dias === 0 ? "∞" : dias}`,
+      );
     } catch (err) {
       console.error(err);
-      return sendReply(`
-▓▒░ 𝕏𝕀ℂ://𝔼ℝℝ𝕆ℝ ░▒▓
-
-☠ 𝔽𝔸𝕀𝕃𝔼𝔻 𝕋𝕆 𝕌ℙ𝔻𝔸𝕋𝔼 𝕍𝕀ℙ 𝔻𝔸𝕋𝔸
-`);
+      return sendReply("⚙ Não foi possível atualizar o acesso VIP.");
     }
   },
 };

@@ -55,7 +55,7 @@ export default {
     await sendSuccessReact();
     const context = onlyAdminOn ? "ativado" : "desativado";
     await sendReply(
-      `Recurso de somente admins usarem meus comandos ${context} com sucesso!`
+      `⚙ Restrição para uso dos comandos por administradores ${context}.`
     );
   },
 };

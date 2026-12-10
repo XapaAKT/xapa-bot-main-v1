@@ -114,8 +114,8 @@ describe("anti-payment", () => {
       false,
     );
     assert.deepStrictEqual(replies, [
-      "Anti-payment ativado com sucesso!",
-      "Anti-payment desativado com sucesso!",
+      "⚙ Proteção contra pagamentos: ativa.",
+      "⚙ Proteção contra pagamentos: inativa.",
     ]);
   });
 

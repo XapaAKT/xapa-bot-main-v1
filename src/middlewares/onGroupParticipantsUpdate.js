@@ -98,9 +98,9 @@ export async function onGroupParticipantsUpdate({
 
       if (blacklistEntry) {
         await socket.sendMessage(remoteJid, {
-          text: `🚨 *ALERTA DE BLACKLIST* 🚨
+          text: `⚠️ *ALERTA DE MODERAÇÃO*
 
-Um usuário presente na blacklist acabou de entrar neste grupo.
+Uma pessoa com registro na lista de bloqueio entrou no grupo.
 
 👤 ${blacklistEntry.mention}
 📱 ${blacklistEntry.number}
@@ -109,7 +109,7 @@ Um usuário presente na blacklist acabou de entrar neste grupo.
             "Não informado"
           }
 
-⚠️ Fiquem atentos!`,
+Revise o motivo e avalie as medidas necessárias.`,
           mentions: [userLid],
         });
       }
@@ -133,19 +133,20 @@ Um usuário presente na blacklist acabou de entrar neste grupo.
         userLid
       );
 
+      const currentWelcomeMessage = welcomeMessage();
       const hasMemberMention =
-        welcomeMessage.includes("@member");
+        currentWelcomeMessage.includes("@member");
 
       const mentions = [];
       let finalWelcomeMessage =
-        welcomeMessage;
+        currentWelcomeMessage;
 
       if (hasMemberMention) {
         const userNumber =
           onlyNumbers(userLid);
 
         finalWelcomeMessage =
-          welcomeMessage.replace(
+          currentWelcomeMessage.replace(
             "@member",
             `@${userNumber}`
           );
@@ -200,19 +201,20 @@ Um usuário presente na blacklist acabou de entrar neste grupo.
         userLid
       );
 
+      const currentExitMessage = exitMessage();
       const hasMemberMention =
-        exitMessage.includes("@member");
+        currentExitMessage.includes("@member");
 
       const mentions = [];
       let finalExitMessage =
-        exitMessage;
+        currentExitMessage;
 
       if (hasMemberMention) {
         const userNumber =
           onlyNumbers(userLid);
 
         finalExitMessage =
-          exitMessage.replace(
+          currentExitMessage.replace(
             "@member",
             `@${userNumber}`
           );

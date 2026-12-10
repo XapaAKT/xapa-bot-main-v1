@@ -12,7 +12,7 @@ const XAPA_MEDIA_DIR = path.resolve(
 
 export default {
   name: "xapa-gif",
-  description: "Envia um GIF aleatório do Xapa.",
+  description: "Envia um GIF aleatório do acervo personalizado.",
   commands: ["xapa-gif", "gifxapa", "xapagif"],
   usage: `${PREFIX}xapa-gif`,
 
@@ -30,6 +30,6 @@ export default {
     }
 
     const selectedFile = files[Math.floor(Math.random() * files.length)];
-    await sendGifFromFile(selectedFile, "🎞️ XAPA MODE ON");
+    await sendGifFromFile(selectedFile, "🎞️ ULQUIORRA-BOT · modo ativo");
   },
 };

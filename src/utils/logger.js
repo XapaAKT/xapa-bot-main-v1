@@ -43,7 +43,7 @@ export function bannerLog() {
 
   console.log("\x1b[35m╔══════════════════════════════════════════════╗\x1b[0m");
   console.log("\x1b[36m║            ☠ ULQUIORRA-BOT ☠              ║\x1b[0m");
-  console.log("\x1b[32m║        Desenvolvido por Xapa in Chains      ║\x1b[0m");
+  console.log("\x1b[32m║             ULQUIORRA-BOT                  ║\x1b[0m");
   console.log(`\x1b[33m║               Versão ${pkg.version.padEnd(18)}║\x1b[0m`);
   console.log("\x1b[35m╚══════════════════════════════════════════════╝\x1b[0m\n");
 }

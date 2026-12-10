@@ -43,7 +43,7 @@ export default {
         pokemonSummary,
       );
 
-      await sendImageFromBuffer(canvas, "⛓️ ULQUIORRA BOT // PERFIL");
+      await sendImageFromBuffer(canvas, "⛓️ ULQUIORRA-BOT // PERFIL");
       await sendSuccessReact();
     } catch (error) {
       await sendReply(

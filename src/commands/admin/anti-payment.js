@@ -42,7 +42,7 @@ export default {
       );
     }
     updateIsActiveGroupRestriction(remoteJid, "anti-payment", antiPaymentOn);
-    const status = antiPaymentOn ? "ativado" : "desativado";
-    await sendSuccessReply(`Anti-payment ${status} com sucesso!`);
+    const status = antiPaymentOn ? "ativa" : "inativa";
+    await sendSuccessReply(`⚙ Proteção contra pagamentos: ${status}.`);
   },
 };

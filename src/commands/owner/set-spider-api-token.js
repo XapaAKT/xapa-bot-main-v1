@@ -32,6 +32,6 @@ export default {
 
     setSpiderApiToken(newToken);
 
-    await sendSuccessReply(`Token da Spider API alterado com sucesso!`);
+    await sendSuccessReply("⚙ Token da Spider API atualizado.");
   },
 };

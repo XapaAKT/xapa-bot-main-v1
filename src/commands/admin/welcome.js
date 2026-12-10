@@ -52,6 +52,6 @@ export default {
     }
     await sendSuccessReact();
     const context = welcome ? "ativado" : "desativado";
-    await sendReply(`Recurso de boas-vindas ${context} com sucesso!`);
+    await sendReply(`𖤐 Mensagens de entrada ${context}.`);
   },
 };

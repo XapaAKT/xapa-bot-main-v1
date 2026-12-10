@@ -43,6 +43,6 @@ export default {
     }
     updateIsActiveGroupRestriction(remoteJid, "anti-document", antiDocumentOn);
     const status = antiDocumentOn ? "ativado" : "desativado";
-    await sendSuccessReply(`Anti-document ${status} com sucesso!`);
+    await sendSuccessReply(`⚙ Filtro anti-documentos ${status}.`);
   },
 };

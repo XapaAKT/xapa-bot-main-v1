@@ -127,7 +127,7 @@ function renderLobby(race) {
   return `
 ╭━━━〔 🐌 𝕮𝕺𝕽𝕽𝕴𝔻𝔸 𝔻𝔼 ℂ𝔸ℝ𝔸ℂ𝕆𝕃 〕━━━╮
 ┃
-┃ 🌿 Pista: Jardim Xapa
+┃ 🌿 Pista: Jardim do Abismo
 ┃ 💵 Aposta por pessoa: ${formatCoins(race.bet)} XC$
 ┃ 👥 Jogadores: ${race.players.length}/4
 ┃ ⏳ Começa em: ${remainingText}
@@ -192,7 +192,7 @@ function renderRaceBoard(race, positions, round, totalRounds) {
   return `
 ╭━━━〔 🐌 𝕮𝕺𝕽𝕽𝕴𝔻𝔸 𝔼𝕄 𝔸ℕ𝔻𝔸𝕄𝔼ℕ𝕋𝕆 〕━━━╮
 ┃
-┃ 🌿 Pista: Jardim Xapa
+┃ 🌿 Pista: Jardim do Abismo
 ┃ 💵 Aposta: ${formatCoins(race.bet)} XC$
 ┃ 👥 Jogadores: ${race.players.length}/4
 ┃ 🎲 Rodada: ${round}/${totalRounds}
@@ -221,7 +221,7 @@ function renderFinalBoard(race, positions, winner, pot) {
   return `
 ╭━━━〔 🏆 𝕽𝕰𝕾𝕌𝕃𝕋𝔸𝔻𝕆 𝕱𝕴ℕ𝔸𝕃 〕━━━╮
 ┃
-┃ 🌿 Pista: Jardim Xapa
+┃ 🌿 Pista: Jardim do Abismo
 ┃ 💵 Pot total: ${formatCoins(pot)} XC$
 ┃ 👥 Participantes: ${race.players.length}
 ┃
@@ -702,7 +702,7 @@ export default {
         await sendReply(`
 ╭━━━〔 🛑 𝕮𝕺ℝℝ𝕴𝔻𝔸 ℂ𝔸ℕℂ𝔼𝕃𝔸𝔻𝔸 〕━━━╮
 ┃
-┃ A corrida foi cancelada com sucesso.
+┃ Corrida cancelada.
 ┃ Todas as apostas foram devolvidas.
 ┃
 ╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯

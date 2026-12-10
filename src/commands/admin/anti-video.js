@@ -43,6 +43,6 @@ export default {
     }
     updateIsActiveGroupRestriction(remoteJid, "anti-video", antiVideoOn);
     const status = antiVideoOn ? "ativado" : "desativado";
-    await sendSuccessReply(`Anti-video ${status} com sucesso!`);
+    await sendSuccessReply(`⚙ Filtro anti-vídeos ${status}.`);
   },
 };

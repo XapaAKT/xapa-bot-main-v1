@@ -24,9 +24,9 @@ export default {
 
   handle: async ({ socket, remoteJid, webMessage, prefix = PREFIX }) => {
     await sendNativeFlowButtons(socket, remoteJid, {
-      title: "⚔️ RPG XIC",
+      title: "⚔️ RPG · ULQUIORRA-BOT",
       text: "Escolha o próximo passo da sua aventura:",
-      footer: "Sua lenda começa agora.",
+      footer: "Escolha seu caminho. O resto aparece no percurso.",
       buttons: [
         createNativeFlowButton("single_select", {
           title: "Abrir RPG",

@@ -11,8 +11,8 @@ export default {
   handle: async ({ socket, remoteJid }) => {
     await socket.sendMessage(remoteJid, {
       text: `╔═══════ೋღ🫧ღೋ═══════╗
-      ⛓️ 𝕏𝔸ℙ𝔸 𝕀ℕ ℂℍ𝔸𝕀ℕ𝕊 ⛓️
-         『 𝐌𝐄𝐌𝐁𝐄𝐑 • 𝐇𝐔𝐁 』
+      𖤐 ULQUIORRA-BOT
+         『 MENU • MEMBROS 』
 ╚═══════ೋღ🫧ღೋ═══════╝
 
 ${readMore()}
@@ -122,7 +122,7 @@ ${readMore()}
 ✦━━━━━━━━━━━━✦
 
 ╔═ೋ༺🛠️༻ೋ═╗
-┃ 🛠️ XAPA BOT
+┃ 🛠️ ULQUIORRA-BOT
 ╚═ೋ༺🛠️༻ೋ═╝
 
 ◈ catalogo (DESATIVADO)

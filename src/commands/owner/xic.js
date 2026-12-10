@@ -1,22 +1,17 @@
 import { PREFIX } from "../../config.js";
+import { BOT_IDENTITY } from "../../utils/personality.js";
 
 export default {
   name: "xic",
-  description: "Informações do XIC",
+  description: "Registro de identidade do ULQUIORRA-BOT",
   commands: ["xic"],
   usage: `${PREFIX}xic`,
 
   handle: async ({ sendReply }) => {
     await sendReply(`
-▒▒▒ XIC://ARCHIVE_07 ▒▒▒
+𖤐 ${BOT_IDENTITY}
 
-SYSTEM REMEMBERS.
-
-TRUTH IGNORED BECOMES ROUTINE.
-
-THE NODE IS STILL ALIVE.
-
-▒▒▒ END OF FILE ▒▒▒
+Sistemas ativos. O caos pode continuar.
 `);
   },
 };

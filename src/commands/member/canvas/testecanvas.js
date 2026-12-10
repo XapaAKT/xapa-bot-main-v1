@@ -792,7 +792,7 @@ async function createProfileCanvas(
           fill-opacity="0.58"
           font-size="10"
           letter-spacing="4"
-        >SIGILLUM • XIC</text>
+        >SIGILLUM • ULQUIORRA-BOT</text>
 
         <!-- Cabeçalho editorial -->
         <g font-family="${fontFamily}">
@@ -1098,7 +1098,7 @@ async function createProfileCanvas(
             font-size="11"
             text-anchor="end"
             letter-spacing="2"
-          >XIC • 001</text>
+          >ULQUIORRA • 001</text>
 
           <!-- Rodapé com glifos e assinatura -->
           <path
@@ -1133,7 +1133,7 @@ async function createProfileCanvas(
             font-size="12"
             text-anchor="end"
             letter-spacing="2.3"
-          >XAPA IN CHAINS</text>
+          >ULQUIORRA-BOT</text>
 
           <text
             x="500"
@@ -1211,9 +1211,9 @@ async function sendEditorMenu(socket, remoteJid, webMessage) {
     remoteJid,
     {
       text:
-        "⛓️ *XIC // ARQUIVO DE IDENTIDADE*\n\n" +
+        "𖤐 *ULQUIORRA-BOT // ARQUIVO DE IDENTIDADE*\n\n" +
         "Escolha os detalhes do seu cartão. Cada ajuste revela uma nova face do seu perfil.",
-      footer: "𖤐 XAPA IN CHAINS • PROFILE ARCHIVE",
+      footer: "𖤐 ULQUIORRA-BOT · PERFIL",
       buttons: getEditorButtons(),
     },
     { quoted: webMessage },
@@ -1240,7 +1240,7 @@ async function sendOptionsMenu(socket, remoteJid, webMessage, type) {
     remoteJid,
     {
       text: `${title}\n\nToque em uma opção para aplicar no seu perfil.`,
-      footer: "⛓ XIC • A estética também é identidade",
+      footer: "⛓ ULQUIORRA-BOT • A estética também é identidade",
       buttons,
     },
     { quoted: webMessage },

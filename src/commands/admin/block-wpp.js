@@ -24,7 +24,7 @@ Exemplo: ${PREFIX}block-wpp +5541123456789`,
 
     try {
       await socket.updateBlockStatus(memberToBlockJid, "block");
-      await sendSuccessReply("Número bloqueado com sucesso!");
+      await sendSuccessReply("⛓ Número bloqueado.");
     } catch (error) {
       errorLog(`Erro ao bloquear número: ${error.message}`);
       await sendErrorReply(

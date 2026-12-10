@@ -22,7 +22,7 @@ export default {
       if (sendSuccessReact) await sendSuccessReact();
 
       return await sendReply(
-        `📦 Pack comprado com sucesso!\n\nTipo: ${result.packType}\nQuantidade: ${result.amount}\nTotal: ${formatMoney(result.price)}`
+        `📦 Pack adquirido.\n\nTipo: ${result.packType}\nQuantidade: ${result.amount}\nTotal: ${formatMoney(result.price)}`
       );
     } catch (error) {
       return await reply(error.message || "Erro ao comprar pack.");

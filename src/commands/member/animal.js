@@ -91,12 +91,12 @@ export default {
       { txt: "Finalizando...", pct: 90 },
     ];
 
-    let msg = `🧬 *INSTITUTO XIC*\n\n${etapas[0].txt}\n${barra(etapas[0].pct)} ${etapas[0].pct}%`;
+    let msg = `🧬 *INSTITUTO ULQUIORRA-BOT*\n\n${etapas[0].txt}\n${barra(etapas[0].pct)} ${etapas[0].pct}%`;
     const sent = await sendReply(msg);
 
     for (let i = 1; i < etapas.length; i++) {
       await delay(1500);
-      msg = `🧬 *INSTITUTO XIC*\n\n${etapas[i].txt}\n${barra(etapas[i].pct)} ${etapas[i].pct}%`;
+      msg = `🧬 *INSTITUTO ULQUIORRA-BOT*\n\n${etapas[i].txt}\n${barra(etapas[i].pct)} ${etapas[i].pct}%`;
       await socket.sendMessage(webMessage.key.remoteJid, { text: msg, edit: sent.key });
     }
 

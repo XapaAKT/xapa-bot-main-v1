@@ -21,7 +21,7 @@ export default {
   handle: async ({ socket, remoteJid, sendSuccessReply, sendErrorReply }) => {
     try {
       await socket.groupSettingUpdate(remoteJid, "not_announcement");
-      await sendSuccessReply("Grupo aberto com sucesso!");
+      await sendSuccessReply("𖤐 Grupo aberto. Podem voltar à conversa.");
     } catch (error) {
       await sendErrorReply(
         "Para abrir o grupo, eu preciso ser administrador dele!"

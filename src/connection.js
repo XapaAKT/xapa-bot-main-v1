@@ -27,6 +27,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import pino from "pino";
 import { PREFIX, TEMP_DIR } from "./config.js";
+import { personalityMessages } from "./utils/personality.js";
 import { setDashboardSocket } from "./services/dashboard.js";
 import { load } from "./loader.js";
 import { badMacHandler } from "./utils/badMacHandler.js";
@@ -355,17 +356,14 @@ export async function connect() {
     if (connection === "open") {
       clearScreenWithBanner();
 
-      successLog("✅ Bot iniciado com sucesso!");
-      successLog("Fui conectado com sucesso!");
+      successLog(personalityMessages.startup());
 
       infoLog(
         `Versão do WhatsApp Web: ${WA_VERSION.join(".")}`,
       );
 
       successLog(
-        `✅ Estou pronto para uso!
-Verifique o prefixo, digitando a palavra "prefixo" no WhatsApp.
-O prefixo padrão definido no config.js é ${PREFIX}`,
+        `Use "prefixo" no WhatsApp para consultar o prefixo do grupo. O padrão configurado é ${PREFIX}.`,
       );
 
       reconnectAttempts = 0;

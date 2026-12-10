@@ -2,8 +2,8 @@ import { PREFIX } from "../../config.js";
 import { WarningError } from "../../errors/index.js";
 
 const IMAGES = [
-  "https://placehold.co/800x500/241b2f/e7c77b.png?text=XIC+ALBUM+01",
-  "https://placehold.co/800x500/172334/d4b36b.png?text=XIC+ALBUM+02",
+  "https://placehold.co/800x500/241b2f/e7c77b.png?text=ULQUIORRA+ALBUM+01",
+  "https://placehold.co/800x500/172334/d4b36b.png?text=ULQUIORRA+ALBUM+02",
 ];
 
 export default {
@@ -17,7 +17,7 @@ export default {
     for (const [index, url] of IMAGES.entries()) {
       await socket.sendMessage(remoteJid, {
         image: { url },
-        caption: `𖤐 Álbum XIC ${index + 1}/2`,
+        caption: `𖤐 ULQUIORRA-BOT · álbum ${index + 1}/2`,
         albumMessage: { albumId, itemIndex: index, totalItems: IMAGES.length },
       });
     }
